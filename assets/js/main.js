@@ -378,14 +378,76 @@
     return map;
   }
 
+  function getChartThemeColors() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      text: isDark ? '#b8c6be' : '#57635d',
+      strongText: isDark ? '#e2e6e3' : '#1b201e',
+      grid: isDark ? 'rgba(246, 245, 240, 0.08)' : 'rgba(27, 32, 30, 0.06)'
+    };
+  }
+
+  function syncChartsTheme() {
+    if (typeof window.Chart === 'undefined') return;
+    const theme = getChartThemeColors();
+    window.Chart.defaults.color = theme.text;
+
+    if (rainfallChart) {
+      rainfallChart.options.scales.y.grid.color = theme.grid;
+      rainfallChart.options.scales.y.ticks.color = theme.text;
+      rainfallChart.options.scales.x.ticks.color = theme.text;
+      rainfallChart.options.plugins.legend.labels.color = theme.strongText;
+      rainfallChart.update('none');
+    }
+    if (distributionChart) {
+      distributionChart.options.scales.x.grid.color = theme.grid;
+      distributionChart.options.scales.x.ticks.color = theme.text;
+      distributionChart.options.scales.y.ticks.color = theme.strongText;
+      distributionChart.update('none');
+    }
+    if (xaiChart) {
+      xaiChart.options.scales.x.grid.color = theme.grid;
+      xaiChart.options.scales.x.ticks.color = theme.text;
+      xaiChart.options.scales.y.ticks.color = theme.strongText;
+      xaiChart.update('none');
+    }
+  }
+
+  function initThemeToggle() {
+    const toggleBtn = document.getElementById('theme-toggle');
+    if (!toggleBtn) return;
+
+    const applyThemeState = (isDark) => {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      toggleBtn.setAttribute('aria-pressed', String(isDark));
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      const label = toggleBtn.querySelector('.theme-toggle__label');
+      if (label) label.textContent = isDark ? 'Light' : 'Dark';
+      syncChartsTheme();
+    };
+
+    const initialDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    applyThemeState(initialDark);
+
+    toggleBtn.addEventListener('click', () => {
+      const currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const nextDark = !currentlyDark;
+      try {
+        localStorage.setItem('ghatguard-theme', nextDark ? 'dark' : 'light');
+      } catch (e) {}
+      applyThemeState(nextDark);
+    });
+  }
+
   /* --------------------------------------------------------------------------
      Charts (Chart.js)
      -------------------------------------------------------------------------- */
   function initCharts() {
     if (typeof window.Chart === 'undefined') return;
 
+    const theme = getChartThemeColors();
     window.Chart.defaults.font.family = "'Inter', sans-serif";
-    window.Chart.defaults.color = '#57635d';
+    window.Chart.defaults.color = theme.text;
 
     // 1. Sample Rainfall Trend Chart
     const rainCanvas = document.getElementById('rainfall-trend-chart');
@@ -760,6 +822,8 @@
     }
 
     initCharts();
+    syncChartsTheme();
+    initThemeToggle();
     bindCorridorControls();
     initXaiSwitcher();
     selectCorridor('shiradi', false);
