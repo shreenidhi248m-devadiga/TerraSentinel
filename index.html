@@ -251,14 +251,14 @@
     <!-- ======================================================================
          Live Intelligence Preview
          ====================================================================== -->
-    <section class="section section--elevated" id="preview" aria-labelledby="preview-title">
+    <section class="section section--paper" id="preview" aria-labelledby="preview-title">
       <div class="container">
         <div class="preview-header-row" data-reveal>
           <div class="section-header">
             <div class="eyebrow">Live Intelligence Preview</div>
             <h2 class="section-title" id="preview-title">Environmental Telemetry &amp; Explainable Triage</h2>
             <p class="section-subtitle">
-              Inspect how regional rainfall trends, spatial markers, and factor explanations come together in a single operational view. Click any ghat marker or table row to update the model explanation.
+              Inspect how spatial markers, rainfall trends, and contributing factors come together in one calm view. Select any corridor to update the analysis.
             </p>
           </div>
           <span class="demo-badge demo-badge--amber">
@@ -266,148 +266,165 @@
           </span>
         </div>
 
-        <div class="demo-notice" style="margin-bottom: 1.75rem;" data-reveal>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
-          </svg>
-          <div>
-            <strong>Illustrative Preview Notice:</strong> All coordinates, rainfall figures, segment counts, and risk classifications displayed below are fictional <strong>DEMO DATA</strong> created to demonstrate the GhatGuard AI interface concept. This preview does not connect to live sensors or issue verified warnings.
+        <div class="preview-toolbar" data-reveal>
+          <div class="preview-toolbar__info">
+            <span class="demo-badge">
+              <span class="demo-dot" aria-hidden="true"></span>
+              DEMO DATA
+            </span>
+            <span class="preview-toolbar__note">
+              Illustrative sample values only — no live sensor feeds or official warnings.
+            </span>
+          </div>
+          <div class="preview-tabs" role="group" aria-label="Select corridor preview">
+            <button type="button" class="preview-tab is-active" data-corridor="shiradi" aria-pressed="true">Shiradi Ghat</button>
+            <button type="button" class="preview-tab" data-corridor="charmadi" aria-pressed="false">Charmadi Ghat</button>
+            <button type="button" class="preview-tab" data-corridor="agumbe" aria-pressed="false">Agumbe</button>
           </div>
         </div>
 
-        <div class="preview-shell" data-reveal>
-          <div class="preview-topbar">
-            <div class="preview-topbar__left">
-              <span class="preview-topbar__title">Western Ghats Analytics Console</span>
-              <span class="demo-badge demo-badge--dark">DEMO DATA</span>
+        <div class="preview-bento" data-reveal>
+          <!-- Card 1: Regional Map -->
+          <article class="preview-card">
+            <div class="pane-head">
+              <div>
+                <h3 class="pane-head__title">Karnataka Western Ghats Map</h3>
+                <p class="pane-head__caption">Click any marker to inspect sample corridor data</p>
+              </div>
+              <span class="pane-head__sub">3 CORRIDORS</span>
             </div>
-            <div class="preview-tabs" role="group" aria-label="Filter corridor preview">
-              <button type="button" class="preview-tab is-active" data-corridor="shiradi" aria-pressed="true">Shiradi Ghat</button>
-              <button type="button" class="preview-tab" data-corridor="charmadi" aria-pressed="false">Charmadi Ghat</button>
-              <button type="button" class="preview-tab" data-corridor="agumbe" aria-pressed="false">Agumbe</button>
+            <div class="map-stage">
+              <div id="preview-map" style="width:100%;height:100%;" aria-label="Interactive regional map of Karnataka Western Ghats sample locations"></div>
             </div>
-          </div>
+          </article>
 
-          <div class="preview-grid">
-            <!-- Map Preview Pane -->
-            <div class="preview-pane">
+          <!-- Card 2: Rainfall Trend & Risk Distribution -->
+          <article class="preview-card preview-card--stack">
+            <div>
               <div class="pane-head">
-                <h3 class="pane-head__title">Karnataka Western Ghats Corridor Map</h3>
-                <span class="pane-head__sub">DEMO MARKERS · CLICK TO INSPECT</span>
-              </div>
-              <div class="map-stage">
-                <div id="preview-map" style="width:100%;height:100%;" aria-label="Interactive regional map of Karnataka Western Ghats sample locations"></div>
-                <div class="map-overlay-tag">DEMO DATA · 3 ILLUSTRATIVE GHAT CORRIDORS</div>
-              </div>
-            </div>
-
-            <!-- Charts Pane -->
-            <div class="preview-pane">
-              <div class="charts-stack">
                 <div>
-                  <div class="pane-head">
-                    <h3 class="pane-head__title">7-Day Sample Rainfall Trend</h3>
-                    <span class="pane-head__sub">DEMO DATA (mm / 24h)</span>
-                  </div>
-                  <div class="chart-box">
-                    <canvas id="rainfall-trend-chart" aria-label="Sample 7-day rainfall trend chart"></canvas>
-                  </div>
+                  <h3 class="pane-head__title">7-Day Rainfall Trend</h3>
+                  <p class="pane-head__caption">Simulated 24-hour precipitation vs. reference threshold</p>
                 </div>
-
-                <div>
-                  <div class="pane-head">
-                    <h3 class="pane-head__title">Simulated Segment Risk Distribution</h3>
-                    <span class="pane-head__sub">18 DEMO SEGMENTS</span>
-                  </div>
-                  <div class="chart-box chart-box--sm">
-                    <canvas id="risk-distribution-chart" aria-label="Simulated segment risk distribution chart"></canvas>
-                  </div>
-                </div>
+                <span class="pane-head__sub">mm / 24h</span>
               </div>
-            </div>
-          </div>
-
-          <!-- Observations Table + Compact Explanation Panel -->
-          <div class="preview-bottom">
-            <div class="preview-pane">
-              <div class="pane-head">
-                <h3 class="pane-head__title">Recent Observations (Demo Sample)</h3>
-                <span class="pane-head__sub">SELECT ROW TO UPDATE EXPLANATION</span>
-              </div>
-              <div class="obs-table-wrap">
-                <table class="obs-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Corridor</th>
-                      <th scope="col">72h Rain (Demo)</th>
-                      <th scope="col">Soil Index</th>
-                      <th scope="col">Slope</th>
-                      <th scope="col">Illustrative State</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="obs-row is-selected" data-corridor="shiradi" tabindex="0" aria-selected="true">
-                      <td>
-                        <div class="corridor-cell">
-                          <span class="corridor-cell__name">Shiradi Ghat</span>
-                          <span class="corridor-cell__route">NH-75 · 12.83°N, 75.77°E</span>
-                        </div>
-                      </td>
-                      <td>248 mm</td>
-                      <td>0.86</td>
-                      <td>38°</td>
-                      <td><span class="status-pill status-pill--elevated">Elevated (Demo)</span></td>
-                    </tr>
-                    <tr class="obs-row" data-corridor="charmadi" tabindex="0" aria-selected="false">
-                      <td>
-                        <div class="corridor-cell">
-                          <span class="corridor-cell__name">Charmadi Ghat</span>
-                          <span class="corridor-cell__route">NH-73 · 13.08°N, 75.44°E</span>
-                        </div>
-                      </td>
-                      <td>164 mm</td>
-                      <td>0.71</td>
-                      <td>34°</td>
-                      <td><span class="status-pill status-pill--moderate">Moderate (Demo)</span></td>
-                    </tr>
-                    <tr class="obs-row" data-corridor="agumbe" tabindex="0" aria-selected="false">
-                      <td>
-                        <div class="corridor-cell">
-                          <span class="corridor-cell__name">Agumbe Ghat</span>
-                          <span class="corridor-cell__route">SH-27 · 13.50°N, 75.09°E</span>
-                        </div>
-                      </td>
-                      <td>118 mm</td>
-                      <td>0.58</td>
-                      <td>29°</td>
-                      <td><span class="status-pill status-pill--low">Low (Demo)</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="chart-box">
+                <canvas id="rainfall-trend-chart" aria-label="Sample 7-day rainfall trend chart"></canvas>
               </div>
             </div>
 
-            <div class="preview-pane">
-              <div class="pane-head">
-                <h3 class="pane-head__title">Factor Explanation Preview</h3>
-                <span class="demo-badge">DEMO DATA</span>
+            <div class="dist-summary">
+              <div class="pane-head" style="margin-bottom:0.75rem;">
+                <h3 class="pane-head__title">Simulated Risk Distribution</h3>
+                <span class="pane-head__sub">18 SEGMENTS (DEMO)</span>
               </div>
-              <div class="explain-mini">
-                <div class="explain-mini__target">
-                  <strong id="explain-target-name" style="font-size:0.95rem;">Shiradi Ghat (NH-75)</strong>
-                  <span id="explain-target-pill" class="status-pill status-pill--elevated">Elevated (Demo)</span>
+              <div class="risk-bar risk-bar--lg" role="img" aria-label="Illustrative segment distribution: 10 Low, 5 Moderate, 3 Elevated">
+                <div class="risk-bar__seg--low" style="width: 55.5%;"></div>
+                <div class="risk-bar__seg--mod" style="width: 27.8%;"></div>
+                <div class="risk-bar__seg--high" style="width: 16.7%;"></div>
+              </div>
+              <div class="dist-metrics">
+                <div class="dist-metric">
+                  <span class="dist-metric__dot" style="background:var(--color-emerald-500);"></span>
+                  <span class="dist-metric__val">10</span>
+                  <span class="dist-metric__label">Low</span>
                 </div>
-
-                <div id="explain-factors-list" style="display:flex;flex-direction:column;gap:0.75rem;">
-                  <!-- Populated dynamically by main.js -->
+                <div class="dist-metric">
+                  <span class="dist-metric__dot" style="background:var(--color-amber-500);"></span>
+                  <span class="dist-metric__val">5</span>
+                  <span class="dist-metric__label">Moderate</span>
                 </div>
-
-                <p class="explain-mini__note" id="explain-target-note">
-                  Illustrative high-saturation example: cumulative 72h rainfall and elevated soil moisture weigh most heavily alongside steep cut-slope geometry.
-                </p>
+                <div class="dist-metric">
+                  <span class="dist-metric__dot" style="background:var(--color-red-500);"></span>
+                  <span class="dist-metric__val">3</span>
+                  <span class="dist-metric__label">Elevated</span>
+                </div>
               </div>
             </div>
-          </div>
+          </article>
+
+          <!-- Card 3: Recent Observations Table -->
+          <article class="preview-card">
+            <div class="pane-head">
+              <div>
+                <h3 class="pane-head__title">Recent Observations</h3>
+                <p class="pane-head__caption">Illustrative corridor sample — click a row to inspect factors</p>
+              </div>
+              <span class="pane-head__sub">DEMO SAMPLE</span>
+            </div>
+            <div class="obs-table-wrap">
+              <table class="obs-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Corridor</th>
+                    <th scope="col">72h Rain</th>
+                    <th scope="col">Soil Index</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="obs-row is-selected" data-corridor="shiradi" tabindex="0" aria-selected="true">
+                    <td>
+                      <div class="corridor-cell">
+                        <span class="corridor-cell__name">Shiradi Ghat</span>
+                        <span class="corridor-cell__route">NH-75 · 38° slope</span>
+                      </div>
+                    </td>
+                    <td>248 mm</td>
+                    <td>0.86</td>
+                    <td><span class="status-pill status-pill--elevated">Elevated</span></td>
+                  </tr>
+                  <tr class="obs-row" data-corridor="charmadi" tabindex="0" aria-selected="false">
+                    <td>
+                      <div class="corridor-cell">
+                        <span class="corridor-cell__name">Charmadi Ghat</span>
+                        <span class="corridor-cell__route">NH-73 · 34° slope</span>
+                      </div>
+                    </td>
+                    <td>164 mm</td>
+                    <td>0.71</td>
+                    <td><span class="status-pill status-pill--moderate">Moderate</span></td>
+                  </tr>
+                  <tr class="obs-row" data-corridor="agumbe" tabindex="0" aria-selected="false">
+                    <td>
+                      <div class="corridor-cell">
+                        <span class="corridor-cell__name">Agumbe Ghat</span>
+                        <span class="corridor-cell__route">SH-27 · 29° slope</span>
+                      </div>
+                    </td>
+                    <td>118 mm</td>
+                    <td>0.58</td>
+                    <td><span class="status-pill status-pill--low">Low</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Card 4: Factor Explanation Preview -->
+          <article class="preview-card">
+            <div class="pane-head">
+              <div>
+                <h3 class="pane-head__title">Factor Explanation</h3>
+                <p class="pane-head__caption">Relative model input weights for selected corridor</p>
+              </div>
+              <span id="explain-target-pill" class="status-pill status-pill--elevated">Elevated (Demo)</span>
+            </div>
+            <div class="explain-mini">
+              <div class="explain-mini__target">
+                <span style="font-size:0.8125rem;color:var(--color-charcoal-500);">Selected Corridor</span>
+                <strong id="explain-target-name" style="font-size:0.95rem;">Shiradi Ghat (NH-75)</strong>
+              </div>
+
+              <div id="explain-factors-list" style="display:flex;flex-direction:column;gap:0.85rem;">
+                <!-- Populated dynamically by main.js -->
+              </div>
+
+              <p class="explain-mini__note" id="explain-target-note">
+                Illustrative high-saturation example: cumulative 72h rainfall and elevated soil moisture weigh most heavily alongside steep cut-slope geometry.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -415,7 +432,7 @@
     <!-- ======================================================================
          Problem & Mission Section
          ====================================================================== -->
-    <section class="section section--paper" id="mission" aria-labelledby="mission-title">
+    <section class="section section--elevated" id="mission" aria-labelledby="mission-title">
       <div class="container mission-grid">
         <div class="mission-media" data-reveal>
           <img
@@ -485,7 +502,7 @@
     <!-- ======================================================================
          Core Capabilities
          ====================================================================== -->
-    <section class="section section--elevated" id="capabilities" aria-labelledby="capabilities-title">
+    <section class="section section--paper" id="capabilities" aria-labelledby="capabilities-title">
       <div class="container">
         <div class="section-header section-header--center" data-reveal>
           <div class="eyebrow">Core Capabilities</div>
@@ -583,7 +600,7 @@
     <!-- ======================================================================
          How It Works
          ====================================================================== -->
-    <section class="section section--paper" id="how-it-works" aria-labelledby="how-title">
+    <section class="section section--elevated" id="how-it-works" aria-labelledby="how-title">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="eyebrow">How It Works</div>
@@ -632,7 +649,7 @@
     <!-- ======================================================================
          Regional Coverage
          ====================================================================== -->
-    <section class="section section--elevated" id="coverage" aria-labelledby="coverage-title">
+    <section class="section section--paper" id="coverage" aria-labelledby="coverage-title">
       <div class="container">
         <div class="preview-header-row" data-reveal>
           <div class="section-header">
@@ -734,7 +751,7 @@
     <!-- ======================================================================
          Explainable Intelligence Section
          ====================================================================== -->
-    <section class="section section--paper" id="explainable-ai" aria-labelledby="xai-title">
+    <section class="section section--elevated" id="explainable-ai" aria-labelledby="xai-title">
       <div class="container xai-layout">
         <div data-reveal>
           <div class="eyebrow">Explainable Intelligence</div>
