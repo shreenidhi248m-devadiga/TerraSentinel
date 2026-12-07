@@ -33,7 +33,7 @@
       terrainSummary:
         'Steep weathered basalt and lateritic slopes along the Bengaluru–Mangaluru freight corridor, characterized by intense monsoon orographic rainfall and engineered cut-slopes.',
       explanationNote:
-        'Illustrative high-saturation example: cumulative 72h rainfall and elevated soil moisture weigh most heavily alongside steep cut-slope geometry. Not a live forecast.',
+        'Demo sample: heavy 72h rainfall and elevated soil moisture weigh highest alongside steep cut-slopes.',
       rainfallSeries: [28, 42, 36, 58, 64, 82, 94],
       factors: [
         { label: '72h Rainfall Accumulation', value: '+0.41', pct: 86, tone: 'red' },
@@ -64,7 +64,7 @@
       terrainSummary:
         'High-elevation pass linking Chikkamagaluru and Dakshina Kannada across fractured gneissic ridges, hairpin bends, and seasonal valley streams.',
       explanationNote:
-        'Illustrative moderate-runoff example: moderate multi-day precipitation combines with hillside drainage load to elevate attention levels for routine inspection.',
+        'Demo sample: moderate multi-day rainfall and hillside drainage load elevate routine inspection priority.',
       rainfallSeries: [18, 24, 31, 40, 48, 53, 61],
       factors: [
         { label: '72h Rainfall Accumulation', value: '+0.26', pct: 62, tone: 'amber' },
@@ -95,7 +95,7 @@
       terrainSummary:
         'Dense rainforest escarpment with 14 hairpin curves descending toward Udupi district; high annual precipitation balanced in this demo case by steady drainage.',
       explanationNote:
-        'Illustrative baseline example: despite steady monsoon showers, subsurface moisture remains below sample saturation thresholds in this simulated state.',
+        'Demo sample: steady monsoon showers remain below simulated subsurface saturation thresholds.',
       rainfallSeries: [14, 19, 22, 26, 30, 34, 38],
       factors: [
         { label: '72h Rainfall Accumulation', value: '+0.14', pct: 38, tone: 'emerald' },

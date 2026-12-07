@@ -251,49 +251,35 @@
     <!-- ======================================================================
          Live Intelligence Preview
          ====================================================================== -->
-    <section class="section section--paper" id="preview" aria-labelledby="preview-title">
+    <section class="section section--paper section--preview" id="preview" aria-labelledby="preview-title">
       <div class="container">
-        <div class="preview-header-row" data-reveal>
-          <div class="section-header">
-            <div class="eyebrow">Live Intelligence Preview</div>
-            <h2 class="section-title" id="preview-title">Environmental Telemetry &amp; Explainable Triage</h2>
-            <p class="section-subtitle">
-              Inspect how spatial markers, rainfall trends, and contributing factors come together in one calm view. Select any corridor to update the analysis.
-            </p>
+        <div class="preview-header-bar" data-reveal>
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.45rem;">Live Intelligence Preview</div>
+            <h2 class="preview-title" id="preview-title">Environmental Telemetry &amp; Explainable Triage</h2>
           </div>
-          <span class="demo-badge demo-badge--amber">
-            DEMO DATA · SIMULATED OUTPUTS
-          </span>
-        </div>
 
-        <div class="preview-toolbar" data-reveal>
-          <div class="preview-toolbar__info">
-            <span class="demo-badge">
+          <div class="preview-controls">
+            <span class="demo-badge demo-badge--amber" title="Illustrative sample values only — no live sensor feeds">
               <span class="demo-dot" aria-hidden="true"></span>
               DEMO DATA
             </span>
-            <span class="preview-toolbar__note">
-              Illustrative sample values only — no live sensor feeds or official warnings.
-            </span>
-          </div>
-          <div class="preview-tabs" role="group" aria-label="Select corridor preview">
-            <button type="button" class="preview-tab is-active" data-corridor="shiradi" aria-pressed="true">Shiradi Ghat</button>
-            <button type="button" class="preview-tab" data-corridor="charmadi" aria-pressed="false">Charmadi Ghat</button>
-            <button type="button" class="preview-tab" data-corridor="agumbe" aria-pressed="false">Agumbe</button>
+            <div class="preview-tabs" role="group" aria-label="Select corridor preview">
+              <button type="button" class="preview-tab is-active" data-corridor="shiradi" aria-pressed="true">Shiradi Ghat</button>
+              <button type="button" class="preview-tab" data-corridor="charmadi" aria-pressed="false">Charmadi Ghat</button>
+              <button type="button" class="preview-tab" data-corridor="agumbe" aria-pressed="false">Agumbe</button>
+            </div>
           </div>
         </div>
 
         <div class="preview-bento" data-reveal>
           <!-- Card 1: Regional Map -->
           <article class="preview-card">
-            <div class="pane-head">
-              <div>
-                <h3 class="pane-head__title">Karnataka Western Ghats Map</h3>
-                <p class="pane-head__caption">Click any marker to inspect sample corridor data</p>
-              </div>
-              <span class="pane-head__sub">3 CORRIDORS</span>
+            <div class="pane-head pane-head--compact">
+              <h3 class="pane-head__title">Karnataka Western Ghats Map</h3>
+              <span class="pane-head__sub">3 DEMO CORRIDORS</span>
             </div>
-            <div class="map-stage">
+            <div class="map-stage map-stage--compact">
               <div id="preview-map" style="width:100%;height:100%;" aria-label="Interactive regional map of Karnataka Western Ghats sample locations"></div>
             </div>
           </article>
@@ -301,21 +287,18 @@
           <!-- Card 2: Rainfall Trend & Risk Distribution -->
           <article class="preview-card preview-card--stack">
             <div>
-              <div class="pane-head">
-                <div>
-                  <h3 class="pane-head__title">7-Day Rainfall Trend</h3>
-                  <p class="pane-head__caption">Simulated 24-hour precipitation vs. reference threshold</p>
-                </div>
-                <span class="pane-head__sub">mm / 24h</span>
+              <div class="pane-head pane-head--compact">
+                <h3 class="pane-head__title">7-Day Rainfall Trend</h3>
+                <span class="pane-head__sub">DEMO · mm / 24h</span>
               </div>
-              <div class="chart-box">
+              <div class="chart-box chart-box--compact">
                 <canvas id="rainfall-trend-chart" aria-label="Sample 7-day rainfall trend chart"></canvas>
               </div>
             </div>
 
             <div class="dist-summary">
-              <div class="pane-head" style="margin-bottom:0.75rem;">
-                <h3 class="pane-head__title">Simulated Risk Distribution</h3>
+              <div class="pane-head pane-head--compact" style="margin-bottom:0.5rem;">
+                <h3 class="pane-head__title">Risk Distribution</h3>
                 <span class="pane-head__sub">18 SEGMENTS (DEMO)</span>
               </div>
               <div class="risk-bar risk-bar--lg" role="img" aria-label="Illustrative segment distribution: 10 Low, 5 Moderate, 3 Elevated">
@@ -323,37 +306,22 @@
                 <div class="risk-bar__seg--mod" style="width: 27.8%;"></div>
                 <div class="risk-bar__seg--high" style="width: 16.7%;"></div>
               </div>
-              <div class="dist-metrics">
-                <div class="dist-metric">
-                  <span class="dist-metric__dot" style="background:var(--color-emerald-500);"></span>
-                  <span class="dist-metric__val">10</span>
-                  <span class="dist-metric__label">Low</span>
-                </div>
-                <div class="dist-metric">
-                  <span class="dist-metric__dot" style="background:var(--color-amber-500);"></span>
-                  <span class="dist-metric__val">5</span>
-                  <span class="dist-metric__label">Moderate</span>
-                </div>
-                <div class="dist-metric">
-                  <span class="dist-metric__dot" style="background:var(--color-red-500);"></span>
-                  <span class="dist-metric__val">3</span>
-                  <span class="dist-metric__label">Elevated</span>
-                </div>
+              <div class="dist-inline-legend">
+                <span><i style="background:var(--color-emerald-500);"></i><strong>10</strong> Low</span>
+                <span><i style="background:var(--color-amber-500);"></i><strong>5</strong> Moderate</span>
+                <span><i style="background:var(--color-red-500);"></i><strong>3</strong> Elevated</span>
               </div>
             </div>
           </article>
 
           <!-- Card 3: Recent Observations Table -->
           <article class="preview-card">
-            <div class="pane-head">
-              <div>
-                <h3 class="pane-head__title">Recent Observations</h3>
-                <p class="pane-head__caption">Illustrative corridor sample — click a row to inspect factors</p>
-              </div>
-              <span class="pane-head__sub">DEMO SAMPLE</span>
+            <div class="pane-head pane-head--compact">
+              <h3 class="pane-head__title">Recent Observations</h3>
+              <span class="pane-head__sub">CLICK ROW TO INSPECT</span>
             </div>
             <div class="obs-table-wrap">
-              <table class="obs-table">
+              <table class="obs-table obs-table--compact">
                 <thead>
                   <tr>
                     <th scope="col">Corridor</th>
@@ -403,25 +371,17 @@
 
           <!-- Card 4: Factor Explanation Preview -->
           <article class="preview-card">
-            <div class="pane-head">
-              <div>
-                <h3 class="pane-head__title">Factor Explanation</h3>
-                <p class="pane-head__caption">Relative model input weights for selected corridor</p>
-              </div>
+            <div class="pane-head pane-head--compact">
+              <h3 class="pane-head__title" id="explain-target-name">Shiradi Ghat (NH-75)</h3>
               <span id="explain-target-pill" class="status-pill status-pill--elevated">Elevated (Demo)</span>
             </div>
-            <div class="explain-mini">
-              <div class="explain-mini__target">
-                <span style="font-size:0.8125rem;color:var(--color-charcoal-500);">Selected Corridor</span>
-                <strong id="explain-target-name" style="font-size:0.95rem;">Shiradi Ghat (NH-75)</strong>
-              </div>
-
-              <div id="explain-factors-list" style="display:flex;flex-direction:column;gap:0.85rem;">
+            <div class="explain-mini explain-mini--compact">
+              <div id="explain-factors-list" style="display:flex;flex-direction:column;gap:0.62rem;">
                 <!-- Populated dynamically by main.js -->
               </div>
 
               <p class="explain-mini__note" id="explain-target-note">
-                Illustrative high-saturation example: cumulative 72h rainfall and elevated soil moisture weigh most heavily alongside steep cut-slope geometry.
+                High 72h rainfall and soil moisture drive this illustrative score.
               </p>
             </div>
           </article>
