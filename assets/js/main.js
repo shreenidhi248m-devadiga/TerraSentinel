@@ -35,6 +35,7 @@
       explanationNote:
         'Demo sample: heavy 72h rainfall and elevated soil moisture weigh highest alongside steep cut-slopes.',
       rainfallSeries: [28, 42, 36, 58, 64, 82, 94],
+      saturationSeries: [46, 54, 59, 68, 74, 81, 86],
       factors: [
         { label: '72h Rainfall Accumulation', value: '+0.41', pct: 86, tone: 'red' },
         { label: 'Soil Moisture Index', value: '+0.29', pct: 74, tone: 'amber' },
@@ -66,6 +67,7 @@
       explanationNote:
         'Demo sample: moderate multi-day rainfall and hillside drainage load elevate routine inspection priority.',
       rainfallSeries: [18, 24, 31, 40, 48, 53, 61],
+      saturationSeries: [38, 43, 49, 55, 62, 67, 71],
       factors: [
         { label: '72h Rainfall Accumulation', value: '+0.26', pct: 62, tone: 'amber' },
         { label: 'Soil Moisture Index', value: '+0.21', pct: 54, tone: 'amber' },
@@ -97,6 +99,7 @@
       explanationNote:
         'Demo sample: steady monsoon showers remain below simulated subsurface saturation thresholds.',
       rainfallSeries: [14, 19, 22, 26, 30, 34, 38],
+      saturationSeries: [34, 38, 42, 46, 51, 55, 58],
       factors: [
         { label: '72h Rainfall Accumulation', value: '+0.14', pct: 38, tone: 'emerald' },
         { label: 'Soil Moisture Index', value: '+0.11', pct: 32, tone: 'emerald' },
@@ -113,6 +116,8 @@
   let rainfallChart = null;
   let distributionChart = null;
   let xaiChart = null;
+  let comparisonChart = null;
+  let activeComparisonMetric = 'rainfall';
   let previewMap = null;
   let coverageMap = null;
   const previewMarkers = {};
@@ -502,6 +507,7 @@
     if (rainfallChart) {
       rainfallChart.options.scales.y.grid.color = theme.grid;
       rainfallChart.options.scales.y.ticks.color = theme.text;
+      rainfallChart.options.scales.y1.ticks.color = theme.text;
       rainfallChart.options.scales.x.ticks.color = theme.text;
       rainfallChart.options.plugins.legend.labels.color = theme.strongText;
       rainfallChart.update('none');
@@ -517,6 +523,13 @@
       xaiChart.options.scales.x.ticks.color = theme.text;
       xaiChart.options.scales.y.ticks.color = theme.strongText;
       xaiChart.update('none');
+    }
+    if (comparisonChart) {
+      comparisonChart.options.scales.y.grid.color = theme.grid;
+      comparisonChart.options.scales.y.ticks.color = theme.text;
+      comparisonChart.options.scales.x.ticks.color = theme.text;
+      comparisonChart.options.plugins.legend.labels.color = theme.strongText;
+      comparisonChart.update('none');
     }
   }
 
@@ -556,67 +569,109 @@
     window.Chart.defaults.font.family = "'Inter', sans-serif";
     window.Chart.defaults.color = theme.text;
 
-    // 1. Sample Rainfall Trend Chart
+    const crosshairPlugin = {
+      id: 'ghatCrosshair',
+      afterDatasetsDraw(chart) {
+        if (!chart.tooltip || !chart.tooltip._active || !chart.tooltip._active.length) return;
+        const activePoint = chart.tooltip._active[0];
+        const ctx = chart.ctx;
+        const x = activePoint.element.x;
+        const topY = chart.scales.y.top;
+        const bottomY = chart.scales.y.bottom;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(x, topY);
+        ctx.lineTo(x, bottomY);
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    // 1. Sample Rainfall & Saturation Combo Chart
     const rainCanvas = document.getElementById('rainfall-trend-chart');
     if (rainCanvas) {
       const initial = CORRIDORS[activeCorridorId];
       rainfallChart = new window.Chart(rainCanvas, {
-        type: 'line',
+        type: 'bar',
         data: {
           labels: DAYS_LABELS,
           datasets: [
             {
-              label: `${initial.name} (Demo mm/24h)`,
-              data: initial.rainfallSeries,
-              borderColor: '#059669',
-              backgroundColor: 'rgba(16, 185, 129, 0.14)',
-              borderWidth: 2.25,
-              tension: 0.35,
-              fill: true,
-              pointRadius: 3.5,
-              pointBackgroundColor: '#11241b',
-              pointBorderColor: '#fcfbf8',
-              pointBorderWidth: 1.5
+              type: 'line',
+              label: 'Saturation (%)',
+              data: initial.saturationSeries,
+              yAxisID: 'y1',
+              borderColor: '#d97706',
+              backgroundColor: 'rgba(217, 119, 6, 0.12)',
+              borderWidth: 2,
+              tension: 0.38,
+              pointRadius: 2.8,
+              pointHoverRadius: 4.5,
+              pointBackgroundColor: '#d97706',
+              order: 1
             },
             {
-              label: 'Illustrative Saturation Ref (70 mm)',
-              data: [70, 70, 70, 70, 70, 70, 70],
-              borderColor: '#d97706',
-              borderWidth: 1.4,
-              borderDash: [5, 5],
-              pointRadius: 0,
-              fill: false
+              type: 'bar',
+              label: `${initial.shortRoute} Rainfall (mm)`,
+              data: initial.rainfallSeries,
+              yAxisID: 'y',
+              backgroundColor: 'rgba(16, 185, 129, 0.34)',
+              hoverBackgroundColor: 'rgba(16, 185, 129, 0.58)',
+              borderColor: '#059669',
+              borderWidth: 1,
+              borderRadius: 4,
+              barPercentage: 0.56,
+              order: 2
             }
           ]
         },
+        plugins: [crosshairPlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: { duration: prefersReducedMotion ? 0 : 500 },
+          interaction: { mode: 'index', intersect: false },
+          animation: { duration: prefersReducedMotion ? 0 : 480 },
           plugins: {
             legend: {
               display: true,
               position: 'top',
-              align: 'end',
-              labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, font: { size: 11 } }
+              align: 'center',
+              labels: { boxWidth: 9, boxHeight: 9, usePointStyle: true, padding: 12, font: { size: 10.5 }, color: theme.strongText }
             },
             tooltip: {
               backgroundColor: '#11241b',
               titleColor: '#fcfbf8',
               bodyColor: '#e2e8e4',
-              padding: 10
+              padding: 10,
+              callbacks: {
+                label: (ctx) =>
+                  ctx.dataset.yAxisID === 'y1'
+                    ? ` Saturation: ${ctx.raw}% (Demo)`
+                    : ` Rainfall: ${ctx.raw} mm (Demo)`
+              }
             }
           },
           scales: {
             y: {
+              position: 'left',
               beginAtZero: true,
               suggestedMax: 110,
-              grid: { color: 'rgba(27, 32, 30, 0.06)' },
-              ticks: { font: { size: 11 }, callback: (v) => `${v} mm` }
+              grid: { color: theme.grid },
+              ticks: { font: { size: 10.5 }, color: theme.text, callback: (v) => `${v}mm` }
+            },
+            y1: {
+              position: 'right',
+              min: 20,
+              max: 100,
+              grid: { display: false },
+              ticks: { font: { size: 10.5 }, color: theme.text, callback: (v) => `${v}%` }
             },
             x: {
               grid: { display: false },
-              ticks: { font: { size: 11 } }
+              ticks: { font: { size: 10.5 }, color: theme.text }
             }
           }
         }
@@ -730,6 +785,102 @@
         }
       });
     }
+
+    // 4. Multi-Corridor Environmental Comparison Chart
+    const compCanvas = document.getElementById('corridor-comparison-chart');
+    if (compCanvas) {
+      const ctx = compCanvas.getContext('2d');
+      const makeGrad = (rgbaTop) => {
+        const g = ctx.createLinearGradient(0, 0, 0, 240);
+        g.addColorStop(0, rgbaTop);
+        g.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        return g;
+      };
+
+      comparisonChart = new window.Chart(compCanvas, {
+        type: 'line',
+        data: {
+          labels: DAYS_LABELS,
+          datasets: [
+            {
+              label: 'Shiradi Ghat (NH-75)',
+              data: CORRIDORS.shiradi.rainfallSeries,
+              borderColor: '#dc2626',
+              backgroundColor: makeGrad('rgba(220, 38, 38, 0.16)'),
+              borderWidth: 2.25,
+              tension: 0.36,
+              fill: true,
+              pointRadius: 3.5,
+              pointHoverRadius: 5.5,
+              pointBackgroundColor: '#dc2626'
+            },
+            {
+              label: 'Charmadi Ghat (NH-73)',
+              data: CORRIDORS.charmadi.rainfallSeries,
+              borderColor: '#d97706',
+              backgroundColor: makeGrad('rgba(217, 119, 6, 0.12)'),
+              borderWidth: 2.25,
+              tension: 0.36,
+              fill: true,
+              pointRadius: 3.5,
+              pointHoverRadius: 5.5,
+              pointBackgroundColor: '#d97706'
+            },
+            {
+              label: 'Agumbe (SH-27)',
+              data: CORRIDORS.agumbe.rainfallSeries,
+              borderColor: '#10b981',
+              backgroundColor: makeGrad('rgba(16, 185, 129, 0.12)'),
+              borderWidth: 2.25,
+              tension: 0.36,
+              fill: true,
+              pointRadius: 3.5,
+              pointHoverRadius: 5.5,
+              pointBackgroundColor: '#10b981'
+            }
+          ]
+        },
+        plugins: [crosshairPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          animation: { duration: prefersReducedMotion ? 0 : 480 },
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+              align: 'center',
+              labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 14, font: { size: 11.5 }, color: theme.strongText }
+            },
+            tooltip: {
+              backgroundColor: '#11241b',
+              titleColor: '#fcfbf8',
+              bodyColor: '#e2e8e4',
+              padding: 11,
+              callbacks: {
+                label: (ctx) =>
+                  activeComparisonMetric === 'saturation'
+                    ? ` ${ctx.dataset.label}: ${ctx.raw}% saturation (Demo)`
+                    : ` ${ctx.dataset.label}: ${ctx.raw} mm / 24h (Demo)`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              suggestedMax: 110,
+              grid: { color: theme.grid },
+              ticks: { font: { size: 11 }, color: theme.text, callback: (v) => `${v} mm` }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11 }, color: theme.text }
+            }
+          }
+        }
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -783,10 +934,11 @@
     }
     if (explainNote) explainNote.textContent = data.explanationNote;
 
-    // 4. Update Rainfall Chart
+    // 4. Update Rainfall & Saturation Combo Chart
     if (rainfallChart) {
-      rainfallChart.data.datasets[0].label = `${data.name} (Demo mm/24h)`;
-      rainfallChart.data.datasets[0].data = data.rainfallSeries;
+      rainfallChart.data.datasets[0].data = data.saturationSeries;
+      rainfallChart.data.datasets[1].label = `${data.shortRoute} Rainfall (mm)`;
+      rainfallChart.data.datasets[1].data = data.rainfallSeries;
       rainfallChart.update();
     }
 
@@ -843,6 +995,34 @@
         coverageMap.panTo(data.coords, { animate: !prefersReducedMotion });
       }
     }
+  }
+
+  function initComparisonSwitcher() {
+    const buttons = document.querySelectorAll('.comparison-tab[data-metric]');
+    if (!buttons.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const metric = btn.dataset.metric;
+        if (!metric || !comparisonChart) return;
+        activeComparisonMetric = metric;
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        const isSat = metric === 'saturation';
+        comparisonChart.data.datasets[0].data = isSat ? CORRIDORS.shiradi.saturationSeries : CORRIDORS.shiradi.rainfallSeries;
+        comparisonChart.data.datasets[1].data = isSat ? CORRIDORS.charmadi.saturationSeries : CORRIDORS.charmadi.rainfallSeries;
+        comparisonChart.data.datasets[2].data = isSat ? CORRIDORS.agumbe.saturationSeries : CORRIDORS.agumbe.rainfallSeries;
+
+        comparisonChart.options.scales.y.suggestedMax = isSat ? 100 : 110;
+        comparisonChart.options.scales.y.ticks.callback = (v) => (isSat ? `${v}%` : `${v} mm`);
+        comparisonChart.update();
+      });
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -930,8 +1110,16 @@
 
     initCharts();
     syncChartsTheme();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (rainfallChart) rainfallChart.update('none');
+        if (comparisonChart) comparisonChart.update('none');
+        if (xaiChart) xaiChart.update('none');
+      });
+    }
     initThemeToggle();
     bindCorridorControls();
+    initComparisonSwitcher();
     initXaiSwitcher();
     selectCorridor('shiradi', false);
   });

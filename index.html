@@ -288,11 +288,11 @@
           <article class="preview-card preview-card--stack">
             <div>
               <div class="pane-head pane-head--compact">
-                <h3 class="pane-head__title">7-Day Rainfall Trend</h3>
-                <span class="pane-head__sub">DEMO · mm / 24h</span>
+                <h3 class="pane-head__title">Rainfall &amp; Saturation Trend</h3>
+                <span class="pane-head__sub">DEMO · mm &amp; %</span>
               </div>
               <div class="chart-box chart-box--compact">
-                <canvas id="rainfall-trend-chart" aria-label="Sample 7-day rainfall trend chart"></canvas>
+                <canvas id="rainfall-trend-chart" aria-label="Sample 7-day rainfall and soil saturation combo chart"></canvas>
               </div>
             </div>
 
@@ -610,26 +610,23 @@
     <!-- ======================================================================
          Regional Coverage
          ====================================================================== -->
-    <section class="section section--paper" id="coverage" aria-labelledby="coverage-title">
+    <section class="section section--paper section--coverage" id="coverage" aria-labelledby="coverage-title">
       <div class="container">
-        <div class="preview-header-row" data-reveal>
-          <div class="section-header">
-            <div class="eyebrow">Regional Coverage</div>
-            <h2 class="section-title" id="coverage-title">Focused on Karnataka's Western Ghats</h2>
-            <p class="section-subtitle">
-              Select a ghat corridor below or on the map to inspect its illustrative terrain profile and sample corridor metadata.
-            </p>
+        <div class="preview-header-bar" data-reveal>
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.45rem;">Regional Coverage</div>
+            <h2 class="preview-title" id="coverage-title">Focused on Karnataka's Western Ghats</h2>
           </div>
           <span class="demo-badge">ILLUSTRATIVE REGIONAL SAMPLE</span>
         </div>
 
         <div class="coverage-grid">
           <div class="coverage-map-card" data-reveal>
-            <div class="map-stage map-stage--tall">
+            <div class="map-stage map-stage--coverage">
               <div id="coverage-map" style="width:100%;height:100%;" aria-label="Interactive Western Ghats regional coverage map"></div>
               <div class="map-overlay-tag">ILLUSTRATIVE COVERAGE · NOT LIVE TELEMETRY</div>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8125rem;color:var(--color-charcoal-500);padding-inline:0.25rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--color-charcoal-500);padding-inline:0.15rem;">
               <span>Click any marker to preview corridor details</span>
               <span style="font-family:var(--font-mono);">12.8°N – 13.5°N</span>
             </div>
@@ -638,27 +635,27 @@
           <div class="coverage-sidebar" data-reveal>
             <div class="corridor-selector" role="group" aria-label="Western Ghats Corridors">
               <button type="button" class="corridor-card is-active" data-corridor="shiradi" aria-pressed="true">
-                <div>
-                  <div class="corridor-card__title">Shiradi Ghat</div>
-                  <div class="corridor-card__meta">NH-75 · Sakleshpur – Gundya · 12.83°N, 75.77°E</div>
+                <div class="corridor-card__title">Shiradi Ghat</div>
+                <div class="corridor-card__row">
+                  <span class="corridor-card__meta">NH-75</span>
+                  <span class="status-pill status-pill--elevated">Elevated</span>
                 </div>
-                <span class="status-pill status-pill--elevated">Elevated (Demo)</span>
               </button>
 
               <button type="button" class="corridor-card" data-corridor="charmadi" aria-pressed="false">
-                <div>
-                  <div class="corridor-card__title">Charmadi Ghat</div>
-                  <div class="corridor-card__meta">NH-73 · Mudigere – Kottigehara · 13.08°N, 75.44°E</div>
+                <div class="corridor-card__title">Charmadi Ghat</div>
+                <div class="corridor-card__row">
+                  <span class="corridor-card__meta">NH-73</span>
+                  <span class="status-pill status-pill--moderate">Moderate</span>
                 </div>
-                <span class="status-pill status-pill--moderate">Moderate (Demo)</span>
               </button>
 
               <button type="button" class="corridor-card" data-corridor="agumbe" aria-pressed="false">
-                <div>
-                  <div class="corridor-card__title">Agumbe</div>
-                  <div class="corridor-card__meta">SH-27 · Thirthahalli – Someshwara · 13.50°N, 75.09°E</div>
+                <div class="corridor-card__title">Agumbe</div>
+                <div class="corridor-card__row">
+                  <span class="corridor-card__meta">SH-27</span>
+                  <span class="status-pill status-pill--low">Low</span>
                 </div>
-                <span class="status-pill status-pill--low">Low (Demo)</span>
               </button>
             </div>
 
@@ -666,18 +663,15 @@
             <div class="corridor-detail-panel" aria-live="polite">
               <div class="corridor-detail-panel__head">
                 <div>
-                  <div style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--color-charcoal-500);text-transform:uppercase;">
-                    Location Detail Preview (Illustrative)
-                  </div>
-                  <h3 id="coverage-detail-title" style="font-size:1.25rem;margin-top:0.15rem;">Shiradi Ghat</h3>
+                  <h3 id="coverage-detail-title" style="font-size:1.1rem;">Shiradi Ghat</h3>
+                  <p id="coverage-detail-route" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--color-emerald-700);margin-top:0.15rem;">
+                    NH-75 · Sakleshpur – Gundya
+                  </p>
                 </div>
                 <span id="coverage-detail-pill" class="status-pill status-pill--elevated">Elevated (Demo)</span>
               </div>
 
-              <p id="coverage-detail-route" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--color-emerald-700);margin-bottom:0.65rem;">
-                NH-75 · Sakleshpur – Gundya
-              </p>
-              <p id="coverage-detail-summary" style="font-size:0.92rem;color:var(--color-charcoal-700);line-height:1.6;">
+              <p id="coverage-detail-summary" style="font-size:0.86rem;color:var(--color-charcoal-700);line-height:1.5;">
                 Steep weathered basalt and lateritic slopes along the Bengaluru–Mangaluru freight corridor, characterized by intense monsoon orographic rainfall and engineered cut-slopes.
               </p>
 
@@ -695,15 +689,28 @@
                   <div class="spec-box__val" id="coverage-detail-coords">12.83°N, 75.77°E</div>
                 </div>
                 <div class="spec-box">
-                  <div class="spec-box__label">Historical Reference</div>
+                  <div class="spec-box__label">Historical Ref</div>
                   <div class="spec-box__val" id="coverage-detail-hist">14 logged records</div>
                 </div>
               </div>
-
-              <div style="font-size:0.78rem;color:var(--color-charcoal-500);">
-                Note: Displayed indicators represent illustrative sample states for interface demonstration—not live measurements or official hazard status.
-              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Multi-Corridor Analytical Comparison Graph -->
+        <div class="comparison-panel" data-reveal>
+          <div class="comparison-panel__head">
+            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <h3 style="font-size:1rem;">Multi-Corridor Monsoon Profile Comparison</h3>
+              <span class="demo-badge">DEMO DATA</span>
+            </div>
+            <div class="xai-scenario-tabs" role="group" aria-label="Select comparison metric">
+              <button type="button" class="comparison-tab is-active" data-metric="rainfall" aria-pressed="true">Rainfall (mm/24h)</button>
+              <button type="button" class="comparison-tab" data-metric="saturation" aria-pressed="false">Soil Saturation (%)</button>
+            </div>
+          </div>
+          <div class="chart-box chart-box--comparison">
+            <canvas id="corridor-comparison-chart" aria-label="Multi-corridor 7-day rainfall and saturation comparison graph"></canvas>
           </div>
         </div>
       </div>
