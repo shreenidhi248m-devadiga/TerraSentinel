@@ -21,3 +21,115 @@ body {
   color: #17231d;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
+
+@media (min-width: 1024px) {
+  .auth-main {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .auth-content {
+    max-width: 32.5rem;
+  }
+
+  .auth-card {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .auth-card-topline,
+  .auth-card-tabs {
+    margin-bottom: 1rem;
+  }
+
+  .auth-card-intro {
+    margin-bottom: 0.75rem;
+  }
+
+  .auth-card label[for] {
+    margin-bottom: 0.375rem;
+  }
+
+  .auth-form-fields > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.625rem;
+  }
+
+  .auth-demo-fill,
+  .auth-form-options,
+  .signup-terms {
+    margin-top: 0.625rem;
+  }
+
+  .auth-form-submit {
+    height: 2.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .auth-form-footer,
+  .auth-legal {
+    margin-top: 0.75rem;
+  }
+
+  .auth-card input:not([type='checkbox']) {
+    height: 2.75rem;
+  }
+
+  .auth-demo-fill {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .auth-main {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .auth-card {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+
+  .auth-card-topline,
+  .auth-card-tabs {
+    margin-bottom: 0.75rem;
+  }
+
+  .auth-card-intro {
+    margin-bottom: 0.5rem;
+  }
+
+  .auth-card label[for] {
+    margin-bottom: 0.25rem;
+  }
+
+  .auth-form-fields > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.375rem;
+  }
+
+  .auth-demo-fill,
+  .auth-form-options,
+  .signup-terms {
+    margin-top: 0.5rem;
+  }
+
+  .auth-form-submit {
+    height: 2.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .auth-form-footer,
+  .auth-legal {
+    margin-top: 0.5rem;
+  }
+
+  .auth-card input:not([type='checkbox']) {
+    height: 2.5rem;
+  }
+
+  .auth-demo-fill {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}

@@ -19,7 +19,7 @@ import './auth.css';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function PasswordField({ id, label, value, onChange, error, autoComplete }) {
+function PasswordField({ id, label, value, onChange, error, autoComplete, placeholder }) {
   const [visible, setVisible] = useState(false);
 
   return (
@@ -39,6 +39,7 @@ function PasswordField({ id, label, value, onChange, error, autoComplete }) {
           value={value}
           onChange={onChange}
           autoComplete={autoComplete}
+          placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
           className={`h-12 w-full rounded-xl border bg-white pl-10 pr-12 text-[15px] text-ink shadow-[0_1px_2px_rgba(18,59,42,0.03)] transition placeholder:text-[#9AA49D] ${
@@ -65,7 +66,7 @@ function PasswordField({ id, label, value, onChange, error, autoComplete }) {
   );
 }
 
-function TextField({ id, label, type = 'text', value, onChange, error, icon: Icon, autoComplete }) {
+function TextField({ id, label, type = 'text', value, onChange, error, icon: Icon, autoComplete, placeholder }) {
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
@@ -85,6 +86,7 @@ function TextField({ id, label, type = 'text', value, onChange, error, icon: Ico
           value={value}
           onChange={onChange}
           autoComplete={autoComplete}
+          placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
           className={`h-12 w-full rounded-xl border bg-white text-[15px] text-ink shadow-[0_1px_2px_rgba(18,59,42,0.03)] transition placeholder:text-[#9AA49D] ${
@@ -128,7 +130,7 @@ function BrandPanel() {
   ];
 
   return (
-    <aside className="relative hidden min-h-[calc(100vh-32px)] overflow-hidden rounded-[22px] bg-[#0E3324] lg:flex lg:w-[48%] lg:flex-col">
+    <aside className="relative hidden min-h-[calc(100vh-32px)] overflow-hidden rounded-[22px] bg-[#0E3324] lg:flex lg:min-h-[calc(100vh-72px)] lg:w-[48%] lg:flex-col">
       <img
         src="/assets/images/hero-western-ghats.jpg"
         alt=""
@@ -161,19 +163,9 @@ function BrandPanel() {
       <div className="relative z-10 flex h-full flex-col p-9 xl:p-12">
         <div className="flex items-center justify-between">
           <BrandMark />
-          <div className="flex items-center gap-2">
-            <a
-              href="/"
-              className="flex h-9 items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 text-[9px] font-bold uppercase tracking-[0.14em] text-[#E1ECE6] backdrop-blur-sm transition hover:border-white/25 hover:bg-white/10"
-              aria-label="Go to landing page"
-            >
-              <Home className="h-3.5 w-3.5" />
-              Home
-            </a>
-            <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#C5D9CF] backdrop-blur-sm xl:flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#79C99E] shadow-[0_0_10px_rgba(121,201,158,0.9)]" />
-              System online
-            </div>
+          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#C5D9CF] backdrop-blur-sm xl:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#79C99E] shadow-[0_0_10px_rgba(121,201,158,0.9)]" />
+            System online
           </div>
         </div>
 
@@ -313,21 +305,7 @@ function LoginForm({ onModeChange }) {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#DDEBE0] bg-[#F4F8F3] px-3.5 py-3">
-        <div>
-          <p className="text-xs font-semibold text-[#345544]">Just exploring?</p>
-          <p className="mt-0.5 text-[11px] leading-4 text-[#718078]">Fill in sample sign-in details.</p>
-        </div>
-        <button
-          type="button"
-          onClick={fillDemoCredentials}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#C9DDCE] bg-white px-3 py-2 text-xs font-bold text-forest transition hover:border-[#9DC3A9] hover:bg-[#F9FCF9]"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-emerald" />
-          Autofill demo
-        </button>
-      </div>
-      <div className="space-y-4">
+      <div className="auth-form-fields login-fields space-y-4">
         <TextField
           id="login-email"
           label="Email address"
@@ -337,6 +315,7 @@ function LoginForm({ onModeChange }) {
           error={errors.email}
           icon={Mail}
           autoComplete="email"
+          placeholder="you@example.com"
         />
         <PasswordField
           id="login-password"
@@ -345,10 +324,26 @@ function LoginForm({ onModeChange }) {
           onChange={update('password')}
           error={errors.password}
           autoComplete="current-password"
+          placeholder="Enter your password"
         />
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-4">
+      <div className="auth-demo-fill mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#C9E1CE] bg-[#EAF5EC] px-3.5 py-3">
+        <div>
+          <p className="text-xs font-semibold text-[#345544]">Just exploring?</p>
+          <p className="mt-0.5 text-[11px] leading-4 text-[#63786A]">Fill in sample sign-in details.</p>
+        </div>
+        <button
+          type="button"
+          onClick={fillDemoCredentials}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#B8D7C0] bg-white px-3 py-2 text-xs font-bold text-forest transition hover:border-[#91C19F] hover:bg-[#F7FBF7]"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-emerald" />
+          Autofill demo
+        </button>
+      </div>
+
+      <div className="auth-form-options mt-4 flex items-center justify-between gap-4">
         <label className="flex cursor-pointer items-center gap-2 text-sm text-[#59675F]">
           <input
             type="checkbox"
@@ -383,7 +378,7 @@ function LoginForm({ onModeChange }) {
       <button
         type="submit"
         disabled={loading}
-        className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
+        className="auth-form-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
       >
         {loading ? (
           <>
@@ -398,7 +393,7 @@ function LoginForm({ onModeChange }) {
         )}
       </button>
 
-      <p className="mt-5 text-center text-sm text-[#69766F]">
+      <p className="auth-form-footer mt-5 text-center text-sm text-[#69766F]">
         New to TerraSentinel?{' '}
         <button
           type="button"
@@ -466,7 +461,7 @@ function SignupForm({ onModeChange }) {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="space-y-3.5">
+      <div className="auth-form-fields signup-fields space-y-3.5">
         <TextField
           id="signup-name"
           label="Full name"
@@ -474,6 +469,7 @@ function SignupForm({ onModeChange }) {
           onChange={update('name')}
           error={errors.name}
           autoComplete="name"
+          placeholder="Your full name"
         />
         <TextField
           id="signup-email"
@@ -484,6 +480,7 @@ function SignupForm({ onModeChange }) {
           error={errors.email}
           icon={Mail}
           autoComplete="email"
+          placeholder="name@company.com"
         />
         <div>
           <PasswordField
@@ -493,6 +490,7 @@ function SignupForm({ onModeChange }) {
             onChange={update('password')}
             error={errors.password}
             autoComplete="new-password"
+            placeholder="Create a password"
           />
           <PasswordStrength password={values.password} />
         </div>
@@ -503,10 +501,11 @@ function SignupForm({ onModeChange }) {
           onChange={update('confirmPassword')}
           error={errors.confirmPassword}
           autoComplete="new-password"
+          placeholder="Re-enter your password"
         />
       </div>
 
-      <div className="mt-4">
+      <div className="signup-terms mt-4">
         <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-5 text-[#59675F]">
           <input
             type="checkbox"
@@ -544,7 +543,7 @@ function SignupForm({ onModeChange }) {
       <button
         type="submit"
         disabled={loading}
-        className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
+        className="auth-form-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
       >
         {loading ? (
           <>
@@ -559,7 +558,7 @@ function SignupForm({ onModeChange }) {
         )}
       </button>
 
-      <p className="mt-5 text-center text-sm text-[#69766F]">
+      <p className="auth-form-footer mt-5 text-center text-sm text-[#69766F]">
         Already have an account?{' '}
         <button
           type="button"
@@ -577,8 +576,8 @@ function AuthCard() {
   const [mode, setMode] = useState('login');
 
   return (
-    <main className="flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center bg-[linear-gradient(180deg,#FBFCFA_0%,#FBFCFA_48%,#EFF6F0_100%)] px-5 py-8 sm:px-8 lg:px-10 xl:px-14">
-      <div className="w-full max-w-[440px]">
+    <main className="auth-main flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center bg-[linear-gradient(180deg,#FBFCFA_0%,#FBFCFA_48%,#EFF6F0_100%)] px-5 py-8 sm:px-8 lg:min-h-[calc(100vh-72px)] lg:px-10 xl:px-14">
+      <div className="auth-content w-full max-w-[440px]">
         <div className="mb-6 flex items-center justify-between lg:hidden">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-forest text-[#85CDAA]">
@@ -598,8 +597,8 @@ function AuthCard() {
           </a>
         </div>
 
-        <div className="rounded-[24px] border border-[#E5EAE6] bg-white px-5 py-6 shadow-[0_22px_70px_rgba(18,59,42,0.09)] sm:px-9 sm:py-8">
-          <div className="mb-7 flex items-center justify-between">
+        <div className="auth-card rounded-[24px] border border-[#BFD8C4] bg-[linear-gradient(145deg,#EAF3E9_0%,#DFEDDF_100%)] px-5 py-6 shadow-[0_24px_70px_rgba(18,59,42,0.16),inset_0_1px_0_rgba(255,255,255,0.8)] sm:px-9 sm:py-8">
+          <div className="auth-card-topline mb-7 flex items-center justify-between">
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#88958D]">Secure workspace</p>
             <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#718078]">
               <LockKeyhole className="h-3.5 w-3.5" />
@@ -607,7 +606,7 @@ function AuthCard() {
             </div>
           </div>
 
-          <div className="mb-6 grid grid-cols-2 rounded-[12px] border border-[#E8ECE8] bg-[#F5F7F4] p-1" role="tablist" aria-label="Authentication options">
+          <div className="auth-card-tabs mb-6 grid grid-cols-2 rounded-[12px] border border-[#E8ECE8] bg-[#F5F7F4] p-1" role="tablist" aria-label="Authentication options">
             <button
               type="button"
               role="tab"
@@ -632,8 +631,8 @@ function AuthCard() {
             </button>
           </div>
 
-          <div key={mode} className="animate-[fade-in_180ms_ease-out]">
-            <div className="mb-5">
+          <div key={mode} className="auth-card-content animate-[fade-in_180ms_ease-out]">
+            <div className="auth-card-intro mb-5">
               <h2 className="text-[24px] font-bold tracking-[-0.02em] text-ink">
                 {mode === 'login' ? 'Welcome back' : 'Create your account'}
               </h2>
@@ -651,7 +650,7 @@ function AuthCard() {
           </div>
         </div>
 
-        <p className="mt-5 text-center text-xs text-[#839087]">
+        <p className="auth-legal mt-5 text-center text-xs text-[#839087]">
           © 2026 TerraSentinel AI. All rights reserved.
         </p>
       </div>
@@ -661,8 +660,16 @@ function AuthCard() {
 
 function App() {
   return (
-    <div className="min-h-screen bg-canvas p-0 lg:p-4">
-      <div className="mx-auto flex min-h-[calc(100vh-32px)] max-w-[1440px] overflow-hidden rounded-none bg-canvas lg:rounded-[26px]">
+    <div className="relative min-h-screen bg-canvas p-0 lg:px-4 lg:pb-4 lg:pt-14">
+      <a
+        href="/"
+        className="absolute left-4 top-2 z-20 hidden h-9 items-center gap-2 rounded-full border border-[#D2E3D5] bg-white px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-forest shadow-[0_4px_14px_rgba(18,59,42,0.08)] transition hover:bg-[#F0F6F1] lg:flex"
+        aria-label="Go to landing page"
+      >
+        <Home className="h-3.5 w-3.5" />
+        Home
+      </a>
+      <div className="mx-auto flex min-h-[calc(100vh-32px)] max-w-[1440px] overflow-hidden rounded-none bg-canvas lg:min-h-[calc(100vh-72px)] lg:rounded-[26px]">
         <BrandPanel />
         <AuthCard />
       </div>
