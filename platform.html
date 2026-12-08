@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Platform Preview — GhatGuard AI</title>
-  <meta name="description" content="Placeholder destination for the GhatGuard AI operational dashboard workspace.">
+  <meta name="description" content="Interactive GhatGuard AI operational dashboard demo for Karnataka Western Ghats corridor monitoring.">
   <meta name="theme-color" content="#11241B">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script>
     (function () {
       try {
@@ -72,72 +73,139 @@
     </div>
   </header>
 
-  <main id="main-content" class="platform-page-hero">
-    <div class="container">
-      <div class="platform-placeholder-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;">
-          <div class="eyebrow" style="margin-bottom:0;">Platform Destination Placeholder</div>
-          <span class="demo-badge demo-badge--amber">WORKSPACE IN DEVELOPMENT</span>
+  <main id="main-content" class="platform-dashboard">
+    <div class="container platform-dashboard__inner">
+      <div class="platform-dashboard__header">
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.45rem;">Operations Console</div>
+          <h1 class="section-title" style="font-size:clamp(1.75rem,4vw,2.5rem);">Western Ghats Corridor Monitor</h1>
         </div>
-
-        <h1 class="section-title" style="margin-bottom:0.85rem;">
-          GhatGuard AI Operational Workspace
-        </h1>
-        <p class="section-subtitle" style="margin-bottom:1.5rem;">
-          This route is the designated placeholder destination for the full GhatGuard AI analytics dashboard. Live sensor ingestion, authenticated agency workspaces, and historical corridor datasets are not yet deployed on this public landing site.
-        </p>
-
-        <div class="platform-roadmap">
-          <div class="platform-roadmap__item">
-            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--color-emerald-700);margin-bottom:0.35rem;">MODULE 01</div>
-            <h2 style="font-size:1rem;margin-bottom:0.35rem;">Corridor GIS Explorer</h2>
-            <p style="font-size:0.85rem;color:var(--color-charcoal-500);">
-              Interactive Western Ghats segment inspection available in the landing-page Demo Console.
-            </p>
-          </div>
-          <div class="platform-roadmap__item">
-            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--color-emerald-700);margin-bottom:0.35rem;">MODULE 02</div>
-            <h2 style="font-size:1rem;margin-bottom:0.35rem;">Explainability Workbench</h2>
-            <p style="font-size:0.85rem;color:var(--color-charcoal-500);">
-              Factor attribution breakdowns and limitation annotations for expert triage review.
-            </p>
-          </div>
-          <div class="platform-roadmap__item">
-            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--color-emerald-700);margin-bottom:0.35rem;">MODULE 03</div>
-            <h2 style="font-size:1rem;margin-bottom:0.35rem;">Alert Audit Trail</h2>
-            <p style="font-size:0.85rem;color:var(--color-charcoal-500);">
-              Planned human-in-the-loop review logs for road safety and disaster management teams.
-            </p>
-          </div>
+        <div class="platform-status">
+          <span class="demo-badge demo-badge--amber">DEMO WORKSPACE</span>
+          <span class="platform-status__time" id="platform-sample-time">Demo Sample · 06:30 IST</span>
         </div>
+      </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-bottom:2rem;">
-          <a href="index.html#preview" class="btn btn--primary">Open Interactive Demo Console</a>
-          <a href="index.html" class="btn btn--outline">Back to Overview</a>
-        </div>
+      <div class="platform-corridor-tabs" role="group" aria-label="Select monitored corridor">
+        <button type="button" class="platform-corridor-btn is-active" data-corridor="shiradi" aria-pressed="true">Shiradi Ghat</button>
+        <button type="button" class="platform-corridor-btn" data-corridor="charmadi" aria-pressed="false">Charmadi Ghat</button>
+        <button type="button" class="platform-corridor-btn" data-corridor="agumbe" aria-pressed="false">Agumbe</button>
+      </div>
 
-        <hr style="border:none;border-top:var(--border-light);margin-block:2rem;">
+      <section class="platform-kpis" aria-label="Corridor summary">
+        <article class="platform-kpi">
+          <span class="platform-kpi__label">Selected Corridor</span>
+          <strong id="platform-corridor-name">Shiradi Ghat</strong>
+          <span id="platform-corridor-route" class="platform-kpi__meta">NH-75 · Sakleshpur – Gundya</span>
+        </article>
+        <article class="platform-kpi">
+          <span class="platform-kpi__label">Current Risk</span>
+          <strong id="platform-corridor-status" class="platform-risk platform-risk--elevated">Elevated</strong>
+          <span class="platform-kpi__meta">Illustrative model output</span>
+        </article>
+        <article class="platform-kpi">
+          <span class="platform-kpi__label">72h Rainfall</span>
+          <strong id="platform-rainfall">248 mm</strong>
+          <span class="platform-kpi__meta">Demo cumulative observation</span>
+        </article>
+        <article class="platform-kpi">
+          <span class="platform-kpi__label">Soil Saturation</span>
+          <strong id="platform-soil">0.86 idx</strong>
+          <span class="platform-kpi__meta">Illustrative moisture index</span>
+        </article>
+      </section>
 
-        <section id="contact-placeholder" style="margin-bottom:1.5rem;">
-          <h2 style="font-size:1.05rem;margin-bottom:0.4rem;">Contact (Placeholder)</h2>
-          <p style="font-size:0.9rem;color:var(--color-charcoal-500);">
-            Project contact channels and research collaboration details will be published here once the pilot workspace is hosted.
-          </p>
-        </section>
+      <div class="platform-grid">
+        <article class="platform-card platform-card--map">
+          <div class="pane-head pane-head--compact">
+            <div>
+              <h2 class="pane-head__title">Corridor GIS View</h2>
+              <span class="pane-head__sub">KARNATAKA WESTERN GHATS</span>
+            </div>
+            <span class="status-pill status-pill--elevated" id="platform-map-status">Elevated</span>
+          </div>
+          <div class="platform-map">
+            <div id="preview-map" style="width:100%;height:100%;" aria-label="Interactive demo map of monitored Western Ghats corridors"></div>
+          </div>
+        </article>
 
-        <section id="privacy-placeholder" style="margin-bottom:1.5rem;">
-          <h2 style="font-size:1.05rem;margin-bottom:0.4rem;">Privacy Policy (Placeholder)</h2>
-          <p style="font-size:0.9rem;color:var(--color-charcoal-500);">
-            This static landing page does not collect personal user telemetry, form submissions, or tracking cookies.
-          </p>
-        </section>
+        <article class="platform-card">
+          <div class="pane-head pane-head--compact">
+            <div>
+              <h2 class="pane-head__title">7-Day Environmental Trend</h2>
+              <span class="pane-head__sub">DEMO TELEMETRY</span>
+            </div>
+          </div>
+          <div class="platform-chart">
+            <canvas id="rainfall-trend-chart" aria-label="Seven-day rainfall and soil saturation chart"></canvas>
+          </div>
+        </article>
 
-        <section id="terms-placeholder">
-          <h2 style="font-size:1.05rem;margin-bottom:0.4rem;">Terms of Use (Placeholder)</h2>
-          <p style="font-size:0.9rem;color:var(--color-charcoal-500);">
-            GhatGuard AI is presented as an informational decision-support concept. Sample outputs must never be used as official landslide warnings or travel advisories.
-          </p>
-        </section>
+        <article class="platform-card">
+          <div class="pane-head pane-head--compact">
+            <div>
+              <h2 class="pane-head__title">Risk Explanation</h2>
+              <span class="pane-head__sub">MODEL CONTRIBUTION DEMO</span>
+            </div>
+          </div>
+          <div id="explain-factors-list" class="platform-factors"></div>
+          <p class="platform-explanation" id="explain-target-note"></p>
+        </article>
+
+        <article class="platform-card platform-card--alerts">
+          <div class="pane-head pane-head--compact">
+            <div>
+              <h2 class="pane-head__title">Alert Review Queue</h2>
+              <span class="pane-head__sub">HUMAN-IN-THE-LOOP</span>
+            </div>
+            <span class="platform-review-count" id="platform-review-count">1 Open</span>
+          </div>
+          <div class="platform-alert" id="platform-alert">
+            <div class="platform-alert__icon" aria-hidden="true">!</div>
+            <div class="platform-alert__content">
+              <strong id="platform-alert-title">Shiradi Ghat · Elevated</strong>
+              <p id="platform-alert-text">Heavy 72h rainfall and high soil saturation exceed the illustrative inspection threshold.</p>
+            </div>
+            <button type="button" class="btn btn--outline btn--sm" id="platform-review-button">Mark Reviewed</button>
+          </div>
+        </article>
+
+        <article class="platform-card platform-card--observations">
+          <div class="pane-head pane-head--compact">
+            <div>
+              <h2 class="pane-head__title">Corridor Observations</h2>
+              <span class="pane-head__sub">LATEST DEMO SAMPLE</span>
+            </div>
+          </div>
+          <div class="platform-table-wrap">
+            <table class="platform-table">
+              <thead>
+                <tr><th>Corridor</th><th>72h Rain</th><th>Moisture</th><th>Risk</th></tr>
+              </thead>
+              <tbody>
+                <tr class="platform-observation-row is-selected" data-corridor="shiradi" tabindex="0">
+                  <td><strong>Shiradi Ghat</strong><span>NH-75 · 38° slope</span></td>
+                  <td>248 mm</td><td>0.86</td>
+                  <td><span class="status-pill status-pill--elevated">Elevated</span></td>
+                </tr>
+                <tr class="platform-observation-row" data-corridor="charmadi" tabindex="0">
+                  <td><strong>Charmadi Ghat</strong><span>NH-73 · 34° slope</span></td>
+                  <td>164 mm</td><td>0.71</td>
+                  <td><span class="status-pill status-pill--moderate">Moderate</span></td>
+                </tr>
+                <tr class="platform-observation-row" data-corridor="agumbe" tabindex="0">
+                  <td><strong>Agumbe</strong><span>SH-27 · 29° slope</span></td>
+                  <td>118 mm</td><td>0.58</td>
+                  <td><span class="status-pill status-pill--low">Low</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div class="platform-disclaimer">
+        <strong>Decision-support demo:</strong> Values are illustrative and must not be used as official warnings or travel advisories.
       </div>
     </div>
   </main>
@@ -153,6 +221,8 @@
       </div>
     </div>
   </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

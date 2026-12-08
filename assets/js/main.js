@@ -891,6 +891,16 @@
     if (!data) return;
     activeCorridorId = corridorId;
 
+    document.querySelectorAll('.platform-corridor-btn[data-corridor]').forEach((btn) => {
+      const isMatch = btn.dataset.corridor === corridorId;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+    document.querySelectorAll('.platform-observation-row[data-corridor]').forEach((row) => {
+      const isMatch = row.dataset.corridor === corridorId;
+      row.classList.toggle('is-selected', isMatch);
+    });
+
     // 1. Update Preview Corridor Tabs
     document.querySelectorAll('.preview-tab[data-corridor]').forEach((btn) => {
       const isMatch = btn.dataset.corridor === corridorId;
@@ -933,6 +943,31 @@
         .join('');
     }
     if (explainNote) explainNote.textContent = data.explanationNote;
+
+    const platformName = document.getElementById('platform-corridor-name');
+    const platformRoute = document.getElementById('platform-corridor-route');
+    const platformStatus = document.getElementById('platform-corridor-status');
+    const platformRainfall = document.getElementById('platform-rainfall');
+    const platformSoil = document.getElementById('platform-soil');
+    const platformMapStatus = document.getElementById('platform-map-status');
+    const platformTime = document.getElementById('platform-sample-time');
+    const platformAlertTitle = document.getElementById('platform-alert-title');
+    const platformAlertText = document.getElementById('platform-alert-text');
+    if (platformName) platformName.textContent = data.name;
+    if (platformRoute) platformRoute.textContent = data.route;
+    if (platformStatus) {
+      platformStatus.className = `platform-risk platform-risk--${data.levelClass}`;
+      platformStatus.textContent = data.level.replace(' (Demo)', '');
+    }
+    if (platformRainfall) platformRainfall.textContent = data.rainfall72h;
+    if (platformSoil) platformSoil.textContent = data.soilMoisture;
+    if (platformMapStatus) {
+      platformMapStatus.className = `status-pill status-pill--${data.levelClass}`;
+      platformMapStatus.textContent = data.level.replace(' (Demo)', '');
+    }
+    if (platformTime) platformTime.textContent = data.sampleTimestamp;
+    if (platformAlertTitle) platformAlertTitle.textContent = `${data.name} · ${data.level.replace(' (Demo)', '')}`;
+    if (platformAlertText) platformAlertText.textContent = data.explanationNote;
 
     // 4. Update Rainfall & Saturation Combo Chart
     if (rainfallChart) {
@@ -1088,6 +1123,29 @@
         updateCoverageDetail(card.dataset.corridor, true);
       });
     });
+
+    document.querySelectorAll('.platform-corridor-btn[data-corridor], .platform-observation-row[data-corridor]').forEach((control) => {
+      control.addEventListener('click', () => selectCorridor(control.dataset.corridor, true));
+      control.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectCorridor(control.dataset.corridor, true);
+        }
+      });
+    });
+
+    const reviewButton = document.getElementById('platform-review-button');
+    if (reviewButton) {
+      reviewButton.addEventListener('click', () => {
+        const alert = document.getElementById('platform-alert');
+        const count = document.getElementById('platform-review-count');
+        const reviewed = reviewButton.dataset.reviewed === 'true';
+        reviewButton.dataset.reviewed = String(!reviewed);
+        reviewButton.textContent = reviewed ? 'Mark Reviewed' : 'Reviewed';
+        if (count) count.textContent = reviewed ? '1 Open' : '0 Open';
+        if (alert) alert.classList.toggle('is-reviewed', !reviewed);
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------
