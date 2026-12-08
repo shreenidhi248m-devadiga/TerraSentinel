@@ -106,13 +106,13 @@ function TextField({ id, label, type = 'text', value, onChange, error, icon: Ico
 function BrandMark() {
   return (
     <div className="flex items-center gap-3">
-      <div className="relative flex h-11 w-11 items-center justify-center rounded-[13px] border border-white/20 bg-[#173F2F] text-[#8ED0AF] shadow-sm">
-        <ShieldCheck className="h-6 w-6" strokeWidth={1.7} />
-        <Mountain className="absolute h-3.5 w-3.5 translate-y-1" strokeWidth={2} />
+      <div className="relative flex h-12 w-12 items-center justify-center rounded-[15px] border border-white/20 bg-white/[0.08] text-[#A6D5BC] shadow-[0_12px_30px_rgba(5,24,16,0.22)] backdrop-blur-sm">
+        <ShieldCheck className="h-7 w-7" strokeWidth={1.65} />
+        <Mountain className="absolute h-4 w-4 translate-y-1.5" strokeWidth={2} />
       </div>
       <div>
-        <div className="text-lg font-bold leading-none tracking-tight text-white">TerraSentinel</div>
-        <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A9CABB]">AI</div>
+        <div className="text-[19px] font-bold leading-none tracking-[-0.02em] text-white">TerraSentinel</div>
+        <div className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.28em] text-[#ABD0BE]">Terrain Intelligence</div>
       </div>
     </div>
   );
@@ -126,44 +126,53 @@ function BrandPanel() {
   ];
 
   return (
-    <aside className="relative hidden min-h-[calc(100vh-32px)] overflow-hidden rounded-[22px] bg-[#123B2A] lg:flex lg:w-[46%] lg:flex-col">
+    <aside className="relative hidden min-h-[calc(100vh-32px)] overflow-hidden rounded-[22px] bg-[#0E3324] lg:flex lg:w-[48%] lg:flex-col">
       <img
         src="/assets/images/hero-western-ghats.jpg"
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(12,44,31,0.94)_0%,rgba(18,59,42,0.82)_58%,rgba(8,31,22,0.94)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(145deg,rgba(8,38,26,0.96)_0%,rgba(15,56,39,0.78)_48%,rgba(7,30,21,0.92)_100%)]" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-[0.09]"
+        className="absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
             'linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px)',
-          backgroundSize: '44px 44px'
+          backgroundSize: '48px 48px'
         }}
       />
 
-      <div className="relative z-10 flex h-full flex-col p-10 xl:p-12">
-        <BrandMark />
+      <div className="relative z-10 flex h-full flex-col p-9 xl:p-12">
+        <div className="flex items-center justify-between">
+          <BrandMark />
+          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#C5D9CF] backdrop-blur-sm xl:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#79C99E] shadow-[0_0_10px_rgba(121,201,158,0.9)]" />
+            System online
+          </div>
+        </div>
 
-        <div className="mt-auto max-w-[470px] pb-2">
-          <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9CABB]">
+        <div className="mt-auto max-w-[520px] pb-1">
+          <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#A9CABB]">
+            <span className="h-px w-8 bg-[#86BBA0]" />
             Western Ghats Intelligence
           </p>
-          <h1 className="text-[38px] font-bold leading-[1.12] tracking-[-0.035em] text-white xl:text-[46px]">
+          <h1 className="max-w-[500px] text-[42px] font-bold leading-[1.06] tracking-[-0.045em] text-white xl:text-[54px]">
             See the Risk.
             <br />
             Understand the Terrain.
           </h1>
-          <p className="mt-5 max-w-[410px] text-base leading-7 text-[#D7E4DD]">
-            Intelligent terrain monitoring for safer roads and communities.
+          <p className="mt-6 max-w-[430px] text-[15px] leading-7 text-[#D7E4DD] xl:text-base">
+            Continuous terrain intelligence for safer roads, resilient communities, and informed decisions.
           </p>
 
-          <div className="mt-8 grid max-w-[470px] grid-cols-3 gap-2.5 border-t border-white/15 pt-5">
+          <div className="mt-9 grid max-w-[520px] grid-cols-3 gap-3 border-t border-white/15 pt-6">
             {features.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex min-w-0 items-start gap-2.5">
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#78C69F]" strokeWidth={1.8} />
-                <span className="text-xs font-medium leading-5 text-[#EDF4EF]">{label}</span>
+              <div key={label} className="flex min-w-0 items-start gap-2.5 pr-2">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.07]">
+                  <Icon className="h-4 w-4 text-[#85CDAA]" strokeWidth={1.8} />
+                </div>
+                <span className="pt-0.5 text-[11px] font-semibold leading-[1.5] text-[#EDF4EF]">{label}</span>
               </div>
             ))}
           </div>
@@ -177,7 +186,7 @@ function PasswordStrength({ password }) {
   let score = 0;
   if (password.length >= 8) score += 1;
   if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score += 1;
-  if (/\\d/.test(password)) score += 1;
+  if (/\d/.test(password)) score += 1;
   if (/[^A-Za-z0-9]/.test(password)) score += 1;
 
   const labels = ['Enter a password', 'Weak', 'Fair', 'Good', 'Strong'];
@@ -513,8 +522,8 @@ function AuthCard() {
   const [mode, setMode] = useState('login');
 
   return (
-    <main className="flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center px-5 py-8 sm:px-8 lg:px-10">
-      <div className="w-full max-w-[430px]">
+    <main className="flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center bg-[#FBFCFA] px-5 py-8 sm:px-8 lg:px-10 xl:px-14">
+      <div className="w-full max-w-[440px]">
         <div className="mb-6 flex items-center justify-between lg:hidden">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-forest text-[#85CDAA]">
@@ -526,8 +535,16 @@ function AuthCard() {
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E1E6E1] bg-white px-5 py-6 shadow-auth sm:px-8 sm:py-7">
-          <div className="mb-6 grid grid-cols-2 rounded-[12px] bg-[#F1F4F1] p-1" role="tablist" aria-label="Authentication options">
+        <div className="rounded-[24px] border border-[#E5EAE6] bg-white px-5 py-6 shadow-[0_22px_70px_rgba(18,59,42,0.09)] sm:px-9 sm:py-8">
+          <div className="mb-7 flex items-center justify-between">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#88958D]">Secure workspace</p>
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#718078]">
+              <LockKeyhole className="h-3.5 w-3.5" />
+              Protected
+            </div>
+          </div>
+
+          <div className="mb-6 grid grid-cols-2 rounded-[12px] border border-[#E8ECE8] bg-[#F5F7F4] p-1" role="tablist" aria-label="Authentication options">
             <button
               type="button"
               role="tab"
