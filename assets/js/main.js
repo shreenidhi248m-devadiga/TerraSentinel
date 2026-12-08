@@ -297,7 +297,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Leaflet Regional Maps
+     Leaflet Regional Maps (Self-Contained Karnataka Western Ghats GIS Layer)
      -------------------------------------------------------------------------- */
   function createLeafletMap(elementId, markerStore, onSelectCorridor) {
     const container = document.getElementById(elementId);
@@ -309,29 +309,137 @@
     }
 
     const map = window.L.map(container, {
-      center: [13.14, 75.43],
+      center: [13.20, 75.46],
       zoom: 8,
+      minZoom: 7,
+      maxZoom: 11,
       scrollWheelZoom: false,
-      attributionControl: true
+      attributionControl: false
     });
 
-    const tileLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 15
+    // 1. Subtle Lat/Lon Graticule Grid
+    for (let lat = 12.0; lat <= 14.5; lat += 0.5) {
+      window.L.polyline([[lat, 73.5], [lat, 77.5]], {
+        className: 'gis-grid',
+        interactive: false
+      }).addTo(map);
+    }
+    for (let lon = 74.0; lon <= 77.0; lon += 0.5) {
+      window.L.polyline([[11.8, lon], [14.6, lon]], {
+        className: 'gis-grid',
+        interactive: false
+      }).addTo(map);
+    }
+
+    // 2. Arabian Sea Coastline Polygon (West Karnataka Coast)
+    const arabianSea = [
+      [14.7, 73.0],
+      [14.7, 74.34],
+      [14.25, 74.44],
+      [13.85, 74.61],
+      [13.62, 74.68],
+      [13.34, 74.71],
+      [13.08, 74.77],
+      [12.87, 74.82],
+      [12.50, 74.98],
+      [12.05, 75.18],
+      [11.7, 75.35],
+      [11.7, 73.0]
+    ];
+    window.L.polygon(arabianSea, {
+      className: 'gis-sea',
+      interactive: false
+    }).addTo(map);
+
+    // 3. Western Ghats Escarpment Foothills & Ridge Elevation Bands
+    const ghatsOuter = [
+      [14.2, 74.75],
+      [13.9, 74.88],
+      [13.6, 74.98],
+      [13.3, 75.15],
+      [13.0, 75.32],
+      [12.7, 75.56],
+      [12.35, 75.65],
+      [12.15, 75.95],
+      [12.55, 75.98],
+      [12.95, 75.90],
+      [13.35, 75.68],
+      [13.75, 75.36],
+      [14.2, 75.10]
+    ];
+    window.L.polygon(ghatsOuter, {
+      className: 'gis-ghats-outer',
+      interactive: false
+    }).addTo(map);
+
+    const ghatsRidge = [
+      [13.85, 74.96],
+      [13.55, 75.04],
+      [13.25, 75.24],
+      [13.05, 75.40],
+      [12.82, 75.66],
+      [12.52, 75.76],
+      [12.68, 75.88],
+      [12.92, 75.80],
+      [13.20, 75.56],
+      [13.55, 75.22],
+      [13.85, 75.08]
+    ];
+    window.L.polygon(ghatsRidge, {
+      className: 'gis-ghats-ridge',
+      interactive: false
+    }).addTo(map);
+
+    // 4. Ghat Highway Corridors (NH-75, NH-73, SH-27)
+    const highways = [
+      // NH-75: Mangaluru -> Shiradi Ghat -> Hassan
+      [[12.91, 74.86], [12.83, 75.25], [12.82, 75.56], [12.825, 75.772], [12.94, 75.78], [13.00, 76.10]],
+      // NH-73: Mangaluru -> Charmadi Ghat -> Chikkamagaluru
+      [[12.91, 74.86], [12.99, 75.27], [13.081, 75.443], [13.13, 75.55], [13.32, 75.77]],
+      // SH-27: Udupi -> Agumbe -> Shivamogga
+      [[13.34, 74.74], [13.46, 74.99], [13.503, 75.092], [13.69, 75.24], [13.93, 75.57]]
+    ];
+    highways.forEach((line) => {
+      window.L.polyline(line, {
+        className: 'gis-highway',
+        interactive: false
+      }).addTo(map);
     });
 
-    let tileErrors = 0;
-    tileLayer.on('tileerror', () => {
-      tileErrors += 1;
-      if (tileErrors >= 4) {
-        map.remove();
-        renderFallbackMap(container, onSelectCorridor);
-      }
+    // 5. Reference Towns & Geographic Labels
+    const cities = [
+      { name: 'Udupi', coords: [13.3409, 74.7421] },
+      { name: 'Mangaluru', coords: [12.9141, 74.8560] },
+      { name: 'Shivamogga', coords: [13.9299, 75.5681] },
+      { name: 'Chikkamagaluru', coords: [13.3161, 75.7720] },
+      { name: 'Hassan', coords: [13.0033, 76.1004] },
+      { name: 'Madikeri', coords: [12.4244, 75.7382] }
+    ];
+
+    cities.forEach((city) => {
+      window.L.marker(city.coords, {
+        interactive: false,
+        icon: window.L.divIcon({
+          className: 'gis-city-label',
+          html: `<span class="gis-city-dot"></span><span>${city.name}</span>`,
+          iconSize: [110, 18],
+          iconAnchor: [4, 9]
+        })
+      }).addTo(map);
     });
 
-    tileLayer.addTo(map);
+    // Sea & Region Labels
+    window.L.marker([12.95, 74.45], {
+      interactive: false,
+      icon: window.L.divIcon({
+        className: 'gis-water-label',
+        html: 'ARABIAN SEA',
+        iconSize: [96, 16],
+        iconAnchor: [48, 8]
+      })
+    }).addTo(map);
 
-    // Subtle ridge line connecting the three Western Ghats demo corridors
+    // 6. Ridge Spine Connecting Monitored Corridors
     const ridgeCoords = [
       CORRIDORS.agumbe.coords,
       CORRIDORS.charmadi.coords,
@@ -339,19 +447,18 @@
     ];
 
     window.L.polyline(ridgeCoords, {
-      color: '#224434',
-      weight: 2,
-      opacity: 0.55,
-      dashArray: '6 6'
+      className: 'gis-ridge-spine',
+      interactive: false
     }).addTo(map);
 
+    // 7. Interactive Ghat Corridor Markers
     Object.values(CORRIDORS).forEach((corridor) => {
       const marker = window.L.circleMarker(corridor.coords, {
         radius: corridor.id === activeCorridorId ? 10 : 8,
         color: '#11241b',
         weight: 2,
         fillColor: corridor.color,
-        fillOpacity: 0.92
+        fillOpacity: 0.94
       }).addTo(map);
 
       marker.bindTooltip(`${corridor.name} · ${corridor.level}`, {
