@@ -11,7 +11,9 @@ import {
   Mail,
   Mountain,
   ShieldCheck,
-  Map
+  Map,
+  Home,
+  Sparkles
 } from 'lucide-react';
 import './auth.css';
 
@@ -132,35 +134,68 @@ function BrandPanel() {
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(145deg,rgba(8,38,26,0.96)_0%,rgba(15,56,39,0.78)_48%,rgba(7,30,21,0.92)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(145deg,rgba(24,78,57,0.82)_0%,rgba(38,92,68,0.58)_48%,rgba(12,48,33,0.82)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-[48%] bg-[linear-gradient(0deg,rgba(9,48,32,0.72)_0%,transparent_100%)]" />
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
             'linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px)',
-          backgroundSize: '48px 48px'
+          backgroundSize: '40px 40px'
         }}
       />
+
+      <div
+        aria-hidden="true"
+        className="absolute right-[-190px] top-[18%] h-[430px] w-[430px] rounded-full border border-white/[0.10]"
+      >
+        <div className="absolute inset-[48px] rounded-full border border-white/[0.10]" />
+        <div className="absolute inset-[96px] rounded-full border border-white/[0.10]" />
+        <div className="absolute inset-[144px] rounded-full border border-[#94CDA9]/20" />
+        <div className="absolute left-1/2 top-1/2 h-px w-full -translate-x-1/2 bg-white/[0.07]" />
+        <div className="absolute left-1/2 top-1/2 h-full w-px -translate-y-1/2 bg-white/[0.07]" />
+        <div className="absolute right-[76px] top-[98px] h-2 w-2 rounded-full bg-[#9AD6B5] shadow-[0_0_18px_rgba(154,214,181,0.95)]" />
+      </div>
 
       <div className="relative z-10 flex h-full flex-col p-9 xl:p-12">
         <div className="flex items-center justify-between">
           <BrandMark />
-          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#C5D9CF] backdrop-blur-sm xl:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#79C99E] shadow-[0_0_10px_rgba(121,201,158,0.9)]" />
-            System online
+          <div className="flex items-center gap-2">
+            <a
+              href="/"
+              className="flex h-9 items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 text-[9px] font-bold uppercase tracking-[0.14em] text-[#E1ECE6] backdrop-blur-sm transition hover:border-white/25 hover:bg-white/10"
+              aria-label="Go to landing page"
+            >
+              <Home className="h-3.5 w-3.5" />
+              Home
+            </a>
+            <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#C5D9CF] backdrop-blur-sm xl:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#79C99E] shadow-[0_0_10px_rgba(121,201,158,0.9)]" />
+              System online
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute right-9 top-[31%] hidden items-center gap-2 rounded-lg border border-white/10 bg-[#09251A]/55 px-3 py-2 backdrop-blur-md xl:flex">
+          <span className="h-2 w-2 rounded-full border border-[#9AD6B5]">
+            <span className="block h-1 w-1 translate-x-[1.5px] translate-y-[1.5px] rounded-full bg-[#9AD6B5]" />
+          </span>
+          <div>
+            <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-[#91AB9F]">Corridor 04</p>
+            <p className="mt-0.5 text-[10px] font-bold text-[#E6F1EB]">Active scan</p>
           </div>
         </div>
 
         <div className="mt-auto max-w-[520px] pb-1">
-          <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#A9CABB]">
+          <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#BDD1C6]">
             <span className="h-px w-8 bg-[#86BBA0]" />
             Western Ghats Intelligence
           </p>
-          <h1 className="max-w-[500px] text-[42px] font-bold leading-[1.06] tracking-[-0.045em] text-white xl:text-[54px]">
-            See the Risk.
+          <h1 className="max-w-[520px] text-[43px] font-bold leading-[1.03] tracking-[-0.047em] text-white xl:text-[56px]">
+            See the risk.
             <br />
-            Understand the Terrain.
+            Protect the route.
           </h1>
           <p className="mt-6 max-w-[430px] text-[15px] leading-7 text-[#D7E4DD] xl:text-base">
             Continuous terrain intelligence for safer roads, resilient communities, and informed decisions.
@@ -235,6 +270,12 @@ function LoginForm({ onModeChange }) {
     setStatus(null);
   };
 
+  const fillDemoCredentials = () => {
+    setValues({ email: 'demo@terrasentinel.ai', password: 'TerrainDemo2026!' });
+    setErrors({});
+    setStatus(null);
+  };
+
   const validate = () => {
     const nextErrors = {};
     if (!values.email.trim()) nextErrors.email = 'Email address is required.';
@@ -272,6 +313,20 @@ function LoginForm({ onModeChange }) {
 
   return (
     <form onSubmit={submit} noValidate>
+      <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#DDEBE0] bg-[#F4F8F3] px-3.5 py-3">
+        <div>
+          <p className="text-xs font-semibold text-[#345544]">Just exploring?</p>
+          <p className="mt-0.5 text-[11px] leading-4 text-[#718078]">Fill in sample sign-in details.</p>
+        </div>
+        <button
+          type="button"
+          onClick={fillDemoCredentials}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#C9DDCE] bg-white px-3 py-2 text-xs font-bold text-forest transition hover:border-[#9DC3A9] hover:bg-[#F9FCF9]"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-emerald" />
+          Autofill demo
+        </button>
+      </div>
       <div className="space-y-4">
         <TextField
           id="login-email"
@@ -522,7 +577,7 @@ function AuthCard() {
   const [mode, setMode] = useState('login');
 
   return (
-    <main className="flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center bg-[#FBFCFA] px-5 py-8 sm:px-8 lg:px-10 xl:px-14">
+    <main className="flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center bg-[linear-gradient(180deg,#FBFCFA_0%,#FBFCFA_48%,#EFF6F0_100%)] px-5 py-8 sm:px-8 lg:px-10 xl:px-14">
       <div className="w-full max-w-[440px]">
         <div className="mb-6 flex items-center justify-between lg:hidden">
           <div className="flex items-center gap-2.5">
@@ -533,6 +588,14 @@ function AuthCard() {
               <div className="text-sm font-bold text-ink">TerraSentinel AI</div>
             </div>
           </div>
+          <a
+            href="/"
+            className="flex h-9 items-center gap-2 rounded-lg border border-[#E0E6E1] px-3 text-xs font-bold text-forest transition hover:border-[#BFCAC1] hover:bg-[#F5F7F4]"
+            aria-label="Go to landing page"
+          >
+            <Home className="h-3.5 w-3.5" />
+            Home
+          </a>
         </div>
 
         <div className="rounded-[24px] border border-[#E5EAE6] bg-white px-5 py-6 shadow-[0_22px_70px_rgba(18,59,42,0.09)] sm:px-9 sm:py-8">
