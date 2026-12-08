@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowRight,
@@ -16,8 +16,19 @@ import {
   Sparkles
 } from 'lucide-react';
 import './auth.css';
+import { getSupabaseClient, isSupabaseConfigured } from './auth-client.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function getAuthErrorMessage(error) {
+  const message = error && typeof error.message === 'string' ? error.message.toLowerCase() : '';
+  if (message.includes('invalid login credentials')) return 'Email or password is incorrect.';
+  if (message.includes('email not confirmed')) return 'Confirm your email address using the link sent by email, then try again.';
+  if (message.includes('already registered')) return 'An account already exists for this email. Try signing in instead.';
+  if (message.includes('rate limit')) return 'Too many attempts. Wait a little while, then try again.';
+  if (message.includes('network') || message.includes('fetch')) return 'Could not reach the authentication service. Check your connection and try again.';
+  return error && error.message ? error.message : 'The authentication request could not be completed.';
+}
 
 function PasswordField({ id, label, value, onChange, error, autoComplete, placeholder }) {
   const [visible, setVisible] = useState(false);
@@ -284,23 +295,55 @@ function LoginForm({ onModeChange }) {
     setStatus(null);
 
     try {
-      // Future integration: replace this block with an API call to /api/auth/login.
-      await new Promise((resolve) => setTimeout(resolve, 700));
-      setStatus({
-        tone: 'warning',
-        message: 'Sign-in is not connected yet. Authentication requires a secure backend API.'
+      const client = getSupabaseClient(remember);
+      if (!client) {
+        window.location.replace('/platform.html');
+        return;
+      }
+      const { error } = await client.auth.signInWithPassword({
+        email: values.email.trim(),
+        password: values.password
       });
+      if (error) throw error;
+      window.location.replace('/platform.html');
+    } catch (error) {
+      setStatus({ tone: 'error', message: getAuthErrorMessage(error) });
     } finally {
       setLoading(false);
     }
   };
 
-  const forgotPassword = (event) => {
+  const forgotPassword = async (event) => {
     event.preventDefault();
-    setStatus({
-      tone: 'info',
-      message: 'Password recovery is unavailable until the authentication API is connected.'
-    });
+    const email = values.email.trim();
+    if (!EMAIL_PATTERN.test(email)) {
+      setErrors((current) => ({ ...current, email: 'Enter your email address first.' }));
+      return;
+    }
+    const client = getSupabaseClient(true);
+    if (!client) {
+      setStatus({
+        tone: 'warning',
+        message: 'Password recovery is not configured. Set the Supabase environment variables before requesting a reset.'
+      });
+      return;
+    }
+    setLoading(true);
+    setStatus(null);
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth.html?mode=update-password`
+      });
+      if (error) throw error;
+      setStatus({
+        tone: 'success',
+        message: 'If an account exists for this address, Supabase will email a password reset link.'
+      });
+    } catch (error) {
+      setStatus({ tone: 'error', message: getAuthErrorMessage(error) });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -330,8 +373,8 @@ function LoginForm({ onModeChange }) {
 
       <div className="auth-demo-fill mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#C9E1CE] bg-[#EAF5EC] px-3.5 py-3">
         <div>
-          <p className="text-xs font-semibold text-[#345544]">Just exploring?</p>
-          <p className="mt-0.5 text-[11px] leading-4 text-[#63786A]">Fill in sample sign-in details.</p>
+          <p className="text-xs font-semibold text-[#345544]">Example sign-in</p>
+          <p className="mt-0.5 text-[11px] leading-4 text-[#63786A]">No demo account is provisioned.</p>
         </div>
         <button
           type="button"
@@ -339,7 +382,7 @@ function LoginForm({ onModeChange }) {
           className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#B8D7C0] bg-white px-3 py-2 text-xs font-bold text-forest transition hover:border-[#91C19F] hover:bg-[#F7FBF7]"
         >
           <Sparkles className="h-3.5 w-3.5 text-emerald" />
-          Autofill demo
+          Autofill example
         </button>
       </div>
 
@@ -356,6 +399,7 @@ function LoginForm({ onModeChange }) {
         <button
           type="button"
           onClick={forgotPassword}
+          disabled={loading}
           className="text-sm font-semibold text-emerald transition hover:text-[#216B4B]"
         >
           Forgot password?
@@ -364,11 +408,13 @@ function LoginForm({ onModeChange }) {
 
       {status && (
         <div
-          role="status"
+          role={status.tone === 'error' ? 'alert' : 'status'}
           className={`mt-4 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
             status.tone === 'warning'
               ? 'border-amber-200 bg-amber-50 text-[#805B17]'
-              : 'border-[#CFE1D6] bg-[#EDF6F1] text-[#316249]'
+              : status.tone === 'error'
+                ? 'border-red-200 bg-red-50 text-red-700'
+                : 'border-[#CFE1D6] bg-[#EDF6F1] text-[#316249]'
           }`}
         >
           {status.message}
@@ -387,7 +433,7 @@ function LoginForm({ onModeChange }) {
           </>
         ) : (
           <>
-            Sign in
+            {isSupabaseConfigured() ? 'Sign in' : 'Continue to demo dashboard'}
             <ArrowRight className="h-4 w-4" />
           </>
         )}
@@ -448,12 +494,33 @@ function SignupForm({ onModeChange }) {
     setStatus(null);
 
     try {
-      // Future integration: replace this block with an API call to /api/auth/signup.
-      await new Promise((resolve) => setTimeout(resolve, 700));
-      setStatus({
-        tone: 'warning',
-        message: 'Account creation is not connected yet. Registration requires a secure backend API.'
+      const client = getSupabaseClient(true);
+      if (!client) {
+        setStatus({
+          tone: 'warning',
+          message: 'Account creation is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local, then restart the app.'
+        });
+        return;
+      }
+      const { data, error } = await client.auth.signUp({
+        email: values.email.trim(),
+        password: values.password,
+        options: {
+          data: { full_name: values.name.trim() },
+          emailRedirectTo: `${window.location.origin}/auth.html`
+        }
       });
+      if (error) throw error;
+      if (data.session) {
+        window.location.replace('/platform.html');
+        return;
+      }
+      setStatus({
+        tone: 'success',
+        message: 'Account created. Check your email for the confirmation link, then return here to sign in.'
+      });
+    } catch (error) {
+      setStatus({ tone: 'error', message: getAuthErrorMessage(error) });
     } finally {
       setLoading(false);
     }
@@ -533,8 +600,14 @@ function SignupForm({ onModeChange }) {
 
       {status && (
         <div
-          role="status"
-          className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm leading-5 text-[#805B17]"
+          role={status.tone === 'error' ? 'alert' : 'status'}
+          className={`mt-4 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
+            status.tone === 'error'
+              ? 'border-red-200 bg-red-50 text-red-700'
+              : status.tone === 'success'
+                ? 'border-[#CFE1D6] bg-[#EDF6F1] text-[#316249]'
+                : 'border-amber-200 bg-amber-50 text-[#805B17]'
+          }`}
         >
           {status.message}
         </div>
@@ -572,8 +645,127 @@ function SignupForm({ onModeChange }) {
   );
 }
 
+function UpdatePasswordForm() {
+  const [password, setPassword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (event) => {
+    event.preventDefault();
+    const nextErrors = {};
+    if (password.length < 8) nextErrors.password = 'Password must be at least 8 characters.';
+    if (password !== confirmation) nextErrors.confirmation = 'Passwords do not match.';
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length || loading) return;
+
+    const client = getSupabaseClient(true);
+    if (!client) {
+      setStatus({
+        tone: 'warning',
+        message: 'Password recovery is not configured. Set the Supabase environment variables before continuing.'
+      });
+      return;
+    }
+
+    setLoading(true);
+    setStatus(null);
+    try {
+      const { error } = await client.auth.updateUser({ password });
+      if (error) throw error;
+      window.location.replace('/platform.html');
+    } catch (error) {
+      setStatus({ tone: 'error', message: getAuthErrorMessage(error) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <div className="auth-form-fields signup-fields space-y-4">
+        <PasswordField
+          id="recovery-password"
+          label="New password"
+          value={password}
+          onChange={(event) => {
+            setPassword(event.target.value);
+            setErrors((current) => ({ ...current, password: undefined }));
+            setStatus(null);
+          }}
+          error={errors.password}
+          autoComplete="new-password"
+          placeholder="Enter a new password"
+        />
+        <PasswordField
+          id="recovery-confirmation"
+          label="Confirm new password"
+          value={confirmation}
+          onChange={(event) => {
+            setConfirmation(event.target.value);
+            setErrors((current) => ({ ...current, confirmation: undefined }));
+            setStatus(null);
+          }}
+          error={errors.confirmation}
+          autoComplete="new-password"
+          placeholder="Re-enter the new password"
+        />
+      </div>
+      {status && (
+        <div
+          role={status.tone === 'error' ? 'alert' : 'status'}
+          className={`mt-4 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
+            status.tone === 'warning'
+              ? 'border-amber-200 bg-amber-50 text-[#805B17]'
+              : 'border-red-200 bg-red-50 text-red-700'
+          }`}
+        >
+          {status.message}
+        </div>
+      )}
+      <button
+        type="submit"
+        disabled={loading}
+        className="auth-form-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
+      >
+        {loading ? 'Updating password…' : 'Update password'}
+      </button>
+    </form>
+  );
+}
+
 function AuthCard() {
-  const [mode, setMode] = useState('login');
+  const [mode, setMode] = useState(() => {
+    const requestedMode = new URLSearchParams(window.location.search).get('mode');
+    return requestedMode === 'signup' ? 'signup' : 'login';
+  });
+
+  useEffect(() => {
+    const requestedMode = new URLSearchParams(window.location.search).get('mode');
+    const recoveryMode = requestedMode === 'update-password';
+    if (recoveryMode) setMode('update-password');
+    if (!isSupabaseConfigured()) return undefined;
+    let active = true;
+    const clients = [getSupabaseClient(true), getSupabaseClient(false)].filter(Boolean);
+    const subscriptions = clients.map((client) => {
+      const { data } = client.auth.onAuthStateChange((event, session) => {
+        if (active && !recoveryMode && event !== 'SIGNED_OUT' && session) window.location.replace('/platform.html');
+      });
+      return data.subscription;
+    });
+
+    Promise.all(clients.map((client) => client.auth.getSession()))
+      .then((results) => {
+        if (active && !recoveryMode && results.some(({ data }) => Boolean(data.session))) window.location.replace('/platform.html');
+      })
+      .catch((error) => console.error('Could not restore the Supabase session.', error));
+
+    return () => {
+      active = false;
+      subscriptions.forEach((subscription) => subscription.unsubscribe());
+    };
+  }, []);
 
   return (
     <main className="auth-main flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center bg-[linear-gradient(180deg,#FBFCFA_0%,#FBFCFA_48%,#EFF6F0_100%)] px-5 py-8 sm:px-8 lg:min-h-[calc(100vh-72px)] lg:px-10 xl:px-14">
@@ -602,11 +794,12 @@ function AuthCard() {
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#88958D]">Secure workspace</p>
             <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#718078]">
               <LockKeyhole className="h-3.5 w-3.5" />
-              Protected
+              {isSupabaseConfigured() ? 'Protected' : 'Demo mode'}
             </div>
           </div>
 
-          <div className="auth-card-tabs mb-6 grid grid-cols-2 rounded-[12px] border border-[#E8ECE8] bg-[#F5F7F4] p-1" role="tablist" aria-label="Authentication options">
+          {mode !== 'update-password' && (
+            <div className="auth-card-tabs mb-6 grid grid-cols-2 rounded-[12px] border border-[#E8ECE8] bg-[#F5F7F4] p-1" role="tablist" aria-label="Authentication options">
             <button
               type="button"
               role="tab"
@@ -629,23 +822,28 @@ function AuthCard() {
             >
               Create account
             </button>
-          </div>
+            </div>
+          )}
 
           <div key={mode} className="auth-card-content animate-[fade-in_180ms_ease-out]">
             <div className="auth-card-intro mb-5">
               <h2 className="text-[24px] font-bold tracking-[-0.02em] text-ink">
-                {mode === 'login' ? 'Welcome back' : 'Create your account'}
+                {mode === 'login' ? 'Welcome back' : mode === 'signup' ? 'Create your account' : 'Choose a new password'}
               </h2>
               <p className="mt-1.5 text-sm leading-6 text-[#718078]">
                 {mode === 'login'
                   ? 'Sign in to continue to your terrain intelligence workspace.'
-                  : 'Set up access to the TerraSentinel monitoring workspace.'}
+                  : mode === 'signup'
+                    ? 'Set up access to the TerraSentinel monitoring workspace.'
+                    : 'Set a new password for your TerraSentinel account.'}
               </p>
             </div>
             {mode === 'login' ? (
               <LoginForm onModeChange={setMode} />
-            ) : (
+            ) : mode === 'signup' ? (
               <SignupForm onModeChange={setMode} />
+            ) : (
+              <UpdatePasswordForm />
             )}
           </div>
         </div>

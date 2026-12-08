@@ -1,0 +1,954 @@
+import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.js';
+
+(() => {
+  'use strict';
+
+  const PAGE_NAMES = {
+    dashboard: 'Dashboard',
+    map: 'Live Risk Map',
+    prediction: 'AI Prediction',
+    analytics: 'Analytics',
+    alerts: 'Alerts',
+    history: 'Historical Data',
+    reports: 'Reports',
+    settings: 'Settings'
+  };
+  const SAMPLE_DATES = Array.from({ length: 7 }, (_, index) => `2025-06-${String(index + 1).padStart(2, '0')}`);
+  const ALERTS = [
+    { id: 'DEMO-104', title: 'Elevated sample screening', corridor: 'shiradi', severity: 'elevated', description: 'Illustrative rainfall and moisture inputs exceed the demonstration review threshold.', timestamp: 'Demo record · 06:30 IST' },
+    { id: 'DEMO-103', title: 'Review sample observation', corridor: 'charmadi', severity: 'moderate', description: 'A sample corridor observation is included for workflow demonstration.', timestamp: 'Demo record · Previous sample interval' },
+    { id: 'DEMO-102', title: 'Routine sample update', corridor: 'agumbe', severity: 'low', description: 'Low-category example record; no field action or warning is implied.', timestamp: 'Demo record · Previous sample interval' }
+  ];
+  const RISK_COLORS = { low: '#16835d', moderate: '#c17a15', elevated: '#bf4741' };
+  const STORAGE = {
+    alertState: 'terrasentinel-demo-alert-state',
+    profile: 'terrasentinel-demo-profile',
+    sidebar: 'terrasentinel-workspace-sidebar'
+  };
+
+  let locations = [];
+  let historyRows = [];
+  let mapInstance = null;
+  let mapMarkers = new Map();
+  let mapTileLayer = null;
+  let selectedLocationId = '';
+  let historyPage = 1;
+  let historySort = { key: 'date', direction: 'desc' };
+  let analyticsCharts = [];
+  let reportChart = null;
+  let reportRows = [];
+  let alertStates = {};
+  const pageSize = 8;
+
+  const byId = (id) => document.getElementById(id);
+  const readStore = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch (error) {
+      console.warn(`TerraSentinel: could not read local preference "${key}".`, error);
+      return null;
+    }
+  };
+  const writeStore = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (error) {
+      console.warn(`TerraSentinel: could not save local preference "${key}".`, error);
+      return false;
+    }
+  };
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+  const readNumber = (element, fallback) => {
+    const value = Number(element && element.value);
+    return Number.isFinite(value) ? value : fallback;
+  };
+  const formatDate = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-IN', {
+    day: '2-digit', month: 'short', year: 'numeric'
+  });
+  const riskLabel = (risk) => risk.charAt(0).toUpperCase() + risk.slice(1);
+  const riskPill = (risk, suffix = 'sample') => `<span class="status-pill status-pill--${risk}">${riskLabel(risk)} · ${suffix}</span>`;
+  const getLocation = (id) => locations.find((location) => location.id === id);
+  const getFilteredLocations = (region = 'all') => region === 'all' ? locations : locations.filter((location) => location.id === region);
+
+  function readLocations() {
+    return Array.from(document.querySelectorAll('.platform-observation-row[data-corridor]')).map((row) => {
+      const nameCell = row.querySelector('td strong');
+      const routeCell = row.querySelector('td span');
+      const riskPillElement = row.querySelector('.status-pill');
+      const riskClass = Array.from(riskPillElement ? riskPillElement.classList : []).find((name) => name.startsWith('status-pill--'));
+      return {
+        id: row.dataset.corridor,
+        name: nameCell ? nameCell.textContent.trim() : row.dataset.corridor,
+        route: routeCell ? routeCell.textContent.trim() : 'Sample route',
+        latitude: Number(row.dataset.lat),
+        longitude: Number(row.dataset.lng),
+        rainfall24: Number(row.dataset.rainfall24),
+        rainfall72: Number(row.dataset.rainfall72),
+        moisture: Number(row.dataset.moisture),
+        slope: Number(row.dataset.slope),
+        historicalRefs: Number(row.dataset.historical),
+        rainfallSeries: row.dataset.rainfallSeries.split(',').map(Number),
+        saturationSeries: row.dataset.saturationSeries.split(',').map(Number),
+        risk: (riskClass || 'status-pill--low').replace('status-pill--', ''),
+        row
+      };
+    }).filter((location) => (
+      location.id && Number.isFinite(location.latitude) && Number.isFinite(location.longitude) &&
+      Number.isFinite(location.rainfall24) && Number.isFinite(location.rainfall72)
+    ));
+  }
+
+  function buildHistoryRows() {
+    const rows = [];
+    locations.forEach((location) => {
+      location.rainfallSeries.forEach((rainfall24, index) => {
+        const rainfall72 = location.rainfallSeries
+          .slice(Math.max(0, index - 2), index + 1)
+          .reduce((sum, value) => sum + value, 0);
+        const moisture = Number((location.saturationSeries[index] / 100).toFixed(2));
+        rows.push({
+          id: `${location.id}-${SAMPLE_DATES[index]}`,
+          date: SAMPLE_DATES[index],
+          location: location.name,
+          locationId: location.id,
+          rainfall24,
+          rainfall72,
+          moisture,
+          recordType: 'Simulated sample',
+          risk: location.risk,
+          slope: location.slope
+        });
+      });
+    });
+    return rows;
+  }
+
+  function initNavigation() {
+    const shell = byId('workspace-shell');
+    const menuButton = byId('workspace-menu-toggle');
+    const collapseButton = byId('workspace-collapse-toggle');
+    const backdrop = byId('workspace-backdrop');
+    const links = Array.from(document.querySelectorAll('[data-workspace-link]'));
+
+    function setMobileMenu(open) {
+      if (!shell || !menuButton) return;
+      shell.classList.toggle('is-mobile-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close workspace navigation' : 'Open workspace navigation');
+    }
+
+    function showPage(pageName) {
+      const page = PAGE_NAMES[pageName] ? pageName : 'dashboard';
+      document.querySelectorAll('[data-workspace-page]').forEach((section) => {
+        const active = section.dataset.workspacePage === page;
+        section.hidden = !active;
+        section.classList.toggle('is-visible', active);
+      });
+      links.forEach((link) => {
+        const active = link.dataset.workspaceLink === page;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      const breadcrumb = byId('workspace-current-page');
+      if (breadcrumb) breadcrumb.textContent = PAGE_NAMES[page];
+      document.title = `${PAGE_NAMES[page]} — TerraSentinel`;
+      setMobileMenu(false);
+
+      if (page === 'map') initializeMap();
+      if (page === 'analytics') renderAnalytics();
+      if (page === 'reports') renderReport();
+      if (page === 'dashboard' && window.previewMap && typeof window.previewMap.invalidateSize === 'function') {
+        window.setTimeout(() => window.previewMap.invalidateSize(), 50);
+      }
+    }
+
+    function routeFromHash() {
+      const page = window.location.hash.replace(/^#/, '') || 'dashboard';
+      showPage(page);
+    }
+
+    links.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const page = link.dataset.workspaceLink;
+        if (!PAGE_NAMES[page]) return;
+        if (window.location.hash === `#${page}`) showPage(page);
+        else if (!window.location.hash) showPage(page);
+      });
+    });
+    window.addEventListener('hashchange', routeFromHash);
+    if (menuButton) menuButton.addEventListener('click', () => setMobileMenu(!shell.classList.contains('is-mobile-open')));
+    if (backdrop) backdrop.addEventListener('click', () => setMobileMenu(false));
+    if (collapseButton && shell) {
+      const collapseMedia = window.matchMedia('(max-width: 900px)');
+      const applyDesktopCollapse = () => {
+        shell.classList.toggle('is-collapsed', !collapseMedia.matches && readStore(STORAGE.sidebar) === 'collapsed');
+      };
+      applyDesktopCollapse();
+      if (collapseMedia.addEventListener) collapseMedia.addEventListener('change', applyDesktopCollapse);
+      else if (collapseMedia.addListener) collapseMedia.addListener(applyDesktopCollapse);
+      collapseButton.addEventListener('click', () => {
+        const collapsed = shell.classList.toggle('is-collapsed');
+        collapseButton.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        writeStore(STORAGE.sidebar, collapsed ? 'collapsed' : 'expanded');
+      });
+    }
+    routeFromHash();
+  }
+
+  function populateSelects() {
+    ['map-region-filter', 'analytics-region', 'report-region', 'prediction-location', 'history-region'].forEach((id) => {
+      const select = byId(id);
+      if (!select) return;
+      const existing = select.value;
+      locations.forEach((location) => {
+        const option = document.createElement('option');
+        option.value = id === 'prediction-location' ? location.id : location.id;
+        option.textContent = location.name;
+        select.appendChild(option);
+      });
+      if (existing) select.value = existing;
+    });
+    const predictionLocation = byId('prediction-location');
+    if (predictionLocation && !predictionLocation.value && locations[0]) predictionLocation.value = locations[0].id;
+  }
+
+  function selectLocation(locationId, panMap = true) {
+    const location = getLocation(locationId);
+    if (!location) return;
+    selectedLocationId = location.id;
+    const fields = {
+      'map-detail-name': location.name,
+      'map-detail-route': location.route,
+      'map-detail-rain24': `${location.rainfall24} mm`,
+      'map-detail-rain72': `${location.rainfall72} mm`,
+      'map-detail-moisture': location.moisture.toFixed(2),
+      'map-detail-slope': `${location.slope}°`,
+      'map-detail-history': `${location.historicalRefs} sample refs`,
+      'map-detail-time': 'Sample record · no live timestamp'
+    };
+    Object.keys(fields).forEach((id) => {
+      const element = byId(id);
+      if (element) element.textContent = fields[id];
+    });
+    const risk = byId('map-detail-risk');
+    if (risk) {
+      risk.className = `status-pill status-pill--${location.risk}`;
+      risk.textContent = `${riskLabel(location.risk)} · demo`;
+    }
+    document.querySelectorAll('.workspace-location-button').forEach((button) => {
+      const active = button.dataset.locationId === location.id;
+      button.classList.toggle('is-selected', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    document.querySelectorAll('.platform-observation-row').forEach((row) => row.classList.toggle('is-selected', row.dataset.corridor === location.id));
+    const predictionLocation = byId('prediction-location');
+    if (predictionLocation) predictionLocation.value = location.id;
+    if (panMap && mapInstance && mapMarkers.has(location.id)) {
+      mapInstance.setView([location.latitude, location.longitude], 9);
+      mapMarkers.get(location.id).openPopup();
+    }
+  }
+
+  function filteredMapLocations() {
+    const query = (byId('map-search') ? byId('map-search').value : '').trim().toLowerCase();
+    const region = byId('map-region-filter') ? byId('map-region-filter').value : 'all';
+    const risk = byId('map-risk-filter') ? byId('map-risk-filter').value : 'all';
+    return locations.filter((location) => {
+      const matchesSearch = `${location.name} ${location.route}`.toLowerCase().includes(query);
+      const matchesRegion = region === 'all' || location.id === region;
+      const matchesRisk = risk === 'all' || location.risk === risk;
+      return matchesSearch && matchesRegion && matchesRisk;
+    });
+  }
+
+  function renderMapList() {
+    const list = byId('map-location-list');
+    if (!list) return;
+    const visible = filteredMapLocations();
+    list.innerHTML = visible.length ? visible.map((location) => `
+      <button class="workspace-location-button${location.id === selectedLocationId ? ' is-selected' : ''}" type="button" data-location-id="${escapeHtml(location.id)}" aria-pressed="${location.id === selectedLocationId}">
+        <i class="risk-dot risk-dot--${location.risk}" aria-hidden="true"></i>
+        <span><strong>${escapeHtml(location.name)}</strong><small>${escapeHtml(location.route)}</small></span>
+        ${riskPill(location.risk)}
+      </button>`).join('') : '<p class="workspace-empty-state">No sample location matches these filters.</p>';
+    list.querySelectorAll('[data-location-id]').forEach((button) => {
+      button.addEventListener('click', () => selectLocation(button.dataset.locationId));
+    });
+  }
+
+  function initializeMap() {
+    const container = byId('workspace-map');
+    if (!container) return;
+    renderMapList();
+    if (!window.L) {
+      container.innerHTML = '<div class="workspace-empty-state">The interactive map is unavailable because the Leaflet library did not load. Sample locations remain available in the list.</div>';
+      return;
+    }
+    if (!mapInstance) {
+      try {
+        mapInstance = window.L.map(container, {
+          center: [13.2, 75.46],
+          zoom: 8,
+          minZoom: 7,
+          maxZoom: 12,
+          scrollWheelZoom: false
+        });
+        mapTileLayer = window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(mapInstance);
+        mapTileLayer.on('tileerror', () => {
+          const fallback = byId('workspace-map-fallback');
+          if (fallback) fallback.hidden = false;
+        });
+        locations.forEach((location) => {
+          const marker = window.L.circleMarker([location.latitude, location.longitude], {
+            radius: 9,
+            color: '#fcfbf8',
+            weight: 2,
+            fillColor: RISK_COLORS[location.risk] || RISK_COLORS.low,
+            fillOpacity: 0.94
+          });
+          marker.bindPopup(`<div class="workspace-map-popup"><strong>${escapeHtml(location.name)}</strong><span>${riskLabel(location.risk)} sample category · ${location.rainfall72} mm illustrative 72h rainfall</span></div>`);
+          marker.on('click', () => selectLocation(location.id, false));
+          mapMarkers.set(location.id, marker);
+        });
+      } catch (error) {
+        console.error('TerraSentinel: unable to initialize the regional map.', error);
+        container.innerHTML = '<div class="workspace-empty-state">The interactive map could not be initialized. Sample locations remain available in the list.</div>';
+        return;
+      }
+    }
+    const visibleIds = new Set(filteredMapLocations().map((location) => location.id));
+    mapMarkers.forEach((marker, id) => {
+      if (visibleIds.has(id)) marker.addTo(mapInstance);
+      else mapInstance.removeLayer(marker);
+    });
+    window.setTimeout(() => {
+      if (mapInstance) mapInstance.invalidateSize();
+    }, 80);
+    renderMapList();
+  }
+
+  function setupMapFilters() {
+    ['map-search', 'map-region-filter', 'map-risk-filter'].forEach((id) => {
+      const control = byId(id);
+      if (!control) return;
+      control.addEventListener('input', initializeMap);
+      control.addEventListener('change', initializeMap);
+    });
+  }
+
+  function buildPrediction() {
+    const form = byId('prediction-form');
+    if (!form) return;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const inputs = [
+        { name: '24-hour rainfall', value: readNumber(byId('prediction-rain24'), 0), normalized: readNumber(byId('prediction-rain24'), 0) / 300, weight: 0.25, unit: 'mm' },
+        { name: '72-hour rainfall', value: readNumber(byId('prediction-rain72'), 0), normalized: readNumber(byId('prediction-rain72'), 0) / 500, weight: 0.25, unit: 'mm' },
+        { name: 'Soil moisture', value: readNumber(byId('prediction-moisture'), 0), normalized: readNumber(byId('prediction-moisture'), 0), weight: 0.25, unit: 'index' },
+        { name: 'Slope angle', value: readNumber(byId('prediction-slope'), 0), normalized: readNumber(byId('prediction-slope'), 0) / 60, weight: 0.15, unit: 'degrees' },
+        { name: 'Historical references', value: readNumber(byId('prediction-history'), 0), normalized: readNumber(byId('prediction-history'), 0) / 25, weight: 0.10, unit: 'sample count' }
+      ];
+      const score = Math.round(inputs.reduce((total, input) => total + Math.min(1, Math.max(0, input.normalized)) * input.weight * 100, 0));
+      const category = score >= 65 ? 'elevated' : score >= 38 ? 'moderate' : 'low';
+      const scoreElement = byId('prediction-score');
+      const categoryElement = byId('prediction-category');
+      const meter = byId('prediction-score-meter');
+      const factorList = byId('prediction-factors');
+      if (scoreElement) scoreElement.textContent = String(score);
+      if (categoryElement) {
+        categoryElement.className = `status-pill status-pill--${category}`;
+        categoryElement.textContent = `${riskLabel(category)} · demo`;
+      }
+      if (meter) meter.style.width = `${score}%`;
+      if (factorList) {
+        factorList.innerHTML = inputs.map((input) => {
+          const contribution = Math.round(Math.min(1, Math.max(0, input.normalized)) * input.weight * 100);
+          const barWidth = Math.round(Math.min(1, Math.max(0, input.normalized)) * 100);
+          return `<div class="workspace-factor-row"><div class="workspace-factor-row__head"><span>${input.name}</span><strong>${contribution} index points</strong></div><div class="workspace-factor-row__bar"><span style="width:${barWidth}%"></span></div></div>`;
+        }).join('');
+      }
+      const location = getLocation(byId('prediction-location').value);
+      const summary = byId('prediction-summary');
+      if (summary) {
+        summary.textContent = `${location ? location.name : 'Unspecified sample location'} · ${inputs.map((input) => `${input.name.toLowerCase()}: ${input.value} ${input.unit}`).join(' · ')}.`;
+      }
+    });
+    const locationSelect = byId('prediction-location');
+    if (locationSelect) locationSelect.addEventListener('change', () => {
+      const location = getLocation(locationSelect.value);
+      if (!location) return;
+      byId('prediction-rain24').value = location.rainfall24;
+      byId('prediction-rain72').value = location.rainfall72;
+      byId('prediction-moisture').value = location.moisture;
+      byId('prediction-slope').value = location.slope;
+      byId('prediction-history').value = location.historicalRefs;
+    });
+  }
+
+  function getChartTextColor() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? '#cad5ce' : '#57635d';
+  }
+
+  function chartOptions(extra = {}) {
+    const text = getChartTextColor();
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: text, usePointStyle: true, boxWidth: 8, padding: 14 } },
+        tooltip: { callbacks: { footer: () => 'Illustrative sample data · not verified measurements' } }
+      },
+      scales: {
+        x: { ticks: { color: text }, grid: { display: false } },
+        y: { beginAtZero: true, ticks: { color: text }, grid: { color: document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(246,245,240,.1)' : 'rgba(27,32,30,.08)' } }
+      },
+      ...extra
+    };
+  }
+
+  function selectedHistoryRows() {
+    const region = byId('analytics-region') ? byId('analytics-region').value : 'all';
+    const from = byId('analytics-from') ? byId('analytics-from').value : '';
+    const to = byId('analytics-to') ? byId('analytics-to').value : '';
+    return historyRows.filter((row) => (
+      (region === 'all' || row.locationId === region) &&
+      (!from || row.date >= from) &&
+      (!to || row.date <= to)
+    ));
+  }
+
+  function renderAnalytics() {
+    const fallback = byId('analytics-chart-fallback');
+    if (!window.Chart) {
+      if (fallback) fallback.hidden = false;
+      return;
+    }
+    if (fallback) fallback.hidden = true;
+    analyticsCharts.forEach((chart) => chart.destroy());
+    analyticsCharts = [];
+    const filteredRows = selectedHistoryRows();
+    const dates = SAMPLE_DATES.filter((date) => {
+      const from = byId('analytics-from') ? byId('analytics-from').value : '';
+      const to = byId('analytics-to') ? byId('analytics-to').value : '';
+      return (!from || date >= from) && (!to || date <= to);
+    });
+    const visibleLocations = getFilteredLocations(byId('analytics-region') ? byId('analytics-region').value : 'all');
+    const rainfallCanvas = byId('analytics-rainfall-chart');
+    const riskCanvas = byId('analytics-risk-chart');
+    const historyCanvas = byId('analytics-history-chart');
+    if (rainfallCanvas) {
+      analyticsCharts.push(new window.Chart(rainfallCanvas, {
+        type: 'line',
+        data: {
+          labels: dates.map(formatDate),
+          datasets: visibleLocations.map((location, index) => ({
+            label: `${location.name} · sample`,
+            data: dates.map((date) => {
+              const row = historyRows.find((item) => item.locationId === location.id && item.date === date);
+              return row ? row.rainfall24 : null;
+            }),
+            borderColor: ['#047857', '#c17a15', '#476d91'][index % 3],
+            backgroundColor: ['rgba(4,120,87,.1)', 'rgba(193,122,21,.1)', 'rgba(71,109,145,.1)'][index % 3],
+            tension: 0.3,
+            fill: false,
+            spanGaps: false
+          }))
+        },
+        options: chartOptions({ interaction: { mode: 'index', intersect: false } })
+      }));
+    }
+    if (riskCanvas) {
+      analyticsCharts.push(new window.Chart(riskCanvas, {
+        type: 'bar',
+        data: {
+          labels: visibleLocations.map((location) => location.name),
+          datasets: [{ label: 'Illustrative category index', data: visibleLocations.map((location) => ({ low: 25, moderate: 52, elevated: 78 }[location.risk])), backgroundColor: visibleLocations.map((location) => RISK_COLORS[location.risk]), borderRadius: 5 }]
+        },
+        options: chartOptions({
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { footer: () => 'Category illustration, not a probability' } }
+          },
+          scales: { y: { max: 100 } }
+        })
+      }));
+    }
+    if (historyCanvas) {
+      analyticsCharts.push(new window.Chart(historyCanvas, {
+        type: 'bar',
+        data: {
+          labels: visibleLocations.map((location) => location.name),
+          datasets: [{ label: 'Sample records in selected dates', data: visibleLocations.map((location) => filteredRows.filter((row) => row.locationId === location.id).length), backgroundColor: '#0f8b65', borderRadius: 5 }]
+        },
+        options: chartOptions({ plugins: { legend: { display: false } } })
+      }));
+    }
+    const table = byId('analytics-observations');
+    if (table) {
+      table.innerHTML = locations.map((location) => `
+        <tr><td><strong>${escapeHtml(location.name)}</strong></td><td>${location.rainfall24} mm</td><td>${location.rainfall72} mm</td><td>${location.moisture.toFixed(2)}</td><td>${riskPill(location.risk)}</td><td>Sample record · no live timestamp</td></tr>`).join('');
+    }
+  }
+
+  function bindAnalyticsFilters() {
+    ['analytics-region', 'analytics-from', 'analytics-to'].forEach((id) => {
+      const input = byId(id);
+      if (input) input.addEventListener('change', renderAnalytics);
+    });
+    const reset = document.querySelector('[data-action="analytics-reset"]');
+    if (reset) reset.addEventListener('click', () => {
+      if (byId('analytics-region')) byId('analytics-region').value = 'all';
+      ['analytics-from', 'analytics-to'].forEach((id) => { if (byId(id)) byId(id).value = ''; });
+      renderAnalytics();
+    });
+  }
+
+  function getAlertStates() {
+    const saved = readStore(STORAGE.alertState);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        return Object.fromEntries(ALERTS.map((alert) => [alert.id, ['New', 'Acknowledged', 'Resolved'].includes(parsed[alert.id]) ? parsed[alert.id] : 'New']));
+      } catch (error) {
+        console.warn('TerraSentinel: saved demonstration alert states were invalid; using defaults.', error);
+      }
+    }
+    return Object.fromEntries(ALERTS.map((alert) => [alert.id, 'New']));
+  }
+
+  function renderAlerts() {
+    const summary = byId('alert-summary');
+    const list = byId('alerts-list');
+    const search = (byId('alerts-search') ? byId('alerts-search').value : '').trim().toLowerCase();
+    const severity = byId('alerts-severity-filter') ? byId('alerts-severity-filter').value : 'all';
+    const status = byId('alerts-status-filter') ? byId('alerts-status-filter').value : 'all';
+    const selected = ALERTS.filter((alert) => {
+      const location = getLocation(alert.corridor);
+      return (
+        (severity === 'all' || alert.severity === severity) &&
+        (status === 'all' || alertStates[alert.id] === status) &&
+        `${alert.id} ${alert.title} ${location ? location.name : ''} ${location ? location.route : ''}`.toLowerCase().includes(search)
+      );
+    });
+    const counts = ['New', 'Acknowledged', 'Resolved'].map((state) => [state, ALERTS.filter((alert) => alertStates[alert.id] === state).length]);
+    if (summary) {
+      summary.innerHTML = counts.map(([state, count]) => `<div class="workspace-alert-summary__item"><span>${state} · simulated</span><strong>${count}</strong></div>`).join('') +
+        `<div class="workspace-alert-summary__item"><span>Total examples</span><strong>${ALERTS.length}</strong></div>`;
+    }
+    if (list) {
+      list.innerHTML = selected.length ? selected.map((alert) => {
+        const location = getLocation(alert.corridor);
+        return `<article class="workspace-alert-card" data-severity="${alert.severity}">
+          <div class="workspace-alert-card__icon" aria-hidden="true">!</div>
+          <div class="workspace-alert-card__details">
+            <h2>${escapeHtml(alert.title)}</h2>
+            <p>${escapeHtml(alert.description)}</p>
+            <div class="workspace-alert-card__meta"><span>${escapeHtml(location ? location.name : 'Sample corridor')}</span><span>${escapeHtml(location ? location.route : '')}</span><span>${escapeHtml(alert.timestamp)}</span><span>${riskLabel(alert.severity)} · simulated</span><span>ID ${alert.id}</span></div>
+          </div>
+          <div class="workspace-alert-card__actions"><label for="status-${alert.id}">Review state</label><select id="status-${alert.id}" data-alert-id="${alert.id}"><option${alertStates[alert.id] === 'New' ? ' selected' : ''}>New</option><option${alertStates[alert.id] === 'Acknowledged' ? ' selected' : ''}>Acknowledged</option><option${alertStates[alert.id] === 'Resolved' ? ' selected' : ''}>Resolved</option></select></div>
+        </article>`;
+      }).join('') : '<p class="workspace-empty-state">No simulated alerts match these filters.</p>';
+      list.querySelectorAll('[data-alert-id]').forEach((select) => {
+        select.addEventListener('change', () => {
+          alertStates[select.dataset.alertId] = select.value;
+          const saved = writeStore(STORAGE.alertState, JSON.stringify(alertStates));
+          renderAlerts();
+          renderDashboardAlerts();
+          updateSidebarAlertCount();
+          if (!saved) console.warn('TerraSentinel: alert status changed for this session but could not be persisted.');
+        });
+      });
+    }
+    updateSidebarAlertCount();
+  }
+
+  function renderDashboardAlerts() {
+    const preview = byId('dashboard-alert-preview');
+    if (!preview) return;
+    const visible = ALERTS.filter((alert) => alertStates[alert.id] !== 'Resolved').slice(0, 3);
+    preview.innerHTML = visible.length ? visible.map((alert) => {
+      const location = getLocation(alert.corridor);
+      return `<div class="workspace-alert-preview__item"><i class="risk-dot risk-dot--${alert.severity}" aria-hidden="true"></i><div><strong>${escapeHtml(alert.title)}</strong><small>${escapeHtml(location ? location.name : '')} · ${alertStates[alert.id]} · simulated</small></div>${riskPill(alert.severity)}</div>`;
+    }).join('') : '<p class="workspace-empty-state">No open simulated alerts.</p>';
+  }
+
+  function updateSidebarAlertCount() {
+    const counter = byId('sidebar-alert-count');
+    const open = ALERTS.filter((alert) => alertStates[alert.id] !== 'Resolved').length;
+    if (counter) counter.textContent = String(open);
+  }
+
+  function bindAlertFilters() {
+    ['alerts-search', 'alerts-severity-filter', 'alerts-status-filter'].forEach((id) => {
+      const control = byId(id);
+      if (control) {
+        control.addEventListener('input', renderAlerts);
+        control.addEventListener('change', renderAlerts);
+      }
+    });
+  }
+
+  function filteredHistoryRows() {
+    const region = byId('history-region') ? byId('history-region').value : 'all';
+    const from = byId('history-from') ? byId('history-from').value : '';
+    const to = byId('history-to') ? byId('history-to').value : '';
+    const search = (byId('history-search') ? byId('history-search').value : '').trim().toLowerCase();
+    return historyRows.filter((row) => (
+      (region === 'all' || row.locationId === region) &&
+      (!from || row.date >= from) &&
+      (!to || row.date <= to) &&
+      `${row.id} ${row.location} ${row.recordType}`.toLowerCase().includes(search)
+    )).sort((a, b) => {
+      const left = a[historySort.key];
+      const right = b[historySort.key];
+      const comparison = typeof left === 'number' && typeof right === 'number' ? left - right : String(left).localeCompare(String(right));
+      return historySort.direction === 'asc' ? comparison : -comparison;
+    });
+  }
+
+  function renderHistory() {
+    const rows = filteredHistoryRows();
+    const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
+    historyPage = Math.min(historyPage, pageCount);
+    const pageRows = rows.slice((historyPage - 1) * pageSize, historyPage * pageSize);
+    const table = byId('history-table-body');
+    const empty = byId('history-empty');
+    if (table) {
+      table.innerHTML = pageRows.map((row) => `<tr title="Sample record ID: ${row.id}"><td>${formatDate(row.date)}</td><td><strong>${escapeHtml(row.location)}</strong></td><td>${row.rainfall24} mm</td><td>${row.rainfall72} mm</td><td>${row.moisture.toFixed(2)}</td><td><span class="demo-badge demo-badge--amber">Simulated sample</span></td></tr>`).join('');
+    }
+    if (empty) empty.hidden = rows.length > 0;
+    const count = byId('history-count');
+    if (count) count.textContent = `${rows.length ? (historyPage - 1) * pageSize + 1 : 0}–${Math.min(historyPage * pageSize, rows.length)} of ${rows.length} simulated records`;
+    const pageLabel = byId('history-page');
+    if (pageLabel) pageLabel.textContent = `Page ${historyPage} of ${pageCount}`;
+    if (byId('history-prev')) byId('history-prev').disabled = historyPage <= 1;
+    if (byId('history-next')) byId('history-next').disabled = historyPage >= pageCount;
+  }
+
+  function csvCell(value) {
+    const text = String(value == null ? '' : value);
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  function downloadCsv(filename, headers, rows) {
+    const content = [headers, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
+    const blob = new Blob([`\uFEFF${content}`], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function bindHistory() {
+    ['history-region', 'history-from', 'history-to', 'history-search'].forEach((id) => {
+      const control = byId(id);
+      if (control) {
+        control.addEventListener('input', () => { historyPage = 1; renderHistory(); });
+        control.addEventListener('change', () => { historyPage = 1; renderHistory(); });
+      }
+    });
+    document.querySelectorAll('[data-sort]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.sort;
+        historySort = { key, direction: historySort.key === key && historySort.direction === 'asc' ? 'desc' : 'asc' };
+        historyPage = 1;
+        renderHistory();
+      });
+    });
+    if (byId('history-prev')) byId('history-prev').addEventListener('click', () => { historyPage -= 1; renderHistory(); });
+    if (byId('history-next')) byId('history-next').addEventListener('click', () => { historyPage += 1; renderHistory(); });
+    const exportButton = document.querySelector('[data-action="export-history"]');
+    if (exportButton) exportButton.addEventListener('click', () => {
+      const rows = filteredHistoryRows().map((row) => [row.date, row.location, row.rainfall24, row.rainfall72, row.moisture, row.recordType, row.id]);
+      downloadCsv('terrasentinel-simulated-history.csv', ['Sample date', 'Location', '24h rainfall (mm)', '72h rainfall (mm)', 'Moisture index', 'Record type', 'Record ID'], rows);
+    });
+  }
+
+  function filteredReportRows() {
+    const region = byId('report-region') ? byId('report-region').value : 'all';
+    const from = byId('report-from') ? byId('report-from').value : '';
+    const to = byId('report-to') ? byId('report-to').value : '';
+    return historyRows.filter((row) => (
+      (region === 'all' || row.locationId === region) &&
+      (!from || row.date >= from) &&
+      (!to || row.date <= to)
+    ));
+  }
+
+  function renderReport() {
+    const rows = filteredReportRows();
+    reportRows = rows;
+    const selectedLocations = getFilteredLocations(byId('report-region') ? byId('report-region').value : 'all');
+    const metrics = byId('report-metrics');
+    const title = byId('report-preview-title');
+    const period = byId('report-period-label');
+    if (title) title.textContent = byId('report-region') && byId('report-region').value !== 'all'
+      ? `${getLocation(byId('report-region').value).name} sample summary`
+      : 'Western Ghats regional summary';
+    const from = byId('report-from') ? byId('report-from').value : '';
+    const to = byId('report-to') ? byId('report-to').value : '';
+    if (period) period.textContent = `${from ? formatDate(from) : 'Start of sample period'} – ${to ? formatDate(to) : 'End of sample period'} · simulated records only`;
+    if (metrics) {
+      const totalRecords = rows.length;
+      const averageRainfall = totalRecords ? Math.round(rows.reduce((sum, row) => sum + row.rainfall24, 0) / totalRecords) : 0;
+      const meanMoisture = totalRecords ? (rows.reduce((sum, row) => sum + row.moisture, 0) / totalRecords).toFixed(2) : '—';
+      const elevatedCount = selectedLocations.filter((location) => location.risk === 'elevated').length;
+      const values = [['Sample locations', selectedLocations.length], ['Records in range', totalRecords], ['Mean sample 24h rain', totalRecords ? `${averageRainfall} mm` : '—'], ['Elevated demo categories', elevatedCount]];
+      metrics.innerHTML = values.map(([label, value]) => `<div class="workspace-report-metric"><span>${label}</span><strong>${value}</strong></div>`).join('');
+    }
+    const table = byId('report-location-rows');
+    if (table) {
+      table.innerHTML = selectedLocations.map((location) => {
+        const localRows = rows.filter((row) => row.locationId === location.id);
+        const rain = localRows.length ? Math.round(localRows.reduce((sum, row) => sum + row.rainfall72, 0) / localRows.length) : '—';
+        const moisture = localRows.length ? (localRows.reduce((sum, row) => sum + row.moisture, 0) / localRows.length).toFixed(2) : '—';
+        return `<tr><td><strong>${escapeHtml(location.name)}</strong></td><td>${riskPill(location.risk)}</td><td>${rain}${rain === '—' ? '' : ' mm'}</td><td>${moisture}</td></tr>`;
+      }).join('');
+    }
+    if (!window.Chart) return;
+    const canvas = byId('report-rainfall-chart');
+    if (!canvas) return;
+    if (reportChart) reportChart.destroy();
+    const dates = SAMPLE_DATES.filter((date) => (!from || date >= from) && (!to || date <= to));
+    reportChart = new window.Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: dates.map(formatDate),
+        datasets: selectedLocations.map((location, index) => ({
+          label: `${location.name} · sample`,
+          data: dates.map((date) => {
+            const record = rows.find((row) => row.locationId === location.id && row.date === date);
+            return record ? record.rainfall24 : null;
+          }),
+          borderColor: ['#047857', '#c17a15', '#476d91'][index % 3],
+          tension: 0.3,
+          spanGaps: false
+        }))
+      },
+      options: chartOptions({ interaction: { mode: 'index', intersect: false } })
+    });
+  }
+
+  function bindReport() {
+    const form = byId('report-form');
+    if (form) form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      renderReport();
+    });
+    const exportCsv = document.querySelector('[data-action="report-csv"]');
+    if (exportCsv) exportCsv.addEventListener('click', () => {
+      const rows = reportRows.map((row) => [row.date, row.location, row.rainfall24, row.rainfall72, row.moisture, row.recordType, row.id]);
+      downloadCsv('terrasentinel-sample-report.csv', ['Sample date', 'Location', '24h rainfall (mm)', '72h rainfall (mm)', 'Moisture index', 'Record type', 'Record ID'], rows);
+    });
+    const print = document.querySelector('[data-action="report-print"]');
+    if (print) print.addEventListener('click', () => window.print());
+  }
+
+  function initProfile() {
+    const profileForm = byId('profile-form');
+    const profileName = byId('profile-name');
+    const profileEmail = byId('profile-email');
+    const saved = readStore(STORAGE.profile);
+    if (saved) {
+      try {
+        const profile = JSON.parse(saved);
+        if (profileName && typeof profile.name === 'string') profileName.value = profile.name;
+        if (profileEmail && typeof profile.email === 'string') profileEmail.value = profile.email;
+      } catch (error) {
+        console.warn('TerraSentinel: saved local profile preferences were invalid.', error);
+      }
+    }
+    if (profileForm) profileForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!profileForm.reportValidity()) return;
+      const name = profileName.value.trim() || 'Demo analyst';
+      const email = profileEmail.value.trim();
+      const status = byId('profile-save-status');
+      const savedSuccessfully = writeStore(STORAGE.profile, JSON.stringify({ name, email }));
+      const headerName = document.querySelector('.workspace-profile__name');
+      const avatar = document.querySelector('.workspace-profile__avatar');
+      if (headerName) headerName.textContent = name;
+      if (avatar) avatar.textContent = name.split(/\s+/).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join('');
+      if (status) status.textContent = savedSuccessfully
+        ? 'Preferences saved in this browser only. They are not tied to an authenticated account.'
+        : 'Preferences changed for this session, but browser storage is unavailable.';
+    });
+  }
+
+  function initThemeSync() {
+    const button = byId('theme-toggle');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      window.setTimeout(() => {
+        analyticsCharts.forEach((chart) => {
+          const text = getChartTextColor();
+          if (chart.options.scales && chart.options.scales.x) chart.options.scales.x.ticks.color = text;
+          if (chart.options.scales && chart.options.scales.y) {
+            chart.options.scales.y.ticks.color = text;
+            chart.options.scales.y.grid.color = document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(246,245,240,.1)' : 'rgba(27,32,30,.08)';
+          }
+          chart.update('none');
+        });
+        if (reportChart) renderReport();
+      }, 0);
+    });
+  }
+
+  function initActivity() {
+    const list = byId('dashboard-activity-list');
+    if (!list) return;
+    list.innerHTML = [
+      ['Sample observation set loaded for three corridors.', 'Demo dataset'],
+      ['Alert workflow initialized with simulated records.', 'This browser'],
+      ['Prediction service status checked: not connected.', 'Configuration']
+    ].map(([message, time]) => `<li><span>${message}</span><small>${time}</small></li>`).join('');
+  }
+
+  function bindKeyboardLocationSelection() {
+    document.querySelectorAll('.platform-observation-row[data-corridor]').forEach((row) => {
+      row.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectLocation(row.dataset.corridor);
+          if (window.location.hash !== '#map') window.location.hash = 'map';
+        }
+      });
+    });
+  }
+
+  function showAuthFailure() {
+    document.body.classList.remove('auth-pending');
+    document.body.classList.add('auth-blocked');
+    const overlay = document.createElement('div');
+    overlay.className = 'workspace-auth-overlay';
+    overlay.innerHTML = '<section role="alert"><h1>Session verification unavailable</h1><p>TerraSentinel could not verify your account with Supabase. Check your connection and try again.</p><button type="button">Retry</button></section>';
+    overlay.querySelector('button').addEventListener('click', () => window.location.reload());
+    document.body.appendChild(overlay);
+  }
+
+  function bindAuthenticatedActions(clients) {
+    const signOutButton = document.querySelector('[data-action="sign-out"]');
+    if (signOutButton) {
+      signOutButton.hidden = false;
+      signOutButton.addEventListener('click', async () => {
+        signOutButton.disabled = true;
+        try {
+          const results = await Promise.all(clients.map((client) => client.auth.signOut()));
+          const failed = results.find((result) => result.error);
+          if (failed) throw failed.error;
+          window.location.replace('/auth.html?mode=signup');
+        } catch (error) {
+          console.error('TerraSentinel: could not sign out from Supabase.', error);
+          signOutButton.disabled = false;
+          window.alert('Sign-out could not be completed. Check your connection and try again.');
+        }
+      });
+    }
+    clients.forEach((client) => {
+      client.auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_OUT') window.location.replace('/auth.html?mode=signup');
+      });
+    });
+  }
+
+  function bindDemoSignOut() {
+    const signOutButton = document.querySelector('[data-action="sign-out"]');
+    if (!signOutButton) return;
+    signOutButton.hidden = false;
+    signOutButton.addEventListener('click', () => {
+      window.location.replace('/auth.html?mode=signup');
+    });
+  }
+
+  async function startWorkspace() {
+    if (!isSupabaseConfigured()) {
+      init();
+      bindDemoSignOut();
+      return;
+    }
+    document.body.classList.add('auth-pending');
+    try {
+      const clients = [getSupabaseClient(true), getSupabaseClient(false)].filter(Boolean);
+      let authenticatedUser = null;
+      for (const client of clients) {
+        const { data, error } = await client.auth.getSession();
+        if (error) throw error;
+        if (!data.session) continue;
+        const verified = await client.auth.getUser(data.session.access_token);
+        if (verified.error) {
+          if (verified.error.status === 401) {
+            await client.auth.signOut();
+            continue;
+          }
+          throw verified.error;
+        }
+        authenticatedUser = verified.data.user;
+        if (authenticatedUser) break;
+      }
+
+      if (!authenticatedUser) {
+        window.location.replace('/auth.html?next=%2Fplatform.html');
+        return;
+      }
+
+      const displayName = authenticatedUser.user_metadata && authenticatedUser.user_metadata.full_name
+        ? authenticatedUser.user_metadata.full_name
+        : authenticatedUser.email || 'TerraSentinel user';
+      const nameElement = document.querySelector('.workspace-profile__name');
+      const avatar = document.querySelector('.workspace-profile__avatar');
+      if (nameElement) nameElement.textContent = displayName;
+      if (avatar) avatar.textContent = displayName.split(/\s+/).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join('');
+      document.body.classList.remove('auth-pending');
+      init();
+      bindAuthenticatedActions(clients);
+    } catch (error) {
+      console.error('TerraSentinel: session verification failed.', error);
+      showAuthFailure();
+    }
+  }
+
+  function init() {
+    locations = readLocations();
+    if (!locations.length) {
+      console.error('TerraSentinel: no valid sample corridor rows were found; workspace data views cannot be initialized.');
+    }
+    historyRows = buildHistoryRows();
+    alertStates = getAlertStates();
+    populateSelects();
+    initNavigation();
+    setupMapFilters();
+    buildPrediction();
+    bindAnalyticsFilters();
+    bindAlertFilters();
+    renderAlerts();
+    renderDashboardAlerts();
+    bindHistory();
+    renderHistory();
+    bindReport();
+    renderReport();
+    initProfile();
+    initThemeSync();
+    initActivity();
+    bindKeyboardLocationSelection();
+    if (locations[0]) selectLocation(locations[0].id, false);
+
+    document.querySelectorAll('[data-workspace-link="map"]').forEach((link) => {
+      link.addEventListener('click', () => window.setTimeout(() => selectLocation(selectedLocationId || locations[0].id), 100));
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startWorkspace, { once: true });
+  else startWorkspace();
+})();
