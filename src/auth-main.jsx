@@ -1,0 +1,597 @@
+import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import {
+  ArrowRight,
+  BarChart3,
+  Check,
+  Eye,
+  EyeOff,
+  LoaderCircle,
+  LockKeyhole,
+  Mail,
+  Mountain,
+  ShieldCheck,
+  Map
+} from 'lucide-react';
+import './auth.css';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function PasswordField({ id, label, value, onChange, error, autoComplete }) {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
+        {label}
+      </label>
+      <div className="relative">
+        <LockKeyhole
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D7B72]"
+        />
+        <input
+          id={id}
+          name={id}
+          type={visible ? 'text' : 'password'}
+          value={value}
+          onChange={onChange}
+          autoComplete={autoComplete}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={`h-12 w-full rounded-xl border bg-white pl-10 pr-12 text-[15px] text-ink shadow-[0_1px_2px_rgba(18,59,42,0.03)] transition placeholder:text-[#9AA49D] ${
+            error
+              ? 'border-red-400'
+              : 'border-[#DDE4DE] hover:border-[#BFCAC1] focus:border-emerald'
+          }`}
+        />
+        <button
+          type="button"
+          onClick={() => setVisible((current) => !current)}
+          className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#6D7B72] transition hover:bg-[#EFF3EF] hover:text-forest"
+          aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
+        >
+          {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        </button>
+      </div>
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function TextField({ id, label, type = 'text', value, onChange, error, icon: Icon, autoComplete }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
+        {label}
+      </label>
+      <div className="relative">
+        {Icon && (
+          <Icon
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D7B72]"
+          />
+        )}
+        <input
+          id={id}
+          name={id}
+          type={type}
+          value={value}
+          onChange={onChange}
+          autoComplete={autoComplete}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={`h-12 w-full rounded-xl border bg-white text-[15px] text-ink shadow-[0_1px_2px_rgba(18,59,42,0.03)] transition placeholder:text-[#9AA49D] ${
+            Icon ? 'pl-10 pr-3.5' : 'px-3.5'
+          } ${
+            error
+              ? 'border-red-400'
+              : 'border-[#DDE4DE] hover:border-[#BFCAC1] focus:border-emerald'
+          }`}
+        />
+      </div>
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function BrandMark() {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="relative flex h-11 w-11 items-center justify-center rounded-[13px] border border-white/20 bg-[#173F2F] text-[#8ED0AF] shadow-sm">
+        <ShieldCheck className="h-6 w-6" strokeWidth={1.7} />
+        <Mountain className="absolute h-3.5 w-3.5 translate-y-1" strokeWidth={2} />
+      </div>
+      <div>
+        <div className="text-lg font-bold leading-none tracking-tight text-white">TerraSentinel</div>
+        <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A9CABB]">AI</div>
+      </div>
+    </div>
+  );
+}
+
+function BrandPanel() {
+  const features = [
+    { icon: ShieldCheck, label: 'AI-powered risk analysis' },
+    { icon: Map, label: 'Terrain intelligence' },
+    { icon: BarChart3, label: 'Risk monitoring dashboard' }
+  ];
+
+  return (
+    <aside className="relative hidden min-h-[calc(100vh-32px)] overflow-hidden rounded-[22px] bg-[#123B2A] lg:flex lg:w-[46%] lg:flex-col">
+      <img
+        src="/assets/images/hero-western-ghats.jpg"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(12,44,31,0.94)_0%,rgba(18,59,42,0.82)_58%,rgba(8,31,22,0.94)_100%)]" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.09]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px)',
+          backgroundSize: '44px 44px'
+        }}
+      />
+
+      <div className="relative z-10 flex h-full flex-col p-10 xl:p-12">
+        <BrandMark />
+
+        <div className="mt-auto max-w-[470px] pb-2">
+          <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9CABB]">
+            Western Ghats Intelligence
+          </p>
+          <h1 className="text-[38px] font-bold leading-[1.12] tracking-[-0.035em] text-white xl:text-[46px]">
+            See the Risk.
+            <br />
+            Understand the Terrain.
+          </h1>
+          <p className="mt-5 max-w-[410px] text-base leading-7 text-[#D7E4DD]">
+            Intelligent terrain monitoring for safer roads and communities.
+          </p>
+
+          <div className="mt-8 grid max-w-[470px] grid-cols-3 gap-2.5 border-t border-white/15 pt-5">
+            {features.map(({ icon: Icon, label }) => (
+              <div key={label} className="flex min-w-0 items-start gap-2.5">
+                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#78C69F]" strokeWidth={1.8} />
+                <span className="text-xs font-medium leading-5 text-[#EDF4EF]">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function PasswordStrength({ password }) {
+  let score = 0;
+  if (password.length >= 8) score += 1;
+  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score += 1;
+  if (/\\d/.test(password)) score += 1;
+  if (/[^A-Za-z0-9]/.test(password)) score += 1;
+
+  const labels = ['Enter a password', 'Weak', 'Fair', 'Good', 'Strong'];
+  const colors = ['bg-[#DDE4DE]', 'bg-red-400', 'bg-amber-400', 'bg-[#79B995]', 'bg-emerald'];
+
+  if (!password) {
+    return (
+      <div className="mt-2">
+        <div className="grid grid-cols-4 gap-1">
+          {[0, 1, 2, 3].map((item) => (
+            <div key={item} className="h-1 rounded-full bg-[#DDE4DE]" />
+          ))}
+        </div>
+        <p className="mt-1.5 text-[11px] text-[#7B877F]">Use 8 or more characters.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-2" aria-live="polite">
+      <div className="grid grid-cols-4 gap-1">
+        {[0, 1, 2, 3].map((item) => (
+          <div
+            key={item}
+            className={`h-1 rounded-full ${item < score ? colors[score] : 'bg-[#DDE4DE]'}`}
+          />
+        ))}
+      </div>
+      <p className={`mt-1.5 text-[11px] font-medium ${score >= 3 ? 'text-emerald' : 'text-[#7B877F]'}`}>
+        {labels[score]}
+      </p>
+    </div>
+  );
+}
+
+function LoginForm({ onModeChange }) {
+  const [values, setValues] = useState({ email: '', password: '' });
+  const [remember, setRemember] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const update = (field) => (event) => {
+    setValues((current) => ({ ...current, [field]: event.target.value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+    setStatus(null);
+  };
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!values.email.trim()) nextErrors.email = 'Email address is required.';
+    else if (!EMAIL_PATTERN.test(values.email.trim())) nextErrors.email = 'Enter a valid email address.';
+    if (!values.password) nextErrors.password = 'Password is required.';
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const submit = async (event) => {
+    event.preventDefault();
+    if (loading || !validate()) return;
+    setLoading(true);
+    setStatus(null);
+
+    try {
+      // Future integration: replace this block with an API call to /api/auth/login.
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      setStatus({
+        tone: 'warning',
+        message: 'Sign-in is not connected yet. Authentication requires a secure backend API.'
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const forgotPassword = (event) => {
+    event.preventDefault();
+    setStatus({
+      tone: 'info',
+      message: 'Password recovery is unavailable until the authentication API is connected.'
+    });
+  };
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <div className="space-y-4">
+        <TextField
+          id="login-email"
+          label="Email address"
+          type="email"
+          value={values.email}
+          onChange={update('email')}
+          error={errors.email}
+          icon={Mail}
+          autoComplete="email"
+        />
+        <PasswordField
+          id="login-password"
+          label="Password"
+          value={values.password}
+          onChange={update('password')}
+          error={errors.password}
+          autoComplete="current-password"
+        />
+      </div>
+
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-[#59675F]">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(event) => setRemember(event.target.checked)}
+            className="h-4 w-4 rounded border-[#C7D1C9] accent-emerald"
+          />
+          Remember me
+        </label>
+        <button
+          type="button"
+          onClick={forgotPassword}
+          className="text-sm font-semibold text-emerald transition hover:text-[#216B4B]"
+        >
+          Forgot password?
+        </button>
+      </div>
+
+      {status && (
+        <div
+          role="status"
+          className={`mt-4 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
+            status.tone === 'warning'
+              ? 'border-amber-200 bg-amber-50 text-[#805B17]'
+              : 'border-[#CFE1D6] bg-[#EDF6F1] text-[#316249]'
+          }`}
+        >
+          {status.message}
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
+      >
+        {loading ? (
+          <>
+            <LoaderCircle className="h-4 w-4 animate-spin" />
+            Signing in…
+          </>
+        ) : (
+          <>
+            Sign in
+            <ArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </button>
+
+      <p className="mt-5 text-center text-sm text-[#69766F]">
+        New to TerraSentinel?{' '}
+        <button
+          type="button"
+          onClick={() => onModeChange('signup')}
+          className="font-bold text-emerald hover:text-[#216B4B]"
+        >
+          Create an account
+        </button>
+      </p>
+    </form>
+  );
+}
+
+function SignupForm({ onModeChange }) {
+  const [values, setValues] = useState({
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: ''
+  });
+  const [terms, setTerms] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const update = (field) => (event) => {
+    setValues((current) => ({ ...current, [field]: event.target.value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+    setStatus(null);
+  };
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!values.name.trim()) nextErrors.name = 'Full name is required.';
+    if (!values.email.trim()) nextErrors.email = 'Email address is required.';
+    else if (!EMAIL_PATTERN.test(values.email.trim())) nextErrors.email = 'Enter a valid email address.';
+    if (!values.password) nextErrors.password = 'Password is required.';
+    else if (values.password.length < 8) nextErrors.password = 'Password must be at least 8 characters.';
+    if (!values.confirmPassword) nextErrors.confirmPassword = 'Please confirm your password.';
+    else if (values.password !== values.confirmPassword) {
+      nextErrors.confirmPassword = 'Passwords do not match.';
+    }
+    if (!terms) nextErrors.terms = 'Accept the terms and conditions to continue.';
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const submit = async (event) => {
+    event.preventDefault();
+    if (loading || !validate()) return;
+    setLoading(true);
+    setStatus(null);
+
+    try {
+      // Future integration: replace this block with an API call to /api/auth/signup.
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      setStatus({
+        tone: 'warning',
+        message: 'Account creation is not connected yet. Registration requires a secure backend API.'
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <div className="space-y-3.5">
+        <TextField
+          id="signup-name"
+          label="Full name"
+          value={values.name}
+          onChange={update('name')}
+          error={errors.name}
+          autoComplete="name"
+        />
+        <TextField
+          id="signup-email"
+          label="Email address"
+          type="email"
+          value={values.email}
+          onChange={update('email')}
+          error={errors.email}
+          icon={Mail}
+          autoComplete="email"
+        />
+        <div>
+          <PasswordField
+            id="signup-password"
+            label="Password"
+            value={values.password}
+            onChange={update('password')}
+            error={errors.password}
+            autoComplete="new-password"
+          />
+          <PasswordStrength password={values.password} />
+        </div>
+        <PasswordField
+          id="signup-confirm-password"
+          label="Confirm password"
+          value={values.confirmPassword}
+          onChange={update('confirmPassword')}
+          error={errors.confirmPassword}
+          autoComplete="new-password"
+        />
+      </div>
+
+      <div className="mt-4">
+        <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-5 text-[#59675F]">
+          <input
+            type="checkbox"
+            checked={terms}
+            onChange={(event) => {
+              setTerms(event.target.checked);
+              setErrors((current) => ({ ...current, terms: undefined }));
+              setStatus(null);
+            }}
+            aria-invalid={Boolean(errors.terms)}
+            aria-describedby={errors.terms ? 'signup-terms-error' : undefined}
+            className="mt-0.5 h-4 w-4 rounded border-[#C7D1C9] accent-emerald"
+          />
+          <span>
+            I agree to the <button type="button" className="font-semibold text-emerald">Terms</button> and{' '}
+            <button type="button" className="font-semibold text-emerald">Privacy Policy</button>.
+          </span>
+        </label>
+        {errors.terms && (
+          <p id="signup-terms-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+            {errors.terms}
+          </p>
+        )}
+      </div>
+
+      {status && (
+        <div
+          role="status"
+          className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm leading-5 text-[#805B17]"
+        >
+          {status.message}
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
+      >
+        {loading ? (
+          <>
+            <LoaderCircle className="h-4 w-4 animate-spin" />
+            Creating account…
+          </>
+        ) : (
+          <>
+            Create account
+            <ArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </button>
+
+      <p className="mt-5 text-center text-sm text-[#69766F]">
+        Already have an account?{' '}
+        <button
+          type="button"
+          onClick={() => onModeChange('login')}
+          className="font-bold text-emerald hover:text-[#216B4B]"
+        >
+          Sign in
+        </button>
+      </p>
+    </form>
+  );
+}
+
+function AuthCard() {
+  const [mode, setMode] = useState('login');
+
+  return (
+    <main className="flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center px-5 py-8 sm:px-8 lg:px-10">
+      <div className="w-full max-w-[430px]">
+        <div className="mb-6 flex items-center justify-between lg:hidden">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-forest text-[#85CDAA]">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="text-sm font-bold text-ink">TerraSentinel AI</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-[20px] border border-[#E1E6E1] bg-white px-5 py-6 shadow-auth sm:px-8 sm:py-7">
+          <div className="mb-6 grid grid-cols-2 rounded-[12px] bg-[#F1F4F1] p-1" role="tablist" aria-label="Authentication options">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'login'}
+              onClick={() => setMode('login')}
+              className={`h-10 rounded-[9px] text-sm font-bold transition ${
+                mode === 'login' ? 'bg-white text-forest shadow-sm' : 'text-[#758079] hover:text-ink'
+              }`}
+            >
+              Sign in
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'signup'}
+              onClick={() => setMode('signup')}
+              className={`h-10 rounded-[9px] text-sm font-bold transition ${
+                mode === 'signup' ? 'bg-white text-forest shadow-sm' : 'text-[#758079] hover:text-ink'
+              }`}
+            >
+              Create account
+            </button>
+          </div>
+
+          <div key={mode} className="animate-[fade-in_180ms_ease-out]">
+            <div className="mb-5">
+              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-ink">
+                {mode === 'login' ? 'Welcome back' : 'Create your account'}
+              </h2>
+              <p className="mt-1.5 text-sm leading-6 text-[#718078]">
+                {mode === 'login'
+                  ? 'Sign in to continue to your terrain intelligence workspace.'
+                  : 'Set up access to the TerraSentinel monitoring workspace.'}
+              </p>
+            </div>
+            {mode === 'login' ? (
+              <LoginForm onModeChange={setMode} />
+            ) : (
+              <SignupForm onModeChange={setMode} />
+            )}
+          </div>
+        </div>
+
+        <p className="mt-5 text-center text-xs text-[#839087]">
+          © 2026 TerraSentinel AI. All rights reserved.
+        </p>
+      </div>
+    </main>
+  );
+}
+
+function App() {
+  return (
+    <div className="min-h-screen bg-canvas p-0 lg:p-4">
+      <div className="mx-auto flex min-h-[calc(100vh-32px)] max-w-[1440px] overflow-hidden rounded-none bg-canvas lg:rounded-[26px]">
+        <BrandPanel />
+        <AuthCard />
+      </div>
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);

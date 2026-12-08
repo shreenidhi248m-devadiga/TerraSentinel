@@ -2,10 +2,12 @@
   "name": "ghatguard-ai",
   "version": "1.0.0",
   "private": true,
-  "description": "GhatGuard AI — Explainable Landslide Risk Intelligence for Karnataka landing page",
+  "description": "TerraSentinel AI — Terrain and landslide-risk intelligence for Karnataka",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "vite --host 127.0.0.1 --port 4173",
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {
     "lucide-react": "^1.89.0",
