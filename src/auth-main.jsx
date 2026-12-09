@@ -1,19 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
+  ArrowLeft,
   ArrowRight,
   BarChart3,
-  Check,
   Eye,
   EyeOff,
   LoaderCircle,
   LockKeyhole,
   Mail,
-  Mountain,
-  ShieldCheck,
   Map,
-  Home,
-  Sparkles
+  Moon,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  User
 } from 'lucide-react';
 import './auth.css';
 import { getSupabaseClient, isSupabaseConfigured } from './auth-client.js';
@@ -23,11 +24,52 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function getAuthErrorMessage(error) {
   const message = error && typeof error.message === 'string' ? error.message.toLowerCase() : '';
   if (message.includes('invalid login credentials')) return 'Email or password is incorrect.';
-  if (message.includes('email not confirmed')) return 'Confirm your email address using the link sent by email, then try again.';
-  if (message.includes('already registered')) return 'An account already exists for this email. Try signing in instead.';
+  if (message.includes('email not confirmed')) {
+    return 'Confirm your email address using the link sent by email, then try again.';
+  }
+  if (message.includes('already registered')) {
+    return 'An account already exists for this email. Try signing in instead.';
+  }
   if (message.includes('rate limit')) return 'Too many attempts. Wait a little while, then try again.';
-  if (message.includes('network') || message.includes('fetch')) return 'Could not reach the authentication service. Check your connection and try again.';
+  if (message.includes('network') || message.includes('fetch')) {
+    return 'Could not reach the authentication service. Check your connection and try again.';
+  }
   return error && error.message ? error.message : 'The authentication request could not be completed.';
+}
+
+function BrandLogo({ compact = false }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div
+        className={`flex shrink-0 items-center justify-center rounded-xl border border-white/15 bg-[#11241B]/90 shadow-lg ${
+          compact ? 'h-9 w-9' : 'h-10 w-10'
+        }`}
+      >
+        <svg viewBox="0 0 36 36" fill="none" className="h-6 w-6" aria-hidden="true">
+          <path d="M6 25.5L13.5 13L19 20.5L23 15L30 25.5H6Z" stroke="#34D399" strokeWidth="2" strokeLinejoin="round" />
+          <path
+            d="M10.5 25.5C13.2 22.2 15.6 21.5 17.6 22.8C19.6 24.1 21.8 22.8 25 19.2"
+            stroke="#F6F5F0"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <circle cx="23" cy="10.5" r="2.2" fill="#10B981" />
+        </svg>
+      </div>
+      <div>
+        <div className={`font-display font-bold leading-none tracking-[-0.02em] ${compact ? 'text-sm text-[var(--auth-ink)]' : 'text-[17px] text-white'}`}>
+          TerraSentinel
+        </div>
+        <div
+          className={`font-mono-label mt-1 text-[9.5px] font-medium uppercase tracking-[0.18em] ${
+            compact ? 'text-[var(--auth-muted)]' : 'text-[#9EC4B0]'
+          }`}
+        >
+          Western Ghats
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function PasswordField({ id, label, value, onChange, error, autoComplete, placeholder }) {
@@ -35,13 +77,13 @@ function PasswordField({ id, label, value, onChange, error, autoComplete, placeh
 
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-semibold text-[var(--auth-ink)]">
         {label}
       </label>
       <div className="relative">
         <LockKeyhole
           aria-hidden="true"
-          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D7B72]"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--auth-subtle)]"
         />
         <input
           id={id}
@@ -53,23 +95,21 @@ function PasswordField({ id, label, value, onChange, error, autoComplete, placeh
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`h-12 w-full rounded-xl border bg-white pl-10 pr-12 text-[15px] text-ink shadow-[0_1px_2px_rgba(18,59,42,0.03)] transition placeholder:text-[#9AA49D] ${
-            error
-              ? 'border-red-400'
-              : 'border-[#DDE4DE] hover:border-[#BFCAC1] focus:border-emerald'
+          className={`auth-input h-10 w-full rounded-lg border pl-9 pr-10 text-[14px] transition ${
+            error ? '!border-red-400' : ''
           }`}
         />
         <button
           type="button"
           onClick={() => setVisible((current) => !current)}
-          className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#6D7B72] transition hover:bg-[#EFF3EF] hover:text-forest"
+          className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[var(--auth-subtle)] transition hover:bg-black/5 hover:text-[var(--auth-ink)]"
           aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
         >
-          {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          {visible ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
         </button>
       </div>
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+        <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-red-500" role="alert">
           {error}
         </p>
       )}
@@ -80,14 +120,14 @@ function PasswordField({ id, label, value, onChange, error, autoComplete, placeh
 function TextField({ id, label, type = 'text', value, onChange, error, icon: Icon, autoComplete, placeholder }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-semibold text-[var(--auth-ink)]">
         {label}
       </label>
       <div className="relative">
         {Icon && (
           <Icon
             aria-hidden="true"
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D7B72]"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--auth-subtle)]"
           />
         )}
         <input
@@ -100,17 +140,13 @@ function TextField({ id, label, type = 'text', value, onChange, error, icon: Ico
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`h-12 w-full rounded-xl border bg-white text-[15px] text-ink shadow-[0_1px_2px_rgba(18,59,42,0.03)] transition placeholder:text-[#9AA49D] ${
-            Icon ? 'pl-10 pr-3.5' : 'px-3.5'
-          } ${
-            error
-              ? 'border-red-400'
-              : 'border-[#DDE4DE] hover:border-[#BFCAC1] focus:border-emerald'
-          }`}
+          className={`auth-input h-10 w-full rounded-lg border text-[14px] transition ${
+            Icon ? 'pl-9 pr-3' : 'px-3'
+          } ${error ? '!border-red-400' : ''}`}
         />
       </div>
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+        <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-red-500" role="alert">
           {error}
         </p>
       )}
@@ -118,99 +154,109 @@ function TextField({ id, label, type = 'text', value, onChange, error, icon: Ico
   );
 }
 
-function BrandMark() {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="relative flex h-12 w-12 items-center justify-center rounded-[15px] border border-white/20 bg-white/[0.08] text-[#A6D5BC] shadow-[0_12px_30px_rgba(5,24,16,0.22)] backdrop-blur-sm">
-        <ShieldCheck className="h-7 w-7" strokeWidth={1.65} />
-        <Mountain className="absolute h-4 w-4 translate-y-1.5" strokeWidth={2} />
-      </div>
-      <div>
-        <div className="text-[19px] font-bold leading-none tracking-[-0.02em] text-white">TerraSentinel</div>
-        <div className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.28em] text-[#ABD0BE]">Terrain Intelligence</div>
-      </div>
-    </div>
-  );
-}
-
 function BrandPanel() {
-  const features = [
-    { icon: ShieldCheck, label: 'AI-powered risk analysis' },
-    { icon: Map, label: 'Terrain intelligence' },
-    { icon: BarChart3, label: 'Risk monitoring dashboard' }
+  const corridors = [
+    { name: 'Shiradi Ghat', route: 'NH-75', dotColor: '#F87171', status: 'Elevated' },
+    { name: 'Charmadi Ghat', route: 'NH-73', dotColor: '#FBBF24', status: 'Moderate' },
+    { name: 'Agumbe', route: 'SH-27', dotColor: '#34D399', status: 'Low' }
+  ];
+
+  const capabilities = [
+    { icon: ShieldCheck, label: 'Explainable Risk Factors' },
+    { icon: Map, label: 'Corridor GIS Mapping' },
+    { icon: BarChart3, label: 'Monsoon Analytics' }
   ];
 
   return (
-    <aside className="relative hidden min-h-[calc(100vh-32px)] overflow-hidden rounded-[22px] bg-[#0E3324] lg:flex lg:min-h-[calc(100vh-72px)] lg:w-[48%] lg:flex-col">
+    <aside className="relative hidden overflow-hidden rounded-2xl bg-[#0D1E16] lg:flex lg:flex-col">
       <img
         src="/assets/images/hero-western-ghats.jpg"
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover"
+        alt="Misty Western Ghats mountain ridges and winding asphalt road in Karnataka"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(145deg,rgba(24,78,57,0.82)_0%,rgba(38,92,68,0.58)_48%,rgba(12,48,33,0.82)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-[48%] bg-[linear-gradient(0deg,rgba(9,48,32,0.72)_0%,transparent_100%)]" />
       <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-0"
         style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px)',
-          backgroundSize: '40px 40px'
+          background:
+            'linear-gradient(165deg, rgba(10, 22, 16, 0.78) 0%, rgba(12, 26, 19, 0.44) 45%, rgba(8, 18, 13, 0.94) 100%)'
         }}
       />
 
-      <div
+      {/* Subtle Topographic Contour Lines */}
+      <svg
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+        viewBox="0 0 800 900"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
-        className="absolute right-[-190px] top-[18%] h-[430px] w-[430px] rounded-full border border-white/[0.10]"
       >
-        <div className="absolute inset-[48px] rounded-full border border-white/[0.10]" />
-        <div className="absolute inset-[96px] rounded-full border border-white/[0.10]" />
-        <div className="absolute inset-[144px] rounded-full border border-[#94CDA9]/20" />
-        <div className="absolute left-1/2 top-1/2 h-px w-full -translate-x-1/2 bg-white/[0.07]" />
-        <div className="absolute left-1/2 top-1/2 h-full w-px -translate-y-1/2 bg-white/[0.07]" />
-        <div className="absolute right-[76px] top-[98px] h-2 w-2 rounded-full bg-[#9AD6B5] shadow-[0_0_18px_rgba(154,214,181,0.95)]" />
-      </div>
+        <path d="M-40 210C140 160 280 280 460 230C640 180 740 90 860 150" stroke="#8FA396" strokeWidth="1.1" />
+        <path d="M-40 280C160 220 310 340 490 290C670 240 760 160 860 220" stroke="#8FA396" strokeWidth="1.1" />
+        <path d="M-40 350C180 280 340 400 520 350C700 300 780 230 860 290" stroke="#8FA396" strokeWidth="1.1" />
+      </svg>
 
-      <div className="relative z-10 flex h-full flex-col p-9 xl:p-12">
-        <div className="flex items-center justify-between">
-          <BrandMark />
-          <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#C5D9CF] backdrop-blur-sm xl:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#79C99E] shadow-[0_0_10px_rgba(121,201,158,0.9)]" />
-            System online
+      <div className="relative z-10 flex h-full flex-col justify-between p-7 xl:p-9">
+        {/* Top Row */}
+        <div className="flex items-center justify-between gap-4">
+          <BrandLogo />
+          <div className="font-mono-label inline-flex items-center gap-2 rounded-md border border-white/15 bg-[#0C1D15]/70 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#CFE2D7] backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+            {isSupabaseConfigured() ? 'Workspace Ready' : 'Demo Workspace'}
           </div>
         </div>
 
-        <div className="absolute right-9 top-[31%] hidden items-center gap-2 rounded-lg border border-white/10 bg-[#09251A]/55 px-3 py-2 backdrop-blur-md xl:flex">
-          <span className="h-2 w-2 rounded-full border border-[#9AD6B5]">
-            <span className="block h-1 w-1 translate-x-[1.5px] translate-y-[1.5px] rounded-full bg-[#9AD6B5]" />
-          </span>
-          <div>
-            <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-[#91AB9F]">Corridor 04</p>
-            <p className="mt-0.5 text-[10px] font-bold text-[#E6F1EB]">Active scan</p>
-          </div>
-        </div>
-
-        <div className="mt-auto max-w-[520px] pb-1">
-          <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#BDD1C6]">
-            <span className="h-px w-8 bg-[#86BBA0]" />
+        {/* Center/Bottom Editorial Content */}
+        <div className="mt-auto max-w-[500px]">
+          <p className="font-mono-label mb-2.5 flex items-center gap-2.5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#6EE7B7]">
+            <span className="h-px w-6 bg-[#34D399]" />
             Western Ghats Intelligence
           </p>
-          <h1 className="max-w-[520px] text-[43px] font-bold leading-[1.03] tracking-[-0.047em] text-white xl:text-[56px]">
+          <h1 className="font-display text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#FCFBF8] xl:text-[42px]">
             See the risk.
             <br />
             Protect the route.
           </h1>
-          <p className="mt-6 max-w-[430px] text-[15px] leading-7 text-[#D7E4DD] xl:text-base">
-            Continuous terrain intelligence for safer roads, resilient communities, and informed decisions.
+          <p className="mt-3 max-w-[420px] text-[14px] leading-relaxed text-[#D2E0D8]">
+            Transform rainfall observations, terrain geometry, and soil saturation into transparent, actionable corridor insights.
           </p>
 
-          <div className="mt-9 grid max-w-[520px] grid-cols-3 gap-3 border-t border-white/15 pt-6">
-            {features.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex min-w-0 items-start gap-2.5 pr-2">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.07]">
-                  <Icon className="h-4 w-4 text-[#85CDAA]" strokeWidth={1.8} />
+          {/* Compact Corridor Snapshot Strip */}
+          <div className="mt-5 rounded-xl border border-white/15 bg-[#0B1C14]/75 p-3 backdrop-blur-md">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="font-mono-label text-[10px] font-medium uppercase tracking-[0.12em] text-[#9BB3A5]">
+                Monitored Corridors
+              </span>
+              <span className="font-mono-label rounded border border-white/15 bg-white/5 px-1.5 py-0.5 text-[9.5px] text-[#C8DAD0]">
+                DEMO DATA
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {corridors.map((c) => (
+                <div
+                  key={c.name}
+                  className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: c.dotColor }} />
+                    <span className="truncate text-[11.5px] font-semibold text-[#F6F5F0]">{c.name}</span>
+                  </div>
+                  <div className="font-mono-label mt-0.5 flex items-center justify-between text-[10px] text-[#9BB3A5]">
+                    <span>{c.route}</span>
+                    <span>{c.status}</span>
+                  </div>
                 </div>
-                <span className="pt-0.5 text-[11px] font-semibold leading-[1.5] text-[#EDF4EF]">{label}</span>
+              ))}
+            </div>
+          </div>
+
+          {/* Footer Capabilities */}
+          <div className="mt-4 grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
+            {capabilities.map(({ icon: Icon, label }) => (
+              <div key={label} className="flex items-center gap-2">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.07]">
+                  <Icon className="h-3.5 w-3.5 text-[#34D399]" strokeWidth={1.9} />
+                </div>
+                <span className="text-[11px] font-medium leading-tight text-[#DCE7E0]">{label}</span>
               </div>
             ))}
           </div>
@@ -228,17 +274,17 @@ function PasswordStrength({ password }) {
   if (/[^A-Za-z0-9]/.test(password)) score += 1;
 
   const labels = ['Enter a password', 'Weak', 'Fair', 'Good', 'Strong'];
-  const colors = ['bg-[#DDE4DE]', 'bg-red-400', 'bg-amber-400', 'bg-[#79B995]', 'bg-emerald'];
+  const colors = ['bg-[var(--auth-border)]', 'bg-red-400', 'bg-amber-400', 'bg-[#34D399]', 'bg-[#10B981]'];
 
   if (!password) {
     return (
       <div className="mt-2">
         <div className="grid grid-cols-4 gap-1">
           {[0, 1, 2, 3].map((item) => (
-            <div key={item} className="h-1 rounded-full bg-[#DDE4DE]" />
+            <div key={item} className="h-1 rounded-full bg-[var(--auth-border)]" />
           ))}
         </div>
-        <p className="mt-1.5 text-[11px] text-[#7B877F]">Use 8 or more characters.</p>
+        <p className="mt-1.5 text-[11px] text-[var(--auth-subtle)]">Use 8 or more characters.</p>
       </div>
     );
   }
@@ -249,11 +295,11 @@ function PasswordStrength({ password }) {
         {[0, 1, 2, 3].map((item) => (
           <div
             key={item}
-            className={`h-1 rounded-full ${item < score ? colors[score] : 'bg-[#DDE4DE]'}`}
+            className={`h-1 rounded-full transition-colors ${item < score ? colors[score] : 'bg-[var(--auth-border)]'}`}
           />
         ))}
       </div>
-      <p className={`mt-1.5 text-[11px] font-medium ${score >= 3 ? 'text-emerald' : 'text-[#7B877F]'}`}>
+      <p className={`mt-1.5 text-[11px] font-medium ${score >= 3 ? 'text-[var(--auth-accent)]' : 'text-[var(--auth-muted)]'}`}>
         {labels[score]}
       </p>
     </div>
@@ -324,7 +370,7 @@ function LoginForm({ onModeChange }) {
     if (!client) {
       setStatus({
         tone: 'warning',
-        message: 'Password recovery is not configured. Set the Supabase environment variables before requesting a reset.'
+        message: 'Password recovery requires Supabase environment variables. Use the demo credentials above to preview the dashboard.'
       });
       return;
     }
@@ -337,7 +383,7 @@ function LoginForm({ onModeChange }) {
       if (error) throw error;
       setStatus({
         tone: 'success',
-        message: 'If an account exists for this address, Supabase will email a password reset link.'
+        message: 'If an account exists for this address, a password reset link has been emailed.'
       });
     } catch (error) {
       setStatus({ tone: 'error', message: getAuthErrorMessage(error) });
@@ -348,7 +394,7 @@ function LoginForm({ onModeChange }) {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="auth-form-fields login-fields space-y-4">
+      <div className="space-y-4">
         <TextField
           id="login-email"
           label="Email address"
@@ -358,7 +404,7 @@ function LoginForm({ onModeChange }) {
           error={errors.email}
           icon={Mail}
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder="you@organization.org"
         />
         <PasswordField
           id="login-password"
@@ -371,28 +417,28 @@ function LoginForm({ onModeChange }) {
         />
       </div>
 
-      <div className="auth-demo-fill mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#C9E1CE] bg-[#EAF5EC] px-3.5 py-3">
-        <div>
-          <p className="text-xs font-semibold text-[#345544]">Example sign-in</p>
-          <p className="mt-0.5 text-[11px] leading-4 text-[#63786A]">No demo account is provisioned.</p>
-        </div>
+      {/* Subtle Demo Autofill Inset */}
+      <div className="auth-demo-box mt-3.5 flex items-center justify-between gap-3 rounded-lg px-3 py-2">
+        <span className="truncate text-xs font-medium text-[var(--auth-muted)]">
+          Sample credentials
+        </span>
         <button
           type="button"
           onClick={fillDemoCredentials}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#B8D7C0] bg-white px-3 py-2 text-xs font-bold text-forest transition hover:border-[#91C19F] hover:bg-[#F7FBF7]"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--auth-border-strong)] bg-[var(--auth-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--auth-ink)] transition hover:border-emerald-500 hover:text-[var(--auth-accent)]"
         >
-          <Sparkles className="h-3.5 w-3.5 text-emerald" />
-          Autofill example
+          <Sparkles className="h-3.5 w-3.5 text-[var(--auth-accent)]" />
+          Autofill
         </button>
       </div>
 
-      <div className="auth-form-options mt-4 flex items-center justify-between gap-4">
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-[#59675F]">
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <label className="flex cursor-pointer items-center gap-2 text-[13px] text-[var(--auth-muted)]">
           <input
             type="checkbox"
             checked={remember}
             onChange={(event) => setRemember(event.target.checked)}
-            className="h-4 w-4 rounded border-[#C7D1C9] accent-emerald"
+            className="h-4 w-4 rounded border-[var(--auth-border-strong)] accent-emerald-600"
           />
           Remember me
         </label>
@@ -400,7 +446,7 @@ function LoginForm({ onModeChange }) {
           type="button"
           onClick={forgotPassword}
           disabled={loading}
-          className="text-sm font-semibold text-emerald transition hover:text-[#216B4B]"
+          className="text-[13px] font-semibold text-[var(--auth-accent)] transition hover:text-[var(--auth-accent-hover)]"
         >
           Forgot password?
         </button>
@@ -409,12 +455,12 @@ function LoginForm({ onModeChange }) {
       {status && (
         <div
           role={status.tone === 'error' ? 'alert' : 'status'}
-          className={`mt-4 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
+          className={`mt-4 rounded-lg border px-3.5 py-2.5 text-[13px] leading-5 ${
             status.tone === 'warning'
-              ? 'border-amber-200 bg-amber-50 text-[#805B17]'
+              ? 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300'
               : status.tone === 'error'
-                ? 'border-red-200 bg-red-50 text-red-700'
-                : 'border-[#CFE1D6] bg-[#EDF6F1] text-[#316249]'
+                ? 'border-red-500/30 bg-red-500/10 text-red-600'
+                : 'border-emerald-500/30 bg-emerald-500/10 text-[var(--auth-accent)]'
           }`}
         >
           {status.message}
@@ -424,7 +470,7 @@ function LoginForm({ onModeChange }) {
       <button
         type="submit"
         disabled={loading}
-        className="auth-form-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
+        className="auth-submit-btn group mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold shadow-sm transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
       >
         {loading ? (
           <>
@@ -433,18 +479,18 @@ function LoginForm({ onModeChange }) {
           </>
         ) : (
           <>
-            {isSupabaseConfigured() ? 'Sign in' : 'Continue to demo dashboard'}
-            <ArrowRight className="h-4 w-4" />
+            {isSupabaseConfigured() ? 'Sign in to workspace' : 'Continue to demo dashboard'}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </>
         )}
       </button>
 
-      <p className="auth-form-footer mt-5 text-center text-sm text-[#69766F]">
+      <p className="mt-5 text-center text-[13px] text-[var(--auth-muted)]">
         New to TerraSentinel?{' '}
         <button
           type="button"
           onClick={() => onModeChange('signup')}
-          className="font-bold text-emerald hover:text-[#216B4B]"
+          className="font-semibold text-[var(--auth-accent)] transition hover:text-[var(--auth-accent-hover)]"
         >
           Create an account
         </button>
@@ -482,7 +528,7 @@ function SignupForm({ onModeChange }) {
     else if (values.password !== values.confirmPassword) {
       nextErrors.confirmPassword = 'Passwords do not match.';
     }
-    if (!terms) nextErrors.terms = 'Accept the terms and conditions to continue.';
+    if (!terms) nextErrors.terms = 'Accept the terms and privacy notice to continue.';
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -498,7 +544,8 @@ function SignupForm({ onModeChange }) {
       if (!client) {
         setStatus({
           tone: 'warning',
-          message: 'Account creation is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local, then restart the app.'
+          message:
+            'Account registration is disabled in demo preview mode. Configure Supabase variables in .env.local or use Sign in with the demo button.'
         });
         return;
       }
@@ -528,10 +575,11 @@ function SignupForm({ onModeChange }) {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="auth-form-fields signup-fields space-y-3.5">
+      <div className="space-y-3">
         <TextField
           id="signup-name"
           label="Full name"
+          icon={User}
           value={values.name}
           onChange={update('name')}
           error={errors.name}
@@ -547,33 +595,35 @@ function SignupForm({ onModeChange }) {
           error={errors.email}
           icon={Mail}
           autoComplete="email"
-          placeholder="name@company.com"
+          placeholder="name@organization.org"
         />
         <div>
-          <PasswordField
-            id="signup-password"
-            label="Password"
-            value={values.password}
-            onChange={update('password')}
-            error={errors.password}
-            autoComplete="new-password"
-            placeholder="Create a password"
-          />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <PasswordField
+              id="signup-password"
+              label="Password"
+              value={values.password}
+              onChange={update('password')}
+              error={errors.password}
+              autoComplete="new-password"
+              placeholder="Create password"
+            />
+            <PasswordField
+              id="signup-confirm-password"
+              label="Confirm password"
+              value={values.confirmPassword}
+              onChange={update('confirmPassword')}
+              error={errors.confirmPassword}
+              autoComplete="new-password"
+              placeholder="Repeat password"
+            />
+          </div>
           <PasswordStrength password={values.password} />
         </div>
-        <PasswordField
-          id="signup-confirm-password"
-          label="Confirm password"
-          value={values.confirmPassword}
-          onChange={update('confirmPassword')}
-          error={errors.confirmPassword}
-          autoComplete="new-password"
-          placeholder="Re-enter your password"
-        />
       </div>
 
-      <div className="signup-terms mt-4">
-        <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-5 text-[#59675F]">
+      <div className="mt-3">
+        <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-5 text-[var(--auth-muted)]">
           <input
             type="checkbox"
             checked={terms}
@@ -584,15 +634,22 @@ function SignupForm({ onModeChange }) {
             }}
             aria-invalid={Boolean(errors.terms)}
             aria-describedby={errors.terms ? 'signup-terms-error' : undefined}
-            className="mt-0.5 h-4 w-4 rounded border-[#C7D1C9] accent-emerald"
+            className="mt-0.5 h-4 w-4 rounded border-[var(--auth-border-strong)] accent-emerald-600"
           />
           <span>
-            I agree to the <button type="button" className="font-semibold text-emerald">Terms</button> and{' '}
-            <button type="button" className="font-semibold text-emerald">Privacy Policy</button>.
+            I agree to the{' '}
+            <a href="/platform.html#terms-placeholder" className="font-semibold text-[var(--auth-accent)] hover:underline">
+              Terms
+            </a>{' '}
+            and{' '}
+            <a href="/platform.html#privacy-placeholder" className="font-semibold text-[var(--auth-accent)] hover:underline">
+              Privacy Policy
+            </a>
+            .
           </span>
         </label>
         {errors.terms && (
-          <p id="signup-terms-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+          <p id="signup-terms-error" className="mt-1.5 text-xs font-medium text-red-500" role="alert">
             {errors.terms}
           </p>
         )}
@@ -601,12 +658,12 @@ function SignupForm({ onModeChange }) {
       {status && (
         <div
           role={status.tone === 'error' ? 'alert' : 'status'}
-          className={`mt-4 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
+          className={`mt-4 rounded-lg border px-3.5 py-2.5 text-[13px] leading-5 ${
             status.tone === 'error'
-              ? 'border-red-200 bg-red-50 text-red-700'
+              ? 'border-red-500/30 bg-red-500/10 text-red-600'
               : status.tone === 'success'
-                ? 'border-[#CFE1D6] bg-[#EDF6F1] text-[#316249]'
-                : 'border-amber-200 bg-amber-50 text-[#805B17]'
+                ? 'border-emerald-500/30 bg-emerald-500/10 text-[var(--auth-accent)]'
+                : 'border-amber-500/30 bg-amber-500/10 text-amber-700'
           }`}
         >
           {status.message}
@@ -616,7 +673,7 @@ function SignupForm({ onModeChange }) {
       <button
         type="submit"
         disabled={loading}
-        className="auth-form-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
+        className="auth-submit-btn group mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold shadow-sm transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
       >
         {loading ? (
           <>
@@ -626,17 +683,17 @@ function SignupForm({ onModeChange }) {
         ) : (
           <>
             Create account
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </>
         )}
       </button>
 
-      <p className="auth-form-footer mt-5 text-center text-sm text-[#69766F]">
+      <p className="mt-3.5 text-center text-[13px] text-[var(--auth-muted)]">
         Already have an account?{' '}
         <button
           type="button"
           onClick={() => onModeChange('login')}
-          className="font-bold text-emerald hover:text-[#216B4B]"
+          className="font-semibold text-[var(--auth-accent)] transition hover:text-[var(--auth-accent-hover)]"
         >
           Sign in
         </button>
@@ -684,7 +741,7 @@ function UpdatePasswordForm() {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="auth-form-fields signup-fields space-y-4">
+      <div className="space-y-4">
         <PasswordField
           id="recovery-password"
           label="New password"
@@ -715,10 +772,10 @@ function UpdatePasswordForm() {
       {status && (
         <div
           role={status.tone === 'error' ? 'alert' : 'status'}
-          className={`mt-4 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
+          className={`mt-4 rounded-lg border px-3.5 py-2.5 text-[13px] leading-5 ${
             status.tone === 'warning'
-              ? 'border-amber-200 bg-amber-50 text-[#805B17]'
-              : 'border-red-200 bg-red-50 text-red-700'
+              ? 'border-amber-500/30 bg-amber-500/10 text-amber-700'
+              : 'border-red-500/30 bg-red-500/10 text-red-600'
           }`}
         >
           {status.message}
@@ -727,7 +784,7 @@ function UpdatePasswordForm() {
       <button
         type="submit"
         disabled={loading}
-        className="auth-form-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-sm font-bold text-white shadow-[0_8px_20px_rgba(18,59,42,0.16)] transition hover:bg-[#0D3022] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
+        className="auth-submit-btn mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold shadow-sm transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65"
       >
         {loading ? 'Updating password…' : 'Update password'}
       </button>
@@ -735,7 +792,7 @@ function UpdatePasswordForm() {
   );
 }
 
-function AuthCard() {
+function AuthWorkspace({ isDark, onToggleTheme }) {
   const [mode, setMode] = useState(() => {
     const requestedMode = new URLSearchParams(window.location.search).get('mode');
     return requestedMode === 'signup' ? 'signup' : 'login';
@@ -757,7 +814,9 @@ function AuthCard() {
 
     Promise.all(clients.map((client) => client.auth.getSession()))
       .then((results) => {
-        if (active && !recoveryMode && results.some(({ data }) => Boolean(data.session))) window.location.replace('/platform.html');
+        if (active && !recoveryMode && results.some(({ data }) => Boolean(data.session))) {
+          window.location.replace('/platform.html');
+        }
       })
       .catch((error) => console.error('Could not restore the Supabase session.', error));
 
@@ -768,108 +827,155 @@ function AuthCard() {
   }, []);
 
   return (
-    <main className="auth-main flex min-h-[calc(100vh-32px)] flex-1 items-center justify-center bg-[linear-gradient(180deg,#FBFCFA_0%,#FBFCFA_48%,#EFF6F0_100%)] px-5 py-8 sm:px-8 lg:min-h-[calc(100vh-72px)] lg:px-10 xl:px-14">
-      <div className="auth-content w-full max-w-[440px]">
-        <div className="mb-6 flex items-center justify-between lg:hidden">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-forest text-[#85CDAA]">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="text-sm font-bold text-ink">TerraSentinel AI</div>
-            </div>
-          </div>
+    <main className="auth-canvas-bg flex min-w-0 flex-1 flex-col justify-between px-4 py-4 sm:px-8 lg:overflow-y-auto lg:px-10 lg:py-5">
+      {/* Clean Top Action Bar */}
+      <div className="mx-auto flex w-full max-w-[460px] shrink-0 items-center justify-between gap-4">
+        <div className="lg:hidden">
+          <BrandLogo compact />
+        </div>
+        <a
+          href="/"
+          className="hidden items-center gap-2 rounded-md px-2 py-1 text-[13px] font-medium text-[var(--auth-muted)] transition hover:bg-black/5 hover:text-[var(--auth-ink)] lg:inline-flex"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to overview
+        </a>
+
+        <div className="flex items-center gap-2">
           <a
             href="/"
-            className="flex h-9 items-center gap-2 rounded-lg border border-[#E0E6E1] px-3 text-xs font-bold text-forest transition hover:border-[#BFCAC1] hover:bg-[#F5F7F4]"
-            aria-label="Go to landing page"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--auth-border)] bg-[var(--auth-surface)] px-2.5 text-xs font-medium text-[var(--auth-ink)] transition hover:border-[var(--auth-border-strong)] lg:hidden"
           >
-            <Home className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5" />
             Home
           </a>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={isDark}
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--auth-border)] bg-[var(--auth-surface)] text-[var(--auth-muted)] transition hover:border-[var(--auth-border-strong)] hover:text-[var(--auth-ink)]"
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
         </div>
-
-        <div className="auth-card rounded-[24px] border border-[#BFD8C4] bg-[linear-gradient(145deg,#EAF3E9_0%,#DFEDDF_100%)] px-5 py-6 shadow-[0_24px_70px_rgba(18,59,42,0.16),inset_0_1px_0_rgba(255,255,255,0.8)] sm:px-9 sm:py-8">
-          <div className="auth-card-topline mb-7 flex items-center justify-between">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#88958D]">Secure workspace</p>
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#718078]">
-              <LockKeyhole className="h-3.5 w-3.5" />
-              {isSupabaseConfigured() ? 'Protected' : 'Demo mode'}
-            </div>
-          </div>
-
-          {mode !== 'update-password' && (
-            <div className="auth-card-tabs mb-6 grid grid-cols-2 rounded-[12px] border border-[#E8ECE8] bg-[#F5F7F4] p-1" role="tablist" aria-label="Authentication options">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'login'}
-              onClick={() => setMode('login')}
-              className={`h-10 rounded-[9px] text-sm font-bold transition ${
-                mode === 'login' ? 'bg-white text-forest shadow-sm' : 'text-[#758079] hover:text-ink'
-              }`}
-            >
-              Sign in
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'signup'}
-              onClick={() => setMode('signup')}
-              className={`h-10 rounded-[9px] text-sm font-bold transition ${
-                mode === 'signup' ? 'bg-white text-forest shadow-sm' : 'text-[#758079] hover:text-ink'
-              }`}
-            >
-              Create account
-            </button>
-            </div>
-          )}
-
-          <div key={mode} className="auth-card-content animate-[fade-in_180ms_ease-out]">
-            <div className="auth-card-intro mb-5">
-              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-ink">
-                {mode === 'login' ? 'Welcome back' : mode === 'signup' ? 'Create your account' : 'Choose a new password'}
-              </h2>
-              <p className="mt-1.5 text-sm leading-6 text-[#718078]">
-                {mode === 'login'
-                  ? 'Sign in to continue to your terrain intelligence workspace.'
-                  : mode === 'signup'
-                    ? 'Set up access to the TerraSentinel monitoring workspace.'
-                    : 'Set a new password for your TerraSentinel account.'}
-              </p>
-            </div>
-            {mode === 'login' ? (
-              <LoginForm onModeChange={setMode} />
-            ) : mode === 'signup' ? (
-              <SignupForm onModeChange={setMode} />
-            ) : (
-              <UpdatePasswordForm />
-            )}
-          </div>
-        </div>
-
-        <p className="auth-legal mt-5 text-center text-xs text-[#839087]">
-          © 2026 TerraSentinel AI. All rights reserved.
-        </p>
       </div>
+
+      {/* Centered Auth Card */}
+      <div className="mx-auto my-auto w-full max-w-[460px] py-2">
+        <div className="auth-card-elevated overflow-hidden rounded-2xl">
+          {/* Brand-Matched Deep Forest Card Header Band */}
+          <div className="auth-card-header-band relative overflow-hidden px-5 py-3 sm:px-7">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 420 56"
+              fill="none"
+              className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+              preserveAspectRatio="none"
+            >
+              <path d="M-20 38C60 18 140 50 230 30C310 12 370 24 440 10" stroke="#34D399" strokeWidth="1" />
+              <path d="M-20 48C80 28 160 56 260 38C340 22 390 34 440 22" stroke="#8FA396" strokeWidth="0.9" />
+            </svg>
+            <div className="relative z-10 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.16em] text-[#ECF5EF]">
+                  Workspace Access
+                </span>
+              </div>
+              <LockKeyhole className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div className="p-5 sm:px-7 sm:py-5">
+            {mode !== 'update-password' && (
+              <div
+                className="auth-tabs-track mb-4 grid grid-cols-2 rounded-lg p-1"
+                role="tablist"
+                aria-label="Authentication options"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === 'login'}
+                  onClick={() => setMode('login')}
+                  className={`h-8 rounded-md text-[13px] font-semibold transition ${
+                    mode === 'login' ? 'auth-tab-active' : 'text-[var(--auth-muted)] hover:text-[var(--auth-ink)]'
+                  }`}
+                >
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === 'signup'}
+                  onClick={() => setMode('signup')}
+                  className={`h-8 rounded-md text-[13px] font-semibold transition ${
+                    mode === 'signup' ? 'auth-tab-active' : 'text-[var(--auth-muted)] hover:text-[var(--auth-ink)]'
+                  }`}
+                >
+                  Create account
+                </button>
+              </div>
+            )}
+
+            <div key={mode} className="auth-fade-in">
+              <div className="mb-3.5">
+                <h2 className="font-display text-[22px] font-bold tracking-[-0.025em] text-[var(--auth-ink)]">
+                  {mode === 'login'
+                    ? 'Welcome back'
+                    : mode === 'signup'
+                      ? 'Create your account'
+                      : 'Choose a new password'}
+                </h2>
+                <p className="mt-0.5 text-[13px] leading-5 text-[var(--auth-muted)]">
+                  {mode === 'login'
+                    ? 'Sign in to inspect corridors, telemetry, and model explanations.'
+                    : mode === 'signup'
+                      ? 'Set up access to the TerraSentinel monitoring workspace.'
+                      : 'Set a new password for your TerraSentinel account.'}
+                </p>
+              </div>
+
+              {mode === 'login' ? (
+                <LoginForm onModeChange={setMode} />
+              ) : mode === 'signup' ? (
+                <SignupForm onModeChange={setMode} />
+              ) : (
+                <UpdatePasswordForm />
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Subtle Footer */}
+      <p className="mx-auto w-full max-w-[460px] shrink-0 text-center text-[11.5px] text-[var(--auth-subtle)]">
+        &copy; 2026 TerraSentinel AI &middot; GhatGuard Decision-Support Concept
+      </p>
     </main>
   );
 }
 
 function App() {
+  const [isDark, setIsDark] = useState(
+    () => document.documentElement.getAttribute('data-theme') === 'dark'
+  );
+
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    document.documentElement.setAttribute('data-theme', nextDark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('ghatguard-theme', nextDark ? 'dark' : 'light');
+    } catch (e) {}
+  };
+
   return (
-    <div className="relative min-h-screen bg-canvas p-0 lg:px-4 lg:pb-4 lg:pt-14">
-      <a
-        href="/"
-        className="absolute left-4 top-2 z-20 hidden h-9 items-center gap-2 rounded-full border border-[#D2E3D5] bg-white px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-forest shadow-[0_4px_14px_rgba(18,59,42,0.08)] transition hover:bg-[#F0F6F1] lg:flex"
-        aria-label="Go to landing page"
-      >
-        <Home className="h-3.5 w-3.5" />
-        Home
-      </a>
-      <div className="mx-auto flex min-h-[calc(100vh-32px)] max-w-[1440px] overflow-hidden rounded-none bg-canvas lg:min-h-[calc(100vh-72px)] lg:rounded-[26px]">
+    <div className="auth-canvas-bg min-h-screen p-0 lg:h-screen lg:overflow-hidden lg:p-3">
+      <div className="mx-auto grid min-h-screen max-w-[1440px] grid-cols-1 overflow-hidden lg:h-full lg:min-h-0 lg:grid-cols-[1.06fr_0.94fr]">
         <BrandPanel />
-        <AuthCard />
+        <AuthWorkspace isDark={isDark} onToggleTheme={toggleTheme} />
       </div>
     </div>
   );

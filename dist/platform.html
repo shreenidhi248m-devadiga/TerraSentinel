@@ -24,12 +24,10 @@
       }
     })();
   </script>
-  <script type="module" crossorigin src="/assets/platform-zKfmS8XD.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="modulepreload" crossorigin href="/assets/main-DeTMKVFI.js">
-  <link rel="modulepreload" crossorigin href="/assets/auth-client-AvrQiCoi.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-C3vuWeqk.css">
-  <link rel="stylesheet" crossorigin href="/assets/platform-CwurlGFN.css">
+  <script type="module" crossorigin src="/assets/platform-GBOtwQ2u.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-client-DSc3bf69.js">
+  <link rel="stylesheet" crossorigin href="/assets/platform-BDbqWE8z.css">
+  <link rel="stylesheet" crossorigin href="/assets/styles-CEVjVEgK.css">
 </head>
 <body class="workspace-body">
   <a class="skip-link" href="#main-content">Skip to workspace content</a>
@@ -67,6 +65,33 @@
 
       <div class="workspace-header__actions">
         <span class="workspace-demo-chip"><span></span> Demo environment</span>
+        <details class="workspace-shortcuts">
+          <summary aria-label="Open workspace options" title="Open workspace options">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="workspace-shortcuts__label">Workspace tools</span>
+            <svg class="workspace-shortcuts__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </summary>
+          <div class="workspace-shortcuts__menu">
+            <span>Quick navigation</span>
+            <a href="#dashboard" data-workspace-link="dashboard">Dashboard</a>
+            <a href="#map" data-workspace-link="map">Live Risk Map</a>
+            <a href="#prediction" data-workspace-link="prediction">AI Prediction</a>
+            <a href="#analytics" data-workspace-link="analytics">Analytics</a>
+            <a href="#reports" data-workspace-link="reports">Reports</a>
+            <a href="#settings" data-workspace-link="settings">Settings</a>
+          </div>
+        </details>
+        <a
+          class="workspace-header-tool workspace-header-tool--alerts"
+          id="workspace-alerts-link"
+          href="#alerts"
+          data-workspace-link="alerts"
+          aria-label="Open alerts, 3 open sample alerts"
+          title="Open sample alerts"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span class="workspace-header-tool__count" id="workspace-alert-count" aria-hidden="true">3</span>
+        </a>
         <button
           type="button"
           class="theme-toggle"
@@ -449,6 +474,7 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

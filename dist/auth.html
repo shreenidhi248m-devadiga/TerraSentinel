@@ -3,18 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#123B2A" />
+    <meta name="theme-color" content="#11241B" />
     <meta
       name="description"
       content="Sign in or create an account for TerraSentinel AI terrain and landslide-risk intelligence."
     />
     <title>TerraSentinel AI — Sign in</title>
-    <script type="module" crossorigin src="/assets/auth-CA-lMo6I.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="/assets/auth-client-AvrQiCoi.js">
-    <link rel="stylesheet" crossorigin href="/assets/auth-Dt4oYilZ.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon-yY3p-mRH.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ghatguard-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/auth-BJ4B8DxL.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/auth-client-DSc3bf69.js">
+    <link rel="stylesheet" crossorigin href="/assets/auth-DVYWp9dE.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
