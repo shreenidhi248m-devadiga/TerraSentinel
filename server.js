@@ -43,5 +43,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`GhatGuard AI running at http://${HOST}:${PORT}`);
+  console.log(`TerraSentinel running at http://${HOST}:${PORT}`);
 });

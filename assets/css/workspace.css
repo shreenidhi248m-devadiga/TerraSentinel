@@ -1378,15 +1378,38 @@
 
 .workspace-table-scroll {
   overflow-x: auto;
-  border: 1px solid rgba(27, 32, 30, 0.09);
+  border: 1px solid rgba(27, 32, 30, 0.16);
   border-radius: 8px;
   background: var(--color-paper-elevated);
+}
+
+.workspace-table-card__head {
+  margin-bottom: 0.75rem;
+}
+
+.workspace-data-table tbody tr {
+  transition: background-color 0.14s ease;
+}
+
+.workspace-data-table tbody tr:hover {
+  background: rgba(16, 185, 129, 0.055);
+}
+
+.workspace-data-table th.is-numeric,
+.workspace-data-table td.is-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-data-table th.is-numeric button {
+  justify-content: flex-end;
+  width: 100%;
 }
 
 .workspace-data-table th button {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.3rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1397,8 +1420,70 @@
   cursor: pointer;
 }
 
-.workspace-data-table th button:hover {
+.workspace-data-table th button:hover,
+.workspace-data-table th button.is-sorted {
   color: var(--color-emerald-700);
+}
+
+.workspace-data-table th button.is-sorted span {
+  font-weight: 700;
+}
+
+.workspace-date-cell {
+  color: var(--color-charcoal-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-table-sub {
+  display: block;
+  margin-top: 0.14rem;
+  color: var(--color-charcoal-500);
+  font-size: 0.71rem;
+  font-weight: 400;
+}
+
+.workspace-metric-val {
+  color: var(--color-charcoal-950);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-metric-unit {
+  color: var(--color-charcoal-500);
+  font-size: 0.74rem;
+}
+
+.workspace-moisture-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.workspace-moisture-bar {
+  width: 58px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(27, 32, 30, 0.09);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.workspace-moisture-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.workspace-moisture-bar__fill--low {
+  background: #10b981;
+}
+
+.workspace-moisture-bar__fill--moderate {
+  background: #d97706;
+}
+
+.workspace-moisture-bar__fill--elevated {
+  background: #dc2626;
 }
 
 .workspace-table-footer {
@@ -2171,12 +2256,20 @@ html[data-theme="dark"] .workspace-location-panel .workspace-data-note {
 }
 
 html[data-theme="dark"] .workspace-table-scroll {
-  border-color: rgba(246, 245, 240, 0.14);
+  border-color: rgba(246, 245, 240, 0.18);
   background: rgba(14, 24, 19, 0.55);
 }
 
 html[data-theme="dark"] .workspace-table tbody tr:hover {
   background: rgba(52, 211, 153, 0.07);
+}
+
+html[data-theme="dark"] .workspace-moisture-bar {
+  background: rgba(246, 245, 240, 0.12);
+}
+
+html[data-theme="dark"] .workspace-data-table th button.is-sorted {
+  color: var(--color-emerald-400);
 }
 
 html[data-theme="dark"] .workspace-alert-preview__item,

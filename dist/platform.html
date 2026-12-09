@@ -6,7 +6,7 @@
   <title>Operations Workspace — TerraSentinel</title>
   <meta name="description" content="TerraSentinel terrain intelligence demonstration workspace for Karnataka's Western Ghats.">
   <meta name="theme-color" content="#11241B">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon-yY3p-mRH.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon-0GcqIeCL.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -24,10 +24,10 @@
       }
     })();
   </script>
-  <script type="module" crossorigin src="/assets/platform-Bj3Mhjoa.js"></script>
+  <script type="module" crossorigin src="/assets/platform-zATXpG2N.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/auth-client-DSc3bf69.js">
-  <link rel="stylesheet" crossorigin href="/assets/platform-xcozsvhE.css">
-  <link rel="stylesheet" crossorigin href="/assets/styles-XegXtBsU.css">
+  <link rel="stylesheet" crossorigin href="/assets/platform-Br9r-vy-.css">
+  <link rel="stylesheet" crossorigin href="/assets/styles-C1afDGkk.css">
 </head>
 <body class="workspace-body">
   <a class="skip-link" href="#main-content">Skip to workspace content</a>
@@ -46,10 +46,13 @@
       </button>
       <a href="index.html" class="brand-logo workspace-brand" aria-label="TerraSentinel landing page">
         <svg class="brand-logo__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="8" fill="#11241B" stroke="rgba(246,245,240,0.2)" stroke-width="1"/>
-          <path d="M6 25.5L13.5 13L19 20.5L23 15L30 25.5H6Z" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M10.5 25.5C13.2 22.2 15.6 21.5 17.6 22.8C19.6 24.1 21.8 22.8 25 19.2" stroke="#F6F5F0" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="23" cy="10.5" r="2" fill="#10B981"/>
+          <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#0E2219" stroke="rgba(52,211,153,0.34)" stroke-width="1.2"/>
+          <path d="M18 5.2L28.5 9.6V17.4C28.5 23.8 24 28.9 18 31C12 28.9 7.5 23.8 7.5 17.4V9.6L18 5.2Z" fill="#132D21" stroke="rgba(110,231,183,0.28)" stroke-width="1.15"/>
+          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8H9.6Z" fill="#10B981" fill-opacity="0.28"/>
+          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8" stroke="#34D399" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.2 25.4C15.2 24.4 16.5 22.1 18.6 21.8C20.5 21.5 22.1 23 24.4 21.2" stroke="#FCFBF8" stroke-width="1.55" stroke-linecap="round"/>
+          <circle cx="22.6" cy="11.2" r="1.8" fill="#34D399"/>
+          <path d="M19.8 9.2A4.4 4.4 0 0 1 25.4 9.2" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round"/>
         </svg>
         <span class="brand-logo__text">
           <span>TerraSentinel</span>
@@ -411,7 +414,6 @@
             <div><span class="eyebrow">Observation archive</span><h1 id="history-title">Historical data</h1><p>Search and compare sample environmental observations.</p></div>
             <button class="btn btn--outline btn--sm" type="button" data-action="export-history">Export CSV</button>
           </div>
-          <div class="workspace-data-integrity"><strong>Sample dataset</strong><span>Rows are illustrative records, not verified or official historical measurements.</span></div>
           <div class="workspace-filter-bar">
             <label>Location<select id="history-region"><option value="all">All locations</option></select></label>
             <label>From<input type="date" id="history-from"></label>
@@ -419,14 +421,18 @@
             <label>Search<input id="history-search" type="search" placeholder="Search record or location"></label>
           </div>
           <div class="workspace-card workspace-table-card">
+            <div class="workspace-card-heading workspace-table-card__head">
+              <div><span class="workspace-overline">Observation log</span><h2>Daily corridor telemetry</h2></div>
+              <span class="demo-badge">Illustrative series</span>
+            </div>
             <div class="workspace-table-scroll"><table class="platform-table workspace-table workspace-data-table">
               <thead><tr>
                 <th><button type="button" data-sort="date">Sample date <span>↕</span></button></th>
-                <th><button type="button" data-sort="location">Location <span>↕</span></button></th>
-                <th><button type="button" data-sort="rainfall24">24h rain <span>↕</span></button></th>
-                <th><button type="button" data-sort="rainfall72">72h rain <span>↕</span></button></th>
+                <th><button type="button" data-sort="location">Corridor <span>↕</span></button></th>
+                <th class="is-numeric"><button type="button" data-sort="rainfall24">24h rain <span>↕</span></button></th>
+                <th class="is-numeric"><button type="button" data-sort="rainfall72">72h rain <span>↕</span></button></th>
                 <th><button type="button" data-sort="moisture">Moisture <span>↕</span></button></th>
-                <th>Record type</th>
+                <th><button type="button" data-sort="risk">Status <span>↕</span></button></th>
               </tr></thead><tbody id="history-table-body"></tbody>
             </table></div>
             <div class="workspace-table-footer"><span id="history-count" aria-live="polite"></span><div><button id="history-prev" class="btn btn--outline btn--sm" type="button">Previous</button><span id="history-page"></span><button id="history-next" class="btn btn--outline btn--sm" type="button">Next</button></div></div>

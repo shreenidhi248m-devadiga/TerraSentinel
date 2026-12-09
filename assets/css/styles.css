@@ -492,9 +492,17 @@ html[data-theme="dark"] .status-pill--elevated {
 }
 
 .brand-logo__mark {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
+  border-radius: 9px;
+  box-shadow: 0 2px 10px rgba(7, 19, 14, 0.22);
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.brand-logo:hover .brand-logo__mark {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.24);
 }
 
 .brand-logo__text {
@@ -2622,7 +2630,7 @@ html[data-theme="dark"] .comparison-tab.is-active {
 
 .platform-table-wrap {
   overflow-x: auto;
-  border: 1px solid rgba(27, 32, 30, 0.09);
+  border: 1px solid rgba(27, 32, 30, 0.16);
   border-radius: 8px;
   background: var(--color-paper-elevated);
 }
@@ -2636,14 +2644,14 @@ html[data-theme="dark"] .comparison-tab.is-active {
 .platform-table th,
 .platform-table td {
   padding: 0.82rem 0.85rem;
-  border-bottom: 1px solid rgba(27, 32, 30, 0.08);
+  border-bottom: 1px solid rgba(27, 32, 30, 0.14);
   text-align: left;
   white-space: nowrap;
 }
 
 .platform-table th {
-  background: rgba(27, 32, 30, 0.025);
-  border-bottom-color: rgba(27, 32, 30, 0.12);
+  background: rgba(27, 32, 30, 0.04);
+  border-bottom-color: rgba(27, 32, 30, 0.2);
   color: var(--color-charcoal-500);
   font-family: var(--font-mono);
   font-size: 0.66rem;
@@ -2668,18 +2676,18 @@ html[data-theme="dark"] .comparison-tab.is-active {
 }
 
 html[data-theme="dark"] .platform-table-wrap {
-  border-color: rgba(246, 245, 240, 0.14);
+  border-color: rgba(246, 245, 240, 0.18);
   background: rgba(14, 24, 19, 0.55);
 }
 
 html[data-theme="dark"] .platform-table th,
 html[data-theme="dark"] .platform-table td {
-  border-bottom-color: rgba(246, 245, 240, 0.1);
+  border-bottom-color: rgba(246, 245, 240, 0.14);
 }
 
 html[data-theme="dark"] .platform-table th {
-  background: rgba(246, 245, 240, 0.04);
-  border-bottom-color: rgba(246, 245, 240, 0.16);
+  background: rgba(246, 245, 240, 0.045);
+  border-bottom-color: rgba(246, 245, 240, 0.22);
   color: var(--color-charcoal-600);
 }
 

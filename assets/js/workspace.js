@@ -109,16 +109,18 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
           .slice(Math.max(0, index - 2), index + 1)
           .reduce((sum, value) => sum + value, 0);
         const moisture = Number((location.saturationSeries[index] / 100).toFixed(2));
+        const rowRisk = rainfall72 >= 200 || moisture >= 0.8 ? 'elevated' : rainfall72 >= 130 || moisture >= 0.65 ? 'moderate' : 'low';
         rows.push({
           id: `${location.id}-${SAMPLE_DATES[index]}`,
           date: SAMPLE_DATES[index],
           location: location.name,
+          route: location.route,
           locationId: location.id,
           rainfall24,
           rainfall72,
           moisture,
           recordType: 'Simulated sample',
-          risk: location.risk,
+          risk: rowRisk,
           slope: location.slope
         });
       });
@@ -633,8 +635,27 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     const pageRows = rows.slice((historyPage - 1) * pageSize, historyPage * pageSize);
     const table = byId('history-table-body');
     const empty = byId('history-empty');
+    document.querySelectorAll('[data-sort]').forEach((button) => {
+      const active = button.dataset.sort === historySort.key;
+      button.classList.toggle('is-sorted', active);
+      const indicator = button.querySelector('span');
+      if (indicator) indicator.textContent = active ? (historySort.direction === 'asc' ? '↑' : '↓') : '↕';
+    });
     if (table) {
-      table.innerHTML = pageRows.map((row) => `<tr title="Sample record ID: ${row.id}"><td>${formatDate(row.date)}</td><td><strong>${escapeHtml(row.location)}</strong></td><td>${row.rainfall24} mm</td><td>${row.rainfall72} mm</td><td>${row.moisture.toFixed(2)}</td><td><span class="demo-badge demo-badge--amber">Simulated sample</span></td></tr>`).join('');
+      table.innerHTML = pageRows.map((row) => `
+        <tr title="Sample record ID: ${row.id}">
+          <td class="workspace-date-cell">${formatDate(row.date)}</td>
+          <td><strong>${escapeHtml(row.location)}</strong><span class="workspace-table-sub">${escapeHtml(row.route || '')}</span></td>
+          <td class="is-numeric"><span class="workspace-metric-val">${row.rainfall24}</span> <span class="workspace-metric-unit">mm</span></td>
+          <td class="is-numeric"><span class="workspace-metric-val">${row.rainfall72}</span> <span class="workspace-metric-unit">mm</span></td>
+          <td>
+            <div class="workspace-moisture-cell">
+              <span class="workspace-metric-val">${row.moisture.toFixed(2)}</span>
+              <span class="workspace-moisture-bar" aria-hidden="true"><span class="workspace-moisture-bar__fill workspace-moisture-bar__fill--${row.risk}" style="width:${Math.round(row.moisture * 100)}%"></span></span>
+            </div>
+          </td>
+          <td>${riskPill(row.risk, '')}</td>
+        </tr>`).join('');
     }
     if (empty) empty.hidden = rows.length > 0;
     const count = byId('history-count');

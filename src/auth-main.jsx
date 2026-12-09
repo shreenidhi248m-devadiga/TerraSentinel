@@ -41,19 +41,17 @@ function BrandLogo({ compact = false }) {
   return (
     <div className="flex items-center gap-3">
       <div
-        className={`flex shrink-0 items-center justify-center rounded-xl border border-white/15 bg-[#11241B]/90 shadow-lg ${
+        className={`flex shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-[#0E2219] shadow-lg ${
           compact ? 'h-9 w-9' : 'h-10 w-10'
         }`}
       >
-        <svg viewBox="0 0 36 36" fill="none" className="h-6 w-6" aria-hidden="true">
-          <path d="M6 25.5L13.5 13L19 20.5L23 15L30 25.5H6Z" stroke="#34D399" strokeWidth="2" strokeLinejoin="round" />
-          <path
-            d="M10.5 25.5C13.2 22.2 15.6 21.5 17.6 22.8C19.6 24.1 21.8 22.8 25 19.2"
-            stroke="#F6F5F0"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <circle cx="23" cy="10.5" r="2.2" fill="#10B981" />
+        <svg viewBox="0 0 36 36" fill="none" className={compact ? 'h-8 w-8' : 'h-9 w-9'} aria-hidden="true">
+          <path d="M18 5.2L28.5 9.6V17.4C28.5 23.8 24 28.9 18 31C12 28.9 7.5 23.8 7.5 17.4V9.6L18 5.2Z" fill="#132D21" stroke="rgba(110,231,183,0.28)" strokeWidth="1.15" />
+          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8H9.6Z" fill="#10B981" fillOpacity="0.28" />
+          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8" stroke="#34D399" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12.2 25.4C15.2 24.4 16.5 22.1 18.6 21.8C20.5 21.5 22.1 23 24.4 21.2" stroke="#FCFBF8" strokeWidth="1.55" strokeLinecap="round" />
+          <circle cx="22.6" cy="11.2" r="1.8" fill="#34D399" />
+          <path d="M19.8 9.2A4.4 4.4 0 0 1 25.4 9.2" stroke="#6EE7B7" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
       </div>
       <div>
