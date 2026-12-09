@@ -851,11 +851,11 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
   }
 
   function bindAuthenticatedActions(clients) {
-    const signOutButton = document.querySelector('[data-action="sign-out"]');
-    if (signOutButton) {
+    const signOutButtons = document.querySelectorAll('[data-action="sign-out"]');
+    signOutButtons.forEach((signOutButton) => {
       signOutButton.hidden = false;
       signOutButton.addEventListener('click', async () => {
-        signOutButton.disabled = true;
+        signOutButtons.forEach((btn) => { btn.disabled = true; });
         try {
           const results = await Promise.all(clients.map((client) => client.auth.signOut()));
           const failed = results.find((result) => result.error);
@@ -863,11 +863,11 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
           window.location.replace('/auth.html?mode=signup');
         } catch (error) {
           console.error('TerraSentinel: could not sign out from Supabase.', error);
-          signOutButton.disabled = false;
+          signOutButtons.forEach((btn) => { btn.disabled = false; });
           window.alert('Sign-out could not be completed. Check your connection and try again.');
         }
       });
-    }
+    });
     clients.forEach((client) => {
       client.auth.onAuthStateChange((event) => {
         if (event === 'SIGNED_OUT') window.location.replace('/auth.html?mode=signup');
@@ -876,11 +876,12 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
   }
 
   function bindDemoSignOut() {
-    const signOutButton = document.querySelector('[data-action="sign-out"]');
-    if (!signOutButton) return;
-    signOutButton.hidden = false;
-    signOutButton.addEventListener('click', () => {
-      window.location.replace('/auth.html?mode=signup');
+    const signOutButtons = document.querySelectorAll('[data-action="sign-out"]');
+    signOutButtons.forEach((signOutButton) => {
+      signOutButton.hidden = false;
+      signOutButton.addEventListener('click', () => {
+        window.location.replace('/auth.html?mode=signup');
+      });
     });
   }
 
