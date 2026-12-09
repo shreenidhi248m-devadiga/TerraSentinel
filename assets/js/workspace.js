@@ -69,7 +69,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     day: '2-digit', month: 'short', year: 'numeric'
   });
   const riskLabel = (risk) => risk.charAt(0).toUpperCase() + risk.slice(1);
-  const riskPill = (risk, suffix = 'sample') => `<span class="status-pill status-pill--${risk}">${riskLabel(risk)} · ${suffix}</span>`;
+  const riskPill = (risk, suffix = 'sample') => `<span class="status-pill status-pill--${risk}">${riskLabel(risk)}${suffix ? ` · ${suffix}` : ''}</span>`;
   const getLocation = (id) => locations.find((location) => location.id === id);
   const getFilteredLocations = (region = 'all') => region === 'all' ? locations : locations.filter((location) => location.id === region);
 
@@ -225,13 +225,13 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     selectedLocationId = location.id;
     const fields = {
       'map-detail-name': location.name,
-      'map-detail-route': location.route,
+      'map-detail-route': `${location.route} · ${location.latitude.toFixed(2)}°N, ${location.longitude.toFixed(2)}°E`,
       'map-detail-rain24': `${location.rainfall24} mm`,
       'map-detail-rain72': `${location.rainfall72} mm`,
       'map-detail-moisture': location.moisture.toFixed(2),
       'map-detail-slope': `${location.slope}°`,
-      'map-detail-history': `${location.historicalRefs} sample refs`,
-      'map-detail-time': 'Sample record · no live timestamp'
+      'map-detail-history': `${location.historicalRefs} refs`,
+      'map-detail-time': 'Static sample'
     };
     Object.keys(fields).forEach((id) => {
       const element = byId(id);
@@ -276,7 +276,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
       <button class="workspace-location-button${location.id === selectedLocationId ? ' is-selected' : ''}" type="button" data-location-id="${escapeHtml(location.id)}" aria-pressed="${location.id === selectedLocationId}">
         <i class="risk-dot risk-dot--${location.risk}" aria-hidden="true"></i>
         <span><strong>${escapeHtml(location.name)}</strong><small>${escapeHtml(location.route)}</small></span>
-        ${riskPill(location.risk)}
+        ${riskPill(location.risk, '')}
       </button>`).join('') : '<p class="workspace-empty-state">No sample location matches these filters.</p>';
     list.querySelectorAll('[data-location-id]').forEach((button) => {
       button.addEventListener('click', () => selectLocation(button.dataset.locationId));

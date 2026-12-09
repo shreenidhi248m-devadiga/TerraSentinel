@@ -57,12 +57,11 @@
 
       <div class="workspace-breadcrumb" aria-label="Breadcrumb">
         <span>Workspace</span>
-        <span aria-hidden="true">/</span>
+        <svg class="workspace-breadcrumb__sep" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
         <strong id="workspace-current-page">Dashboard</strong>
       </div>
 
       <div class="workspace-header__actions">
-        <span class="workspace-demo-chip"><span></span> Demo environment</span>
         <details class="workspace-shortcuts">
           <summary aria-label="Open workspace options" title="Open workspace options">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -106,6 +105,7 @@
           </svg>
           <span class="theme-toggle__label">Dark</span>
         </button>
+        <span class="workspace-actions-divider" aria-hidden="true"></span>
         <details class="workspace-profile">
           <summary aria-label="Open profile menu">
             <span class="workspace-profile__avatar">DA</span>
@@ -299,18 +299,35 @@
               <p class="workspace-map-attribution">Map © OpenStreetMap contributors · markers are sample locations</p>
             </section>
             <aside class="workspace-card workspace-location-panel" aria-live="polite">
-              <div class="workspace-card-heading"><div><span class="workspace-overline">Selected location</span><h2 id="map-detail-name">Select a corridor</h2></div><span id="map-detail-risk" class="status-pill status-pill--low">Sample</span></div>
-              <p id="map-detail-route" class="workspace-location-route">Select a marker or location below to inspect sample details.</p>
+              <div class="workspace-location-header">
+                <div class="workspace-card-heading">
+                  <div>
+                    <span class="workspace-overline">Selected corridor</span>
+                    <h2 id="map-detail-name">Select a corridor</h2>
+                  </div>
+                  <span id="map-detail-risk" class="status-pill status-pill--low">Sample</span>
+                </div>
+                <p id="map-detail-route" class="workspace-location-route">Select a marker or location below to inspect sample details.</p>
+              </div>
               <dl class="workspace-detail-grid">
                 <div><dt>24h rainfall</dt><dd id="map-detail-rain24">—</dd></div>
                 <div><dt>72h rainfall</dt><dd id="map-detail-rain72">—</dd></div>
                 <div><dt>Moisture index</dt><dd id="map-detail-moisture">—</dd></div>
                 <div><dt>Average slope</dt><dd id="map-detail-slope">—</dd></div>
                 <div><dt>Historical refs</dt><dd id="map-detail-history">—</dd></div>
-                <div><dt>Data timestamp</dt><dd id="map-detail-time">Demo sample</dd></div>
+                <div><dt>Record type</dt><dd id="map-detail-time">Static sample</dd></div>
               </dl>
-              <p class="workspace-data-note">These sample observations are not live sensor readings or official warnings.</p>
-              <div class="workspace-location-list" id="map-location-list" aria-label="Sample monitored locations"></div>
+              <div class="workspace-location-section">
+                <div class="workspace-location-section__head">
+                  <span class="workspace-overline">Monitored corridors</span>
+                  <span class="workspace-location-section__hint">Select to focus</span>
+                </div>
+                <div class="workspace-location-list" id="map-location-list" aria-label="Sample monitored locations"></div>
+              </div>
+              <p class="workspace-data-note">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4m0-6.2h.01"/></svg>
+                <span>Illustrative sample observations only — not live sensor readings or official warnings.</span>
+              </p>
             </aside>
           </div>
         </section>
