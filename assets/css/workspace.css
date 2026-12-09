@@ -1883,25 +1883,47 @@
   cursor: pointer;
 }
 
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-  background: var(--color-paper-elevated);
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  background-color: var(--color-paper-elevated);
   color: var(--color-charcoal-900);
 }
 
 .workspace-map-popup {
-  min-width: 150px;
+  min-width: 170px;
   font-family: var(--font-sans);
 }
 
 .workspace-map-popup strong {
   display: block;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.22rem;
+  color: var(--color-charcoal-950);
+  font-size: 0.84rem;
 }
 
 .workspace-map-popup span {
-  color: var(--color-charcoal-500);
-  font-size: 0.72rem;
+  color: var(--color-charcoal-700);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+html[data-theme="dark"] .leaflet-container .leaflet-popup-content-wrapper {
+  background-color: #16241d;
+  color: #f3f5f2;
+  border: 1px solid rgba(246, 245, 240, 0.16);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .leaflet-container .leaflet-popup-tip {
+  background-color: #16241d;
+}
+
+html[data-theme="dark"] .workspace-map-popup strong {
+  color: #f4f6f2;
+}
+
+html[data-theme="dark"] .workspace-map-popup span {
+  color: #c2d0c7;
 }
 
 html[data-theme="dark"] .workspace-header,
@@ -1913,8 +1935,27 @@ html[data-theme="dark"] .workspace-alert-summary__item,
 html[data-theme="dark"] .workspace-alert-card,
 html[data-theme="dark"] .workspace-profile__menu,
 html[data-theme="dark"] .workspace-shortcuts__menu {
-  border-color: rgba(246, 245, 240, 0.1);
+  border-color: rgba(246, 245, 240, 0.14);
   background-color: var(--color-paper-elevated);
+}
+
+html[data-theme="dark"] .workspace-sidebar {
+  border-right-color: rgba(246, 245, 240, 0.14);
+}
+
+html[data-theme="dark"] .workspace-sidebar__footer,
+html[data-theme="dark"] .workspace-footer {
+  border-top-color: rgba(246, 245, 240, 0.14);
+}
+
+html[data-theme="dark"] .workspace-report-preview > header,
+html[data-theme="dark"] .workspace-settings-dl div,
+html[data-theme="dark"] .workspace-connection-list li {
+  border-bottom-color: rgba(246, 245, 240, 0.14);
+}
+
+html[data-theme="dark"] .workspace-empty-state {
+  border-color: rgba(246, 245, 240, 0.22);
 }
 
 html[data-theme="dark"] .workspace-prediction-layout > .workspace-card {
@@ -1970,12 +2011,34 @@ html[data-theme="dark"] .workspace-alert-card[data-severity="low"] .workspace-al
   color: #6ee7b7;
 }
 
+html[data-theme="dark"] .workspace-filter-bar input,
+html[data-theme="dark"] .workspace-filter-bar select,
+html[data-theme="dark"] .workspace-report-controls input,
+html[data-theme="dark"] .workspace-report-controls select,
+html[data-theme="dark"] .workspace-form input,
+html[data-theme="dark"] .workspace-form select,
 html[data-theme="dark"] .workspace-alert-card__actions select,
 html[data-theme="dark"] #page-alerts .workspace-filter-bar input,
 html[data-theme="dark"] #page-alerts .workspace-filter-bar select {
-  border-color: rgba(246, 245, 240, 0.14);
-  background: var(--color-paper);
-  color: var(--color-charcoal-900);
+  border-color: rgba(246, 245, 240, 0.22);
+  background: rgba(11, 20, 16, 0.85);
+  color: var(--color-charcoal-950);
+}
+
+html[data-theme="dark"] .workspace-filter-bar input::placeholder,
+html[data-theme="dark"] .workspace-form input::placeholder {
+  color: #8da095;
+}
+
+html[data-theme="dark"] .workspace-filter-bar input:focus,
+html[data-theme="dark"] .workspace-filter-bar select:focus,
+html[data-theme="dark"] .workspace-report-controls input:focus,
+html[data-theme="dark"] .workspace-report-controls select:focus,
+html[data-theme="dark"] .workspace-form input:focus,
+html[data-theme="dark"] .workspace-form select:focus,
+html[data-theme="dark"] .workspace-alert-card__actions select:focus {
+  border-color: var(--color-emerald-400);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
 }
 
 html[data-theme="dark"] .workspace-shortcuts > summary:hover,

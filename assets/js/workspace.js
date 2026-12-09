@@ -240,7 +240,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     const risk = byId('map-detail-risk');
     if (risk) {
       risk.className = `status-pill status-pill--${location.risk}`;
-      risk.textContent = `${riskLabel(location.risk)} · demo`;
+      risk.textContent = riskLabel(location.risk);
     }
     document.querySelectorAll('.workspace-location-button').forEach((button) => {
       const active = button.dataset.locationId === location.id;
@@ -368,7 +368,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
       if (scoreElement) scoreElement.textContent = String(score);
       if (categoryElement) {
         categoryElement.className = `status-pill status-pill--${category}`;
-        categoryElement.textContent = `${riskLabel(category)} · demo`;
+        categoryElement.textContent = riskLabel(category);
       }
       if (meter) meter.style.width = `${score}%`;
       if (factorList) {

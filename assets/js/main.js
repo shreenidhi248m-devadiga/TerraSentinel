@@ -537,11 +537,11 @@
       });
 
       marker.bindPopup(
-        `<div style="font-family:Inter,sans-serif;min-width:185px;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4c6255;text-transform:uppercase;margin-bottom:2px;">DEMO DATA · ${corridor.shortRoute}</div>
-          <strong style="font-size:14px;color:#131615;">${corridor.name}</strong>
-          <div style="font-size:12px;color:#343d39;margin-top:4px;">Illustrative Status: <strong>${corridor.level}</strong></div>
-          <div style="font-size:12px;color:#57635d;margin-top:2px;">72h Sample Rainfall: ${corridor.rainfall72h}</div>
+        `<div class="gis-map-popup">
+          <div class="gis-map-popup__meta">DEMO DATA · ${corridor.shortRoute}</div>
+          <strong class="gis-map-popup__title">${corridor.name}</strong>
+          <div class="gis-map-popup__line">Illustrative Status: <strong>${corridor.level}</strong></div>
+          <div class="gis-map-popup__sub">72h Sample Rainfall: ${corridor.rainfall72h}</div>
         </div>`
       );
 
