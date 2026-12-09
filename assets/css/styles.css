@@ -1968,11 +1968,11 @@ html[data-theme="dark"] .leaflet-bar {
 }
 
 .comparison-panel {
-  margin-top: 1rem;
+  margin-top: 1.15rem;
   background-color: var(--color-paper-elevated);
   border: var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 0.95rem 1.25rem;
+  padding: 1.25rem 1.45rem;
   box-shadow: var(--shadow-subtle);
 }
 
@@ -1982,9 +1982,57 @@ html[data-theme="dark"] .leaflet-bar {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-bottom: 0.65rem;
+  padding-bottom: 0.85rem;
   border-bottom: var(--border-light);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.comparison-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.8125rem;
+  color: var(--color-charcoal-700);
+}
+
+.comparison-legend__item,
+.comparison-legend__ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.comparison-legend__item i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.comparison-legend__item strong {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-charcoal-950);
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  border: var(--border-light);
+}
+
+.comparison-legend__ref {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-charcoal-500);
+}
+
+.comparison-legend__dash {
+  width: 16px;
+  height: 0;
+  border-top: 1.5px dashed var(--color-amber-500);
 }
 
 .comparison-tab {
@@ -2010,7 +2058,7 @@ html[data-theme="dark"] .comparison-tab.is-active {
 }
 
 .chart-box--comparison {
-  height: 160px;
+  height: 265px;
 }
 
 /* ==========================================================================
@@ -2374,9 +2422,17 @@ html[data-theme="dark"] .comparison-tab.is-active {
   font-size: 0.75rem;
 }
 
-.platform-risk--elevated { color: var(--color-red-600) !important; }
-.platform-risk--moderate { color: var(--color-amber-700) !important; }
-.platform-risk--low { color: var(--color-emerald-700) !important; }
+.platform-risk--elevated {
+  color: var(--color-red-600) !important;
+}
+
+.platform-risk--moderate {
+  color: var(--color-amber-700) !important;
+}
+
+.platform-risk--low {
+  color: var(--color-emerald-700) !important;
+}
 
 .platform-grid {
   display: grid;

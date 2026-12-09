@@ -701,15 +701,43 @@
         <!-- Multi-Corridor Analytical Comparison Graph -->
         <div class="comparison-panel" data-reveal>
           <div class="comparison-panel__head">
-            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-              <h3 style="font-size:1rem;">Multi-Corridor Monsoon Profile Comparison</h3>
-              <span class="demo-badge">DEMO DATA</span>
+            <div>
+              <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+                <h3 style="font-size:1.05rem;">Multi-Corridor Monsoon Profile Comparison</h3>
+                <span class="demo-badge">DEMO DATA</span>
+              </div>
+              <p style="font-size:0.8125rem;color:var(--color-charcoal-500);margin-top:0.2rem;">
+                Comparative 7-day sample trend across Western Ghats corridors
+              </p>
             </div>
             <div class="xai-scenario-tabs" role="group" aria-label="Select comparison metric">
               <button type="button" class="comparison-tab is-active" data-metric="rainfall" aria-pressed="true">Rainfall (mm/24h)</button>
               <button type="button" class="comparison-tab" data-metric="saturation" aria-pressed="false">Soil Saturation (%)</button>
             </div>
           </div>
+
+          <div class="comparison-legend" id="comparison-legend">
+            <span class="comparison-legend__item">
+              <i style="background:#dc2626;"></i>
+              <span>Shiradi Ghat (NH-75)</span>
+              <strong id="comp-val-shiradi">94 mm</strong>
+            </span>
+            <span class="comparison-legend__item">
+              <i style="background:#d97706;"></i>
+              <span>Charmadi Ghat (NH-73)</span>
+              <strong id="comp-val-charmadi">61 mm</strong>
+            </span>
+            <span class="comparison-legend__item">
+              <i style="background:#10b981;"></i>
+              <span>Agumbe (SH-27)</span>
+              <strong id="comp-val-agumbe">38 mm</strong>
+            </span>
+            <span class="comparison-legend__ref">
+              <i class="comparison-legend__dash"></i>
+              <span id="comp-ref-label">Ref threshold (70 mm)</span>
+            </span>
+          </div>
+
           <div class="chart-box chart-box--comparison">
             <canvas id="corridor-comparison-chart" aria-label="Multi-corridor 7-day rainfall and saturation comparison graph"></canvas>
           </div>

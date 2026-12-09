@@ -560,7 +560,8 @@
     return {
       text: isDark ? '#b8c6be' : '#57635d',
       strongText: isDark ? '#e2e6e3' : '#1b201e',
-      grid: isDark ? 'rgba(246, 245, 240, 0.08)' : 'rgba(27, 32, 30, 0.06)'
+      grid: isDark ? 'rgba(246, 245, 240, 0.08)' : 'rgba(27, 32, 30, 0.06)',
+      surface: isDark ? '#14201a' : '#fcfbf8'
     };
   }
 
@@ -593,7 +594,9 @@
       comparisonChart.options.scales.y.grid.color = theme.grid;
       comparisonChart.options.scales.y.ticks.color = theme.text;
       comparisonChart.options.scales.x.ticks.color = theme.text;
-      comparisonChart.options.plugins.legend.labels.color = theme.strongText;
+      comparisonChart.data.datasets.slice(0, 3).forEach((ds) => {
+        ds.pointBackgroundColor = theme.surface;
+      });
       comparisonChart.update('none');
     }
   }
@@ -856,7 +859,7 @@
     if (compCanvas) {
       const ctx = compCanvas.getContext('2d');
       const makeGrad = (rgbaTop) => {
-        const g = ctx.createLinearGradient(0, 0, 0, 240);
+        const g = ctx.createLinearGradient(0, 0, 0, 260);
         g.addColorStop(0, rgbaTop);
         g.addColorStop(1, 'rgba(16, 185, 129, 0)');
         return g;
@@ -871,37 +874,53 @@
               label: 'Shiradi Ghat (NH-75)',
               data: CORRIDORS.shiradi.rainfallSeries,
               borderColor: '#dc2626',
-              backgroundColor: makeGrad('rgba(220, 38, 38, 0.16)'),
-              borderWidth: 2.25,
-              tension: 0.36,
+              backgroundColor: makeGrad('rgba(220, 38, 38, 0.14)'),
+              borderWidth: 2.4,
+              tension: 0.38,
               fill: true,
-              pointRadius: 3.5,
-              pointHoverRadius: 5.5,
-              pointBackgroundColor: '#dc2626'
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              pointBorderWidth: 2,
+              pointBorderColor: '#dc2626',
+              pointBackgroundColor: theme.surface
             },
             {
               label: 'Charmadi Ghat (NH-73)',
               data: CORRIDORS.charmadi.rainfallSeries,
               borderColor: '#d97706',
-              backgroundColor: makeGrad('rgba(217, 119, 6, 0.12)'),
-              borderWidth: 2.25,
-              tension: 0.36,
+              backgroundColor: makeGrad('rgba(217, 119, 6, 0.1)'),
+              borderWidth: 2.4,
+              tension: 0.38,
               fill: true,
-              pointRadius: 3.5,
-              pointHoverRadius: 5.5,
-              pointBackgroundColor: '#d97706'
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              pointBorderWidth: 2,
+              pointBorderColor: '#d97706',
+              pointBackgroundColor: theme.surface
             },
             {
               label: 'Agumbe (SH-27)',
               data: CORRIDORS.agumbe.rainfallSeries,
               borderColor: '#10b981',
-              backgroundColor: makeGrad('rgba(16, 185, 129, 0.12)'),
-              borderWidth: 2.25,
-              tension: 0.36,
+              backgroundColor: makeGrad('rgba(16, 185, 129, 0.1)'),
+              borderWidth: 2.4,
+              tension: 0.38,
               fill: true,
-              pointRadius: 3.5,
-              pointHoverRadius: 5.5,
-              pointBackgroundColor: '#10b981'
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              pointBorderWidth: 2,
+              pointBorderColor: '#10b981',
+              pointBackgroundColor: theme.surface
+            },
+            {
+              label: 'Illustrative Threshold',
+              data: [70, 70, 70, 70, 70, 70, 70],
+              borderColor: 'rgba(217, 119, 6, 0.65)',
+              borderWidth: 1.4,
+              borderDash: [5, 5],
+              pointRadius: 0,
+              pointHoverRadius: 0,
+              fill: false
             }
           ]
         },
@@ -912,17 +931,13 @@
           interaction: { mode: 'index', intersect: false },
           animation: { duration: prefersReducedMotion ? 0 : 480 },
           plugins: {
-            legend: {
-              display: true,
-              position: 'top',
-              align: 'center',
-              labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, padding: 14, font: { size: 11.5 }, color: theme.strongText }
-            },
+            legend: { display: false },
             tooltip: {
               backgroundColor: '#11241b',
               titleColor: '#fcfbf8',
               bodyColor: '#e2e8e4',
-              padding: 11,
+              padding: 12,
+              filter: (item) => item.datasetIndex < 3,
               callbacks: {
                 label: (ctx) =>
                   activeComparisonMetric === 'saturation'
@@ -934,13 +949,21 @@
           scales: {
             y: {
               beginAtZero: true,
-              suggestedMax: 110,
+              max: 120,
+              border: { display: false, dash: [3, 4] },
               grid: { color: theme.grid },
-              ticks: { font: { size: 11 }, color: theme.text, callback: (v) => `${v} mm` }
+              ticks: {
+                stepSize: 30,
+                padding: 10,
+                font: { size: 11 },
+                color: theme.text,
+                callback: (v) => `${v} mm`
+              }
             },
             x: {
+              border: { display: false },
               grid: { display: false },
-              ticks: { font: { size: 11 }, color: theme.text }
+              ticks: { padding: 8, font: { size: 11 }, color: theme.text }
             }
           }
         }
@@ -1117,10 +1140,21 @@
         comparisonChart.data.datasets[0].data = isSat ? CORRIDORS.shiradi.saturationSeries : CORRIDORS.shiradi.rainfallSeries;
         comparisonChart.data.datasets[1].data = isSat ? CORRIDORS.charmadi.saturationSeries : CORRIDORS.charmadi.rainfallSeries;
         comparisonChart.data.datasets[2].data = isSat ? CORRIDORS.agumbe.saturationSeries : CORRIDORS.agumbe.rainfallSeries;
+        comparisonChart.data.datasets[3].data = isSat ? [75, 75, 75, 75, 75, 75, 75] : [70, 70, 70, 70, 70, 70, 70];
 
-        comparisonChart.options.scales.y.suggestedMax = isSat ? 100 : 110;
+        comparisonChart.options.scales.y.max = isSat ? 100 : 120;
+        comparisonChart.options.scales.y.ticks.stepSize = isSat ? 25 : 30;
         comparisonChart.options.scales.y.ticks.callback = (v) => (isSat ? `${v}%` : `${v} mm`);
         comparisonChart.update();
+
+        const valS = document.getElementById('comp-val-shiradi');
+        const valC = document.getElementById('comp-val-charmadi');
+        const valA = document.getElementById('comp-val-agumbe');
+        const refL = document.getElementById('comp-ref-label');
+        if (valS) valS.textContent = isSat ? '86%' : '94 mm';
+        if (valC) valC.textContent = isSat ? '71%' : '61 mm';
+        if (valA) valA.textContent = isSat ? '58%' : '38 mm';
+        if (refL) refL.textContent = isSat ? 'Ref threshold (75%)' : 'Ref threshold (70 mm)';
       });
     });
   }
