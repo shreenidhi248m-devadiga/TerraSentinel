@@ -1,0 +1,45 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start TerraSentinel dev server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start TerraSentinel production preview",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"preview",
+				"--",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"4174",
+				"--strictPort"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary TerraSentinel mobile tunnel",
+			"type": "shell",
+			"command": "C:\\Users\\Shreenidhi Devadiga\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Cloudflare.cloudflared_Microsoft.Winget.Source_8wekyb3d8bbwe\\cloudflared.exe",
+			"args": [
+				"tunnel",
+				"--url",
+				"http://127.0.0.1:4174"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

@@ -153,6 +153,9 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
         if (active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
+      document.querySelectorAll('.workspace-shortcuts[open]').forEach((menu) => {
+        menu.open = false;
+      });
       const breadcrumb = byId('workspace-current-page');
       if (breadcrumb) breadcrumb.textContent = PAGE_NAMES[page];
       document.title = `${PAGE_NAMES[page]} — TerraSentinel`;
@@ -584,6 +587,15 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     const counter = byId('sidebar-alert-count');
     const open = ALERTS.filter((alert) => alertStates[alert.id] !== 'Resolved').length;
     if (counter) counter.textContent = String(open);
+    const headerCounter = byId('workspace-alert-count');
+    const headerLink = byId('workspace-alerts-link');
+    if (headerCounter) {
+      headerCounter.textContent = String(open);
+      headerCounter.hidden = open === 0;
+    }
+    if (headerLink) {
+      headerLink.setAttribute('aria-label', open ? `Open alerts, ${open} open sample alerts` : 'Open alerts, no open sample alerts');
+    }
   }
 
   function bindAlertFilters() {
