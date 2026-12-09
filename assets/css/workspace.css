@@ -1821,6 +1821,10 @@ html[data-theme="dark"] .workspace-shortcuts__menu {
   background-color: var(--color-paper-elevated);
 }
 
+html[data-theme="dark"] .workspace-prediction-layout > .workspace-card {
+  border-color: #5aa678;
+}
+
 html[data-theme="dark"] .workspace-shortcuts > summary,
 html[data-theme="dark"] .workspace-header-tool {
   border-color: rgba(246, 245, 240, 0.13);
@@ -1889,6 +1893,14 @@ html[data-theme="dark"] .workspace-text-link:hover {
   color: #6ee7b7;
 }
 
+html[data-theme="dark"] .workspace-nav a.is-active,
+html[data-theme="dark"] .workspace-nav a.is-active:hover,
+html[data-theme="dark"] .workspace-nav a:focus-visible {
+  border-color: rgba(52, 211, 153, 0.34);
+  background: rgba(16, 185, 129, 0.18);
+  color: #d1fae5;
+}
+
 html[data-theme="dark"] .workspace-header-tool__count {
   border-color: var(--color-paper-elevated);
 }
@@ -1950,6 +1962,13 @@ html[data-theme="dark"] .workspace-report-metric {
 html[data-theme="dark"] .workspace-map-attribution {
   background: rgba(20, 32, 26, 0.9);
   color: #e5eee8;
+}
+
+html[data-theme="dark"] .workspace-limitation {
+  border: 1px solid rgba(245, 158, 11, 0.58);
+  border-left: 3px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  color: #f6d58a;
 }
 
 @media (max-width: 1180px) {
