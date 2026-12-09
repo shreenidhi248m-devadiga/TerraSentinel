@@ -184,6 +184,71 @@
         }
       });
     }
+
+    // Active Navigation Highlight (Click + Scroll-Spy)
+    const navAnchorSelector = '.nav-links a[href^="#"], .mobile-menu__links a[href^="#"]';
+    const navAnchors = Array.from(document.querySelectorAll(navAnchorSelector));
+    if (navAnchors.length) {
+      const sectionTargets = Array.from(
+        new Set(navAnchors.map((a) => a.getAttribute('href')).filter((h) => h && h.length > 1))
+      )
+        .map((hash) => ({ hash, el: document.querySelector(hash) }))
+        .filter((item) => item.el);
+
+      let lockScrollSpyUntil = 0;
+
+      const setActiveNav = (activeHash) => {
+        navAnchors.forEach((link) => {
+          const isMatch = link.getAttribute('href') === activeHash;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      navAnchors.forEach((link) => {
+        link.addEventListener('click', () => {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          setActiveNav(href);
+          lockScrollSpyUntil = Date.now() + 750;
+        });
+      });
+
+      const brandLogo = document.querySelector('.brand-logo[href="#top"]');
+      if (brandLogo) {
+        brandLogo.addEventListener('click', () => {
+          setActiveNav('');
+          lockScrollSpyUntil = Date.now() + 750;
+        });
+      }
+
+      const updateScrollSpy = () => {
+        if (Date.now() < lockScrollSpyUntil || !sectionTargets.length) return;
+        const headerH = header ? header.offsetHeight : 68;
+        const probeY = window.scrollY + headerH + 100;
+
+        // Sort targets by document order
+        const ordered = [...sectionTargets].sort((a, b) => a.el.offsetTop - b.el.offsetTop);
+        let currentHash = '';
+        for (const item of ordered) {
+          if (probeY >= item.el.offsetTop) {
+            currentHash = item.hash;
+          }
+        }
+        setActiveNav(currentHash);
+      };
+
+      window.addEventListener('scroll', updateScrollSpy, { passive: true });
+      if (window.location.hash) {
+        setActiveNav(window.location.hash);
+      } else {
+        updateScrollSpy();
+      }
+    }
   }
 
   /* --------------------------------------------------------------------------
