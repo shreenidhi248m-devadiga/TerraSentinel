@@ -447,19 +447,58 @@
             <label>Region<select id="report-region"><option value="all">All sample regions</option></select></label>
             <label>From<input type="date" id="report-from"></label>
             <label>To<input type="date" id="report-to"></label>
-            <button class="btn btn--primary" type="submit">Generate preview</button>
+            <button class="btn btn--primary" type="submit">Update preview</button>
+            <button class="btn btn--outline" type="button" data-action="report-reset">Reset</button>
             <button class="btn btn--outline" type="button" data-action="report-csv">Export CSV</button>
             <button class="btn btn--outline" type="button" data-action="report-print">Print / Save PDF</button>
           </form>
           <article class="workspace-card workspace-report-preview" id="report-preview">
             <div class="workspace-report-header">
-              <div><span class="workspace-overline">TerraSentinel · Sample analysis</span><h2 id="report-preview-title">Western Ghats regional summary</h2><p id="report-period-label">Selected sample period</p></div>
+              <div class="workspace-report-header__title">
+                <span class="workspace-overline">TerraSentinel · Regional analysis</span>
+                <h2 id="report-preview-title">Western Ghats regional summary</h2>
+                <p id="report-period-label">Selected sample period</p>
+              </div>
               <span class="demo-badge demo-badge--amber">NOT FOR OPERATIONAL USE</span>
             </div>
             <div class="workspace-report-metrics" id="report-metrics"></div>
-            <div class="workspace-chart-area workspace-report-chart"><canvas id="report-rainfall-chart" aria-label="Sample rainfall trend for report"></canvas></div>
-            <div class="workspace-report-table"><h3>Location summaries</h3><div class="platform-table-wrap"><table class="platform-table workspace-table"><thead><tr><th>Location</th><th>Sample risk</th><th>72h rainfall</th><th>Moisture</th></tr></thead><tbody id="report-location-rows"></tbody></table></div></div>
-            <p class="workspace-page-note">This report contains sample data only. It is not a verified monitoring report, official warning, or engineering assessment.</p>
+            <div class="workspace-report-chart-box">
+              <div class="workspace-report-chart-box__head">
+                <div>
+                  <h3>24-hour rainfall trajectory</h3>
+                  <p>Daily corridor rainfall intensity across the selected window</p>
+                </div>
+                <span class="workspace-chart-unit">mm · 24h</span>
+              </div>
+              <div class="workspace-chart-area workspace-report-chart" id="report-chart-wrap">
+                <canvas id="report-rainfall-chart" aria-label="Sample rainfall trend for report"></canvas>
+              </div>
+              <div id="report-chart-empty" class="workspace-empty-state workspace-report-empty" hidden>
+                <p>No sample observations match the selected date range.</p>
+                <button type="button" class="btn btn--outline btn--sm" data-action="report-reset">Reset to sample range</button>
+              </div>
+            </div>
+            <div class="workspace-report-table">
+              <h3>Corridor summaries</h3>
+              <div class="platform-table-wrap">
+                <table class="platform-table workspace-table workspace-data-table">
+                  <thead>
+                    <tr>
+                      <th>Corridor</th>
+                      <th>Status</th>
+                      <th class="is-numeric">Avg 72h rain</th>
+                      <th class="is-numeric">Peak 24h rain</th>
+                      <th>Mean moisture</th>
+                    </tr>
+                  </thead>
+                  <tbody id="report-location-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="workspace-data-note workspace-report-disclaimer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4m0-6.2h.01"/></svg>
+              <span>This report contains illustrative sample observations only. It is not a verified monitoring report, official warning, or engineering assessment.</span>
+            </p>
           </article>
         </section>
 

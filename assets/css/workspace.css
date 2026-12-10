@@ -1746,7 +1746,10 @@
 }
 
 .workspace-report-preview {
-  padding: clamp(1rem, 2.4vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: clamp(1.1rem, 2.4vw, 1.85rem);
 }
 
 .workspace-report-header {
@@ -1755,30 +1758,38 @@
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(27, 32, 30, 0.12);
+  border-bottom: 1px solid rgba(27, 32, 30, 0.14);
+}
+
+.workspace-report-header__title {
+  border-left: 3px solid var(--color-emerald-600);
+  padding-left: 0.85rem;
 }
 
 .workspace-report-header h2 {
-  font-size: 1.35rem;
+  margin-top: 0.14rem;
+  font-size: 1.38rem;
+  letter-spacing: -0.025em;
 }
 
 .workspace-report-header p {
-  margin-top: 0.35rem;
+  margin-top: 0.3rem;
   color: var(--color-charcoal-500);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
 }
 
 .workspace-report-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin: 1rem 0;
+  gap: 0.7rem;
+  margin: 0;
 }
 
 .workspace-report-metric {
-  padding: 0.7rem;
-  border-radius: 7px;
-  background: var(--color-paper);
+  padding: 0.82rem 0.9rem;
+  border: 1px solid rgba(27, 32, 30, 0.1);
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(250, 249, 245, 0.95) 0%, rgba(244, 243, 238, 0.88) 100%);
 }
 
 .workspace-report-metric span,
@@ -1788,26 +1799,96 @@
 
 .workspace-report-metric span {
   color: var(--color-charcoal-500);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 600;
 }
 
 .workspace-report-metric strong {
-  margin-top: 0.25rem;
+  margin-top: 0.28rem;
   color: var(--color-forest-900);
-  font-size: 1.05rem;
+  font-size: 1.24rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.workspace-report-chart-box {
+  min-width: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(27, 32, 30, 0.1);
+  border-radius: 10px;
+  background: var(--color-paper);
+}
+
+.workspace-report-chart-box__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.workspace-report-chart-box__head h3 {
+  font-size: 0.92rem;
+  color: var(--color-charcoal-950);
+}
+
+.workspace-report-chart-box__head p {
+  margin-top: 0.14rem;
+  color: var(--color-charcoal-500);
+  font-size: 0.72rem;
 }
 
 .workspace-report-chart {
-  max-width: 900px;
-  margin: 0 auto;
+  height: 255px;
+  margin: 0;
+}
+
+.workspace-report-chart[hidden],
+.workspace-report-empty[hidden] {
+  display: none;
+}
+
+.workspace-report-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  padding: 2rem 1rem;
 }
 
 .workspace-report-table {
-  margin-top: 1rem;
+  min-width: 0;
+  margin-top: 0;
 }
 
 .workspace-report-table h3 {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.workspace-report-disclaimer {
+  margin-top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid rgba(27, 32, 30, 0.09);
+  border-radius: 8px;
+  background: rgba(244, 243, 238, 0.75);
+  color: var(--color-charcoal-600);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.workspace-report-disclaimer svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  fill: none;
+  stroke: var(--color-charcoal-500);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .workspace-settings-grid {
@@ -2043,6 +2124,7 @@ html[data-theme="dark"] .workspace-footer {
   border-top-color: rgba(246, 245, 240, 0.14);
 }
 
+html[data-theme="dark"] .workspace-report-header,
 html[data-theme="dark"] .workspace-report-preview > header,
 html[data-theme="dark"] .workspace-settings-dl div,
 html[data-theme="dark"] .workspace-connection-list li {
@@ -2274,7 +2356,18 @@ html[data-theme="dark"] .workspace-data-table th button.is-sorted {
 
 html[data-theme="dark"] .workspace-alert-preview__item,
 html[data-theme="dark"] .workspace-report-metric {
-  background: var(--color-paper);
+  border-color: rgba(246, 245, 240, 0.14);
+  background: rgba(11, 20, 16, 0.72);
+}
+
+html[data-theme="dark"] .workspace-report-metric strong {
+  color: var(--color-charcoal-950);
+}
+
+html[data-theme="dark"] .workspace-report-chart-box,
+html[data-theme="dark"] .workspace-report-disclaimer {
+  border-color: rgba(246, 245, 240, 0.14);
+  background: rgba(11, 20, 16, 0.68);
 }
 
 html[data-theme="dark"] .workspace-map-attribution {

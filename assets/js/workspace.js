@@ -13,7 +13,14 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     reports: 'Reports',
     settings: 'Settings'
   };
-  const SAMPLE_DATES = Array.from({ length: 7 }, (_, index) => `2025-06-${String(index + 1).padStart(2, '0')}`);
+  const SAMPLE_DATES = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date();
+    date.setDate(date.getDate() - (6 - index));
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  });
   const ALERTS = [
     { id: 'DEMO-104', title: 'Elevated sample screening', corridor: 'shiradi', severity: 'elevated', description: 'Illustrative rainfall and moisture inputs exceed the demonstration review threshold.', timestamp: 'Demo record · 06:30 IST' },
     { id: 'DEMO-103', title: 'Review sample observation', corridor: 'charmadi', severity: 'moderate', description: 'A sample corridor observation is included for workflow demonstration.', timestamp: 'Demo record · Previous sample interval' },
@@ -221,6 +228,13 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     if (predictionLocation && !predictionLocation.value && locations[0]) predictionLocation.value = locations[0].id;
   }
 
+  function readDateRange(fromId, toId) {
+    const rawFrom = byId(fromId) ? byId(fromId).value : '';
+    const rawTo = byId(toId) ? byId(toId).value : '';
+    if (rawFrom && rawTo && rawFrom > rawTo) return { from: rawTo, to: rawFrom };
+    return { from: rawFrom, to: rawTo };
+  }
+
   function selectLocation(locationId, panMap = true) {
     const location = getLocation(locationId);
     if (!location) return;
@@ -421,8 +435,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
 
   function selectedHistoryRows() {
     const region = byId('analytics-region') ? byId('analytics-region').value : 'all';
-    const from = byId('analytics-from') ? byId('analytics-from').value : '';
-    const to = byId('analytics-to') ? byId('analytics-to').value : '';
+    const { from, to } = readDateRange('analytics-from', 'analytics-to');
     return historyRows.filter((row) => (
       (region === 'all' || row.locationId === region) &&
       (!from || row.date >= from) &&
@@ -440,11 +453,8 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     analyticsCharts.forEach((chart) => chart.destroy());
     analyticsCharts = [];
     const filteredRows = selectedHistoryRows();
-    const dates = SAMPLE_DATES.filter((date) => {
-      const from = byId('analytics-from') ? byId('analytics-from').value : '';
-      const to = byId('analytics-to') ? byId('analytics-to').value : '';
-      return (!from || date >= from) && (!to || date <= to);
-    });
+    const { from, to } = readDateRange('analytics-from', 'analytics-to');
+    const dates = SAMPLE_DATES.filter((date) => (!from || date >= from) && (!to || date <= to));
     const visibleLocations = getFilteredLocations(byId('analytics-region') ? byId('analytics-region').value : 'all');
     const rainfallCanvas = byId('analytics-rainfall-chart');
     const riskCanvas = byId('analytics-risk-chart');
@@ -612,8 +622,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
 
   function filteredHistoryRows() {
     const region = byId('history-region') ? byId('history-region').value : 'all';
-    const from = byId('history-from') ? byId('history-from').value : '';
-    const to = byId('history-to') ? byId('history-to').value : '';
+    const { from, to } = readDateRange('history-from', 'history-to');
     const search = (byId('history-search') ? byId('history-search').value : '').trim().toLowerCase();
     return historyRows.filter((row) => (
       (region === 'all' || row.locationId === region) &&
@@ -711,8 +720,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
 
   function filteredReportRows() {
     const region = byId('report-region') ? byId('report-region').value : 'all';
-    const from = byId('report-from') ? byId('report-from').value : '';
-    const to = byId('report-to') ? byId('report-to').value : '';
+    const { from, to } = readDateRange('report-from', 'report-to');
     return historyRows.filter((row) => (
       (region === 'all' || row.locationId === region) &&
       (!from || row.date >= from) &&
@@ -723,54 +731,111 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
   function renderReport() {
     const rows = filteredReportRows();
     reportRows = rows;
-    const selectedLocations = getFilteredLocations(byId('report-region') ? byId('report-region').value : 'all');
+    const regionValue = byId('report-region') ? byId('report-region').value : 'all';
+    const selectedLocations = getFilteredLocations(regionValue);
     const metrics = byId('report-metrics');
     const title = byId('report-preview-title');
     const period = byId('report-period-label');
-    if (title) title.textContent = byId('report-region') && byId('report-region').value !== 'all'
-      ? `${getLocation(byId('report-region').value).name} sample summary`
+    if (title) title.textContent = regionValue !== 'all'
+      ? `${getLocation(regionValue).name} corridor summary`
       : 'Western Ghats regional summary';
-    const from = byId('report-from') ? byId('report-from').value : '';
-    const to = byId('report-to') ? byId('report-to').value : '';
-    if (period) period.textContent = `${from ? formatDate(from) : 'Start of sample period'} – ${to ? formatDate(to) : 'End of sample period'} · simulated records only`;
+    const { from, to } = readDateRange('report-from', 'report-to');
+    if (period) period.textContent = `${from ? formatDate(from) : formatDate(SAMPLE_DATES[0])} – ${to ? formatDate(to) : formatDate(SAMPLE_DATES[SAMPLE_DATES.length - 1])} · Illustrative sample series`;
     if (metrics) {
       const totalRecords = rows.length;
       const averageRainfall = totalRecords ? Math.round(rows.reduce((sum, row) => sum + row.rainfall24, 0) / totalRecords) : 0;
       const meanMoisture = totalRecords ? (rows.reduce((sum, row) => sum + row.moisture, 0) / totalRecords).toFixed(2) : '—';
       const elevatedCount = selectedLocations.filter((location) => location.risk === 'elevated').length;
-      const values = [['Sample locations', selectedLocations.length], ['Records in range', totalRecords], ['Mean sample 24h rain', totalRecords ? `${averageRainfall} mm` : '—'], ['Elevated demo categories', elevatedCount]];
+      const values = [
+        ['Corridors included', selectedLocations.length],
+        ['Records in range', totalRecords],
+        ['Mean 24h rainfall', totalRecords ? `${averageRainfall} mm` : '—'],
+        [selectedLocations.length === 1 ? 'Mean moisture index' : 'Elevated corridors', selectedLocations.length === 1 ? meanMoisture : elevatedCount]
+      ];
       metrics.innerHTML = values.map(([label, value]) => `<div class="workspace-report-metric"><span>${label}</span><strong>${value}</strong></div>`).join('');
     }
     const table = byId('report-location-rows');
     if (table) {
       table.innerHTML = selectedLocations.map((location) => {
         const localRows = rows.filter((row) => row.locationId === location.id);
-        const rain = localRows.length ? Math.round(localRows.reduce((sum, row) => sum + row.rainfall72, 0) / localRows.length) : '—';
-        const moisture = localRows.length ? (localRows.reduce((sum, row) => sum + row.moisture, 0) / localRows.length).toFixed(2) : '—';
-        return `<tr><td><strong>${escapeHtml(location.name)}</strong></td><td>${riskPill(location.risk)}</td><td>${rain}${rain === '—' ? '' : ' mm'}</td><td>${moisture}</td></tr>`;
+        const rain72 = localRows.length ? Math.round(localRows.reduce((sum, row) => sum + row.rainfall72, 0) / localRows.length) : null;
+        const peak24 = localRows.length ? Math.max(...localRows.map((row) => row.rainfall24)) : null;
+        const moistureNum = localRows.length ? localRows.reduce((sum, row) => sum + row.moisture, 0) / localRows.length : null;
+        const moistureCell = moistureNum !== null
+          ? `<div class="workspace-moisture-cell"><span class="workspace-metric-val">${moistureNum.toFixed(2)}</span><span class="workspace-moisture-bar" aria-hidden="true"><span class="workspace-moisture-bar__fill workspace-moisture-bar__fill--${location.risk}" style="width:${Math.round(moistureNum * 100)}%"></span></span></div>`
+          : '—';
+        return `<tr>
+          <td><strong>${escapeHtml(location.name)}</strong><span class="workspace-table-sub">${escapeHtml(location.route)}</span></td>
+          <td>${riskPill(location.risk, '')}</td>
+          <td class="is-numeric">${rain72 !== null ? `<span class="workspace-metric-val">${rain72}</span> <span class="workspace-metric-unit">mm</span>` : '—'}</td>
+          <td class="is-numeric">${peak24 !== null ? `<span class="workspace-metric-val">${peak24}</span> <span class="workspace-metric-unit">mm</span>` : '—'}</td>
+          <td>${moistureCell}</td>
+        </tr>`;
       }).join('');
     }
+    const dates = SAMPLE_DATES.filter((date) => (!from || date >= from) && (!to || date <= to));
+    const chartWrap = byId('report-chart-wrap');
+    const chartEmpty = byId('report-chart-empty');
+    if (reportChart) {
+      reportChart.destroy();
+      reportChart = null;
+    }
+    if (!dates.length || !rows.length) {
+      if (chartWrap) chartWrap.hidden = true;
+      if (chartEmpty) chartEmpty.hidden = false;
+      return;
+    }
+    if (chartWrap) chartWrap.hidden = false;
+    if (chartEmpty) chartEmpty.hidden = true;
     if (!window.Chart) return;
     const canvas = byId('report-rainfall-chart');
     if (!canvas) return;
-    if (reportChart) reportChart.destroy();
-    const dates = SAMPLE_DATES.filter((date) => (!from || date >= from) && (!to || date <= to));
+    const palette = [
+      { line: '#047857', fill: 'rgba(16, 185, 129, 0.14)' },
+      { line: '#c17a15', fill: 'rgba(217, 119, 6, 0.14)' },
+      { line: '#2b6cb0', fill: 'rgba(59, 130, 246, 0.14)' }
+    ];
     reportChart = new window.Chart(canvas, {
       type: 'line',
       data: {
         labels: dates.map(formatDate),
-        datasets: selectedLocations.map((location, index) => ({
-          label: `${location.name} · sample`,
-          data: dates.map((date) => {
-            const record = rows.find((row) => row.locationId === location.id && row.date === date);
-            return record ? record.rainfall24 : null;
-          }),
-          borderColor: ['#047857', '#c17a15', '#476d91'][index % 3],
-          tension: 0.3,
-          spanGaps: false
-        }))
+        datasets: selectedLocations.map((location, index) => {
+          const style = palette[index % palette.length];
+          return {
+            label: location.name,
+            data: dates.map((date) => {
+              const record = rows.find((row) => row.locationId === location.id && row.date === date);
+              return record ? record.rainfall24 : null;
+            }),
+            borderColor: style.line,
+            backgroundColor: style.fill,
+            pointBackgroundColor: style.line,
+            pointBorderColor: document.documentElement.getAttribute('data-theme') === 'dark' ? '#0f1b15' : '#ffffff',
+            pointBorderWidth: 1.5,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            borderWidth: 2.5,
+            fill: selectedLocations.length === 1,
+            tension: 0.32,
+            spanGaps: false
+          };
+        })
       },
-      options: chartOptions({ interaction: { mode: 'index', intersect: false } })
+      options: chartOptions({
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: { ticks: { color: getChartTextColor() }, grid: { display: false } },
+          y: {
+            beginAtZero: true,
+            suggestedMax: 100,
+            ticks: {
+              color: getChartTextColor(),
+              callback: (value) => `${value} mm`
+            },
+            grid: { color: document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(246,245,240,.1)' : 'rgba(27,32,30,.08)' }
+          }
+        }
+      })
     });
   }
 
@@ -779,6 +844,18 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     if (form) form.addEventListener('submit', (event) => {
       event.preventDefault();
       renderReport();
+    });
+    ['report-region', 'report-from', 'report-to'].forEach((id) => {
+      const control = byId(id);
+      if (control) control.addEventListener('change', renderReport);
+    });
+    document.querySelectorAll('[data-action="report-reset"]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (byId('report-region')) byId('report-region').value = 'all';
+        if (byId('report-from')) byId('report-from').value = '';
+        if (byId('report-to')) byId('report-to').value = '';
+        renderReport();
+      });
     });
     const exportCsv = document.querySelector('[data-action="report-csv"]');
     if (exportCsv) exportCsv.addEventListener('click', () => {
