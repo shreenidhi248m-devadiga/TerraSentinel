@@ -22,32 +22,58 @@ import { getSupabaseClient, isSupabaseConfigured } from './auth-client.js';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PROFILE_STORAGE_KEY = 'terrasentinel-demo-profile';
 const LOCAL_ACCOUNTS_KEY = 'terrasentinel-local-accounts';
+const DEMO_EMAIL = 'demo@terrasentinel.ai';
+const DEMO_PASSWORD = 'TerrainDemo2026!';
 
-function saveLocalWorkspaceProfile(name, email) {
+function formatNameFromEmail(email) {
+  const localPart = String(email || '').split('@')[0] || 'Workspace analyst';
+  const words = localPart.replace(/[._-]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return 'Workspace analyst';
+  return words.slice(0, 2).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+function saveLocalWorkspaceProfile(name, email, password = '') {
   try {
-    const normalizedEmail = String(email || '').trim().toLowerCase();
-    const displayName = String(name || '').trim() || 'Workspace analyst';
-    window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: displayName, email: String(email || '').trim() }));
+    const trimmedEmail = String(email || '').trim();
+    const normalizedEmail = trimmedEmail.toLowerCase();
+    if (!normalizedEmail) return { ok: false, error: 'Email address is required.' };
     const existing = JSON.parse(window.localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}');
-    if (normalizedEmail) {
-      existing[normalizedEmail] = { name: displayName, email: String(email || '').trim() };
-      window.localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(existing));
+    if (normalizedEmail === DEMO_EMAIL || existing[normalizedEmail]) {
+      return { ok: false, error: 'An account already exists for this email. Try signing in instead.' };
     }
+    const displayName = String(name || '').trim() || formatNameFromEmail(normalizedEmail);
+    existing[normalizedEmail] = { name: displayName, email: trimmedEmail, password };
+    window.localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(existing));
+    window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: displayName, email: trimmedEmail }));
+    return { ok: true };
   } catch (error) {
     console.warn('Could not save local workspace profile.', error);
+    return { ok: false, error: 'Could not save account in browser storage.' };
   }
 }
 
-function restoreLocalWorkspaceProfile(email) {
+function authenticateLocalWorkspaceProfile(email, password) {
   try {
-    const normalizedEmail = String(email || '').trim().toLowerCase();
-    if (!normalizedEmail) return;
-    const existing = JSON.parse(window.localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}');
-    if (existing[normalizedEmail]) {
-      window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(existing[normalizedEmail]));
+    const trimmedEmail = String(email || '').trim();
+    const normalizedEmail = trimmedEmail.toLowerCase();
+    if (!normalizedEmail) return { ok: false, error: 'Email address is required.' };
+    if (normalizedEmail === DEMO_EMAIL) {
+      if (password !== DEMO_PASSWORD) {
+        return { ok: false, error: 'Email or password is incorrect.' };
+      }
+      window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: 'Demo analyst', email: DEMO_EMAIL }));
+      return { ok: true };
     }
+    const existing = JSON.parse(window.localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}');
+    const saved = existing[normalizedEmail];
+    if (!saved || saved.password !== password) {
+      return { ok: false, error: 'Email or password is incorrect.' };
+    }
+    window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: saved.name, email: saved.email || trimmedEmail }));
+    return { ok: true };
   } catch (error) {
     console.warn('Could not read local workspace profile.', error);
+    return { ok: false, error: 'Could not verify credentials in browser storage.' };
   }
 }
 
@@ -348,7 +374,7 @@ function LoginForm({ onModeChange }) {
   };
 
   const fillDemoCredentials = () => {
-    setValues({ email: 'demo@terrasentinel.ai', password: 'TerrainDemo2026!' });
+    setValues({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
     setErrors({});
     setStatus(null);
   };
@@ -371,7 +397,11 @@ function LoginForm({ onModeChange }) {
     try {
       const client = getSupabaseClient(remember);
       if (!client) {
-        restoreLocalWorkspaceProfile(values.email);
+        const result = authenticateLocalWorkspaceProfile(values.email, values.password);
+        if (!result.ok) {
+          setStatus({ tone: 'error', message: result.error });
+          return;
+        }
         window.location.replace('/platform.html');
         return;
       }
@@ -571,7 +601,11 @@ function SignupForm({ onModeChange }) {
     try {
       const client = getSupabaseClient(true);
       if (!client) {
-        saveLocalWorkspaceProfile(values.name, values.email);
+        const result = saveLocalWorkspaceProfile(values.name, values.email, values.password);
+        if (!result.ok) {
+          setStatus({ tone: 'error', message: result.error });
+          return;
+        }
         window.location.replace('/platform.html');
         return;
       }

@@ -1043,7 +1043,12 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     signOutButtons.forEach((signOutButton) => {
       signOutButton.hidden = false;
       signOutButton.addEventListener('click', () => {
-        window.location.replace('/auth.html?mode=signup');
+        try {
+          window.localStorage.removeItem(STORAGE.profile);
+        } catch (error) {
+          console.warn('TerraSentinel: could not clear active profile on sign out.', error);
+        }
+        window.location.replace('/auth.html');
       });
     });
   }
