@@ -799,6 +799,13 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
         const profile = JSON.parse(saved);
         if (profileName && typeof profile.name === 'string') profileName.value = profile.name;
         if (profileEmail && typeof profile.email === 'string') profileEmail.value = profile.email;
+        if (!isSupabaseConfigured() && typeof profile.name === 'string' && profile.name.trim()) {
+          const cleanName = profile.name.trim();
+          const headerName = document.querySelector('.workspace-profile__name');
+          const avatar = document.querySelector('.workspace-profile__avatar');
+          if (headerName) headerName.textContent = cleanName;
+          if (avatar) avatar.textContent = cleanName.split(/\s+/).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join('');
+        }
       } catch (error) {
         console.warn('TerraSentinel: saved local profile preferences were invalid.', error);
       }

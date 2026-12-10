@@ -20,6 +20,36 @@ import './auth.css';
 import { getSupabaseClient, isSupabaseConfigured } from './auth-client.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PROFILE_STORAGE_KEY = 'terrasentinel-demo-profile';
+const LOCAL_ACCOUNTS_KEY = 'terrasentinel-local-accounts';
+
+function saveLocalWorkspaceProfile(name, email) {
+  try {
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    const displayName = String(name || '').trim() || 'Workspace analyst';
+    window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: displayName, email: String(email || '').trim() }));
+    const existing = JSON.parse(window.localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}');
+    if (normalizedEmail) {
+      existing[normalizedEmail] = { name: displayName, email: String(email || '').trim() };
+      window.localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(existing));
+    }
+  } catch (error) {
+    console.warn('Could not save local workspace profile.', error);
+  }
+}
+
+function restoreLocalWorkspaceProfile(email) {
+  try {
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    if (!normalizedEmail) return;
+    const existing = JSON.parse(window.localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}');
+    if (existing[normalizedEmail]) {
+      window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(existing[normalizedEmail]));
+    }
+  } catch (error) {
+    console.warn('Could not read local workspace profile.', error);
+  }
+}
 
 function getAuthErrorMessage(error) {
   const message = error && typeof error.message === 'string' ? error.message.toLowerCase() : '';
@@ -341,6 +371,7 @@ function LoginForm({ onModeChange }) {
     try {
       const client = getSupabaseClient(remember);
       if (!client) {
+        restoreLocalWorkspaceProfile(values.email);
         window.location.replace('/platform.html');
         return;
       }
@@ -540,11 +571,8 @@ function SignupForm({ onModeChange }) {
     try {
       const client = getSupabaseClient(true);
       if (!client) {
-        setStatus({
-          tone: 'warning',
-          message:
-            'Account registration is disabled in demo preview mode. Configure Supabase variables in .env.local or use Sign in with the demo button.'
-        });
+        saveLocalWorkspaceProfile(values.name, values.email);
+        window.location.replace('/platform.html');
         return;
       }
       const { data, error } = await client.auth.signUp({
