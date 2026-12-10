@@ -1265,6 +1265,100 @@
     }
   }
 
+  function initFeedbackModal() {
+    const modal = document.getElementById('feedback-modal');
+    const form = document.getElementById('landing-feedback-form');
+    if (!modal || !form) return;
+
+    const STORAGE_KEY = 'terrasentinel-feedback-submissions';
+    let selectedRating = 4;
+    let lastTrigger = null;
+    const ratingButtons = Array.from(modal.querySelectorAll('[data-rating]'));
+
+    const syncRating = (rating) => {
+      selectedRating = rating;
+      ratingButtons.forEach((button) => {
+        const val = Number(button.dataset.rating);
+        const active = val === rating;
+        button.classList.toggle('is-selected', active);
+        button.classList.toggle('is-lit', val <= rating);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    };
+    syncRating(4);
+
+    ratingButtons.forEach((button) => {
+      button.addEventListener('click', () => syncRating(Number(button.dataset.rating)));
+    });
+
+    const openModal = (trigger) => {
+      lastTrigger = trigger || document.activeElement;
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu && mobileMenu.classList.contains('is-open')) {
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const firstInput = document.getElementById('landing-feedback-message');
+      window.setTimeout(() => { if (firstInput) firstInput.focus(); }, 40);
+    };
+
+    const closeModal = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    };
+
+    document.querySelectorAll('[data-open-feedback]').forEach((trigger) => {
+      trigger.addEventListener('click', () => openModal(trigger));
+    });
+    modal.querySelectorAll('[data-close-feedback]').forEach((closer) => {
+      closer.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) closeModal();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const messageEl = document.getElementById('landing-feedback-message');
+      const statusEl = document.getElementById('landing-feedback-status');
+      const message = messageEl ? messageEl.value.trim() : '';
+      if (message.length < 5) {
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.className = 'feedback-modal__status is-error';
+          statusEl.textContent = 'Please enter at least 5 characters before submitting.';
+        }
+        if (messageEl) messageEl.focus();
+        return;
+      }
+      const entry = {
+        id: `fb-${Date.now()}`,
+        rating: selectedRating,
+        category: document.getElementById('landing-feedback-category')?.value || 'General',
+        corridor: 'Landing page',
+        name: document.getElementById('landing-feedback-name')?.value.trim() || '',
+        email: document.getElementById('landing-feedback-email')?.value.trim() || '',
+        message,
+        createdAt: new Date().toISOString()
+      };
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        const next = [entry, ...(Array.isArray(existing) ? existing : [])].slice(0, 50);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+      if (messageEl) messageEl.value = '';
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.className = 'feedback-modal__status is-success';
+        statusEl.textContent = 'Thank you! Your feedback has been saved locally in this browser.';
+      }
+    });
+  }
+
   /* --------------------------------------------------------------------------
      Boot Sequence
      -------------------------------------------------------------------------- */
@@ -1296,6 +1390,7 @@
     bindCorridorControls();
     initComparisonSwitcher();
     initXaiSwitcher();
+    initFeedbackModal();
     selectCorridor('shiradi', false);
   });
 })();

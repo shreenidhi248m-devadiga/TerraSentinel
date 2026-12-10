@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TerraSentinel — Explainable Landslide Risk Intelligence for Karnataka</title>
-  <meta name="description" content="TerraSentinel is an explainable landslide-risk monitoring and environmental analytics platform concept focused on Karnataka's Western Ghats highway corridors. Understand the Risk. Protect the Journey.">
+  <meta name="description"
+    content="TerraSentinel is an explainable landslide-risk monitoring and environmental analytics platform concept focused on Karnataka's Western Ghats highway corridors. Understand the Risk. Protect the Journey.">
   <meta name="theme-color" content="#11241B">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon-0GcqIeCL.svg">
 
   <!-- Fonts: Manrope (Display), Inter (UI/Body), JetBrains Mono (Telemetry Labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
 
   <!-- Leaflet Map Stylesheet -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -25,11 +29,14 @@
         if (saved === 'dark' || (!saved && prefersDark)) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
-  <link rel="stylesheet" crossorigin href="/assets/styles-C1afDGkk.css">
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+  <script type="module" crossorigin src="/assets/main-DlRDUVh4.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BWqJ3oRZ.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -40,13 +47,17 @@
     <div class="container nav-inner">
       <a href="#top" class="brand-logo" aria-label="TerraSentinel Home">
         <svg class="brand-logo__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#0E2219" stroke="rgba(52,211,153,0.34)" stroke-width="1.2"/>
-          <path d="M18 5.2L28.5 9.6V17.4C28.5 23.8 24 28.9 18 31C12 28.9 7.5 23.8 7.5 17.4V9.6L18 5.2Z" fill="#132D21" stroke="rgba(110,231,183,0.28)" stroke-width="1.15"/>
-          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8H9.6Z" fill="#10B981" fill-opacity="0.28"/>
-          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8" stroke="#34D399" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12.2 25.4C15.2 24.4 16.5 22.1 18.6 21.8C20.5 21.5 22.1 23 24.4 21.2" stroke="#FCFBF8" stroke-width="1.55" stroke-linecap="round"/>
-          <circle cx="22.6" cy="11.2" r="1.8" fill="#34D399"/>
-          <path d="M19.8 9.2A4.4 4.4 0 0 1 25.4 9.2" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#0E2219" stroke="rgba(52,211,153,0.34)"
+            stroke-width="1.2" />
+          <path d="M18 5.2L28.5 9.6V17.4C28.5 23.8 24 28.9 18 31C12 28.9 7.5 23.8 7.5 17.4V9.6L18 5.2Z" fill="#132D21"
+            stroke="rgba(110,231,183,0.28)" stroke-width="1.15" />
+          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8H9.6Z" fill="#10B981" fill-opacity="0.28" />
+          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8" stroke="#34D399" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12.2 25.4C15.2 24.4 16.5 22.1 18.6 21.8C20.5 21.5 22.1 23 24.4 21.2" stroke="#FCFBF8"
+            stroke-width="1.55" stroke-linecap="round" />
+          <circle cx="22.6" cy="11.2" r="1.8" fill="#34D399" />
+          <path d="M19.8 9.2A4.4 4.4 0 0 1 25.4 9.2" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round" />
         </svg>
         <span class="brand-logo__text">
           <span>TerraSentinel</span>
@@ -63,41 +74,42 @@
       </nav>
 
       <div class="nav-actions">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle dark mode"
-          aria-pressed="false"
-          title="Switch light or dark theme"
-        >
-          <svg class="theme-toggle__icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"
+          title="Switch light or dark theme">
+          <svg class="theme-toggle__icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
-          <svg class="theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          <svg class="theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
           </svg>
           <span class="theme-toggle__label">Dark</span>
         </button>
         <span class="nav-divider" aria-hidden="true"></span>
         <a href="auth.html" class="btn btn--primary btn--sm">
           Log in
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
           </svg>
         </a>
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="7" x2="21" y2="7"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="17" x2="21" y2="17"/>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
           </svg>
         </button>
       </div>
@@ -115,6 +127,7 @@
     </nav>
     <div class="mobile-menu__footer">
       <a href="auth.html" class="btn btn--primary">Log in</a>
+      <button type="button" class="btn btn--secondary-dark" data-open-feedback>Share Feedback</button>
       <p style="font-size:0.8125rem;color:var(--color-sage-200);">
         TerraSentinel — Understand the Risk. Protect the Journey.
       </p>
@@ -127,25 +140,21 @@
          ====================================================================== -->
     <section class="hero" id="top" aria-labelledby="hero-headline">
       <div class="hero__media" aria-hidden="true">
-        <img
-          src="/assets/hero-western-ghats-Cu2W3vl6.jpg"
+        <img src="/assets/hero-western-ghats-Cu2W3vl6.jpg"
           alt="Misty Western Ghats mountain ridges and a wet winding highway cutting through dense rainforest in Karnataka"
-          class="hero__image"
-          width="1920"
-          height="1080"
-          fetchpriority="high"
-        >
+          class="hero__image" width="1920" height="1080" fetchpriority="high">
         <div class="hero__overlay"></div>
       </div>
 
       <!-- Subtle Topographic Contour Pattern -->
-      <svg class="hero__topo" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M-80 240C180 180 340 310 580 260C820 210 1020 80 1520 170" stroke="#8FA396" stroke-width="1"/>
-        <path d="M-80 320C210 250 380 380 620 330C860 280 1060 150 1520 240" stroke="#8FA396" stroke-width="1"/>
-        <path d="M-80 400C240 320 420 450 660 400C900 350 1100 220 1520 310" stroke="#8FA396" stroke-width="1"/>
-        <path d="M-80 480C270 390 460 520 700 470C940 420 1140 290 1520 380" stroke="#8FA396" stroke-width="1"/>
-        <path d="M-80 560C300 460 500 590 740 540C980 490 1180 360 1520 450" stroke="#8FA396" stroke-width="1"/>
-        <path d="M-80 640C330 530 540 660 780 610C1020 560 1220 430 1520 520" stroke="#8FA396" stroke-width="1"/>
+      <svg class="hero__topo" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true">
+        <path d="M-80 240C180 180 340 310 580 260C820 210 1020 80 1520 170" stroke="#8FA396" stroke-width="1" />
+        <path d="M-80 320C210 250 380 380 620 330C860 280 1060 150 1520 240" stroke="#8FA396" stroke-width="1" />
+        <path d="M-80 400C240 320 420 450 660 400C900 350 1100 220 1520 310" stroke="#8FA396" stroke-width="1" />
+        <path d="M-80 480C270 390 460 520 700 470C940 420 1140 290 1520 380" stroke="#8FA396" stroke-width="1" />
+        <path d="M-80 560C300 460 500 590 740 540C980 490 1180 360 1520 450" stroke="#8FA396" stroke-width="1" />
+        <path d="M-80 640C330 530 540 660 780 610C1020 560 1220 430 1520 520" stroke="#8FA396" stroke-width="1" />
       </svg>
 
       <div class="container hero__grid">
@@ -155,14 +164,17 @@
             See the Risk Before the Road.
           </h1>
           <p class="hero__subtitle hero-animate hero-animate--delay-2">
-            Explainable landslide-risk intelligence for Karnataka's vulnerable mountain roads. Transform environmental observations into meaningful insights for safer infrastructure decisions.
+            Explainable landslide-risk intelligence for Karnataka's vulnerable mountain roads. Transform environmental
+            observations into meaningful insights for safer infrastructure decisions.
           </p>
 
           <div class="hero__actions hero-animate hero-animate--delay-3">
             <a href="auth.html" class="btn btn--primary">
               Log in to TerraSentinel
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
             <a href="#how-it-works" class="btn btn--secondary-dark">
@@ -213,7 +225,8 @@
               <span>Illustrative Risk Distribution</span>
               <span style="font-family:var(--font-mono);font-size:0.72rem;">18 Segments</span>
             </div>
-            <div class="risk-bar" role="img" aria-label="Illustrative risk distribution: 10 Low, 5 Moderate, 3 Elevated">
+            <div class="risk-bar" role="img"
+              aria-label="Illustrative risk distribution: 10 Low, 5 Moderate, 3 Elevated">
               <div class="risk-bar__seg--low" style="width: 55.5%;"></div>
               <div class="risk-bar__seg--mod" style="width: 27.8%;"></div>
               <div class="risk-bar__seg--high" style="width: 16.7%;"></div>
@@ -269,8 +282,10 @@
               DEMO DATA
             </span>
             <div class="preview-tabs" role="group" aria-label="Select corridor preview">
-              <button type="button" class="preview-tab is-active" data-corridor="shiradi" aria-pressed="true">Shiradi Ghat</button>
-              <button type="button" class="preview-tab" data-corridor="charmadi" aria-pressed="false">Charmadi Ghat</button>
+              <button type="button" class="preview-tab is-active" data-corridor="shiradi" aria-pressed="true">Shiradi
+                Ghat</button>
+              <button type="button" class="preview-tab" data-corridor="charmadi" aria-pressed="false">Charmadi
+                Ghat</button>
               <button type="button" class="preview-tab" data-corridor="agumbe" aria-pressed="false">Agumbe</button>
             </div>
           </div>
@@ -284,7 +299,8 @@
               <span class="pane-head__sub">3 DEMO CORRIDORS</span>
             </div>
             <div class="map-stage map-stage--compact">
-              <div id="preview-map" style="width:100%;height:100%;" aria-label="Interactive regional map of Karnataka Western Ghats sample locations"></div>
+              <div id="preview-map" style="width:100%;height:100%;"
+                aria-label="Interactive regional map of Karnataka Western Ghats sample locations"></div>
             </div>
           </article>
 
@@ -296,7 +312,8 @@
                 <span class="pane-head__sub">DEMO · mm &amp; %</span>
               </div>
               <div class="chart-box chart-box--compact">
-                <canvas id="rainfall-trend-chart" aria-label="Sample 7-day rainfall and soil saturation combo chart"></canvas>
+                <canvas id="rainfall-trend-chart"
+                  aria-label="Sample 7-day rainfall and soil saturation combo chart"></canvas>
               </div>
             </div>
 
@@ -305,7 +322,8 @@
                 <h3 class="pane-head__title">Risk Distribution</h3>
                 <span class="pane-head__sub">18 SEGMENTS (DEMO)</span>
               </div>
-              <div class="risk-bar risk-bar--lg" role="img" aria-label="Illustrative segment distribution: 10 Low, 5 Moderate, 3 Elevated">
+              <div class="risk-bar risk-bar--lg" role="img"
+                aria-label="Illustrative segment distribution: 10 Low, 5 Moderate, 3 Elevated">
                 <div class="risk-bar__seg--low" style="width: 55.5%;"></div>
                 <div class="risk-bar__seg--mod" style="width: 27.8%;"></div>
                 <div class="risk-bar__seg--high" style="width: 16.7%;"></div>
@@ -399,13 +417,9 @@
     <section class="section section--elevated" id="mission" aria-labelledby="mission-title">
       <div class="container mission-grid">
         <div class="mission-media" data-reveal>
-          <img
-            src="/assets/mission-ghat-terrain-BOvrKhxZ.jpg"
+          <img src="/assets/mission-ghat-terrain-BOvrKhxZ.jpg"
             alt="Steep wet rock-cut hillside covered in moss and ferns beside a winding mountain road in Karnataka's Western Ghats"
-            loading="lazy"
-            width="1200"
-            height="1500"
-          >
+            loading="lazy" width="1200" height="1500">
           <span class="mission-media__tag">KARNATAKA · WESTERN GHATS</span>
           <div class="mission-media__caption">
             <span class="mission-media__title">Western Ghats Escarpment</span>
@@ -419,7 +433,9 @@
             Mountain Roads Need More Than Weather Reports.
           </h2>
           <p class="section-subtitle">
-            Landslide susceptibility across Karnataka's ghat highways rarely stems from rainfall alone. Meaningful risk assessment requires combining multi-day precipitation, terrain geometry, subsurface soil saturation, documented historical slides, and observed ground movement.
+            Landslide susceptibility across Karnataka's ghat highways rarely stems from rainfall alone. Meaningful risk
+            assessment requires combining multi-day precipitation, terrain geometry, subsurface soil saturation,
+            documented historical slides, and observed ground movement.
           </p>
 
           <ol class="challenge-list">
@@ -428,7 +444,8 @@
               <div>
                 <h3 class="challenge-item__title">Changing environmental conditions</h3>
                 <p class="challenge-item__desc">
-                  Intense orographic monsoon bursts can rapidly shift soil pore-water pressure and surface runoff across cut-slope corridors.
+                  Intense orographic monsoon bursts can rapidly shift soil pore-water pressure and surface runoff across
+                  cut-slope corridors.
                 </p>
               </div>
             </li>
@@ -437,7 +454,8 @@
               <div>
                 <h3 class="challenge-item__title">Fragmented risk information</h3>
                 <p class="challenge-item__desc">
-                  Meteorological records, slope inventories, and past incident logs often live in separate silos rather than unified corridor views.
+                  Meteorological records, slope inventories, and past incident logs often live in separate silos rather
+                  than unified corridor views.
                 </p>
               </div>
             </li>
@@ -446,18 +464,22 @@
               <div>
                 <h3 class="challenge-item__title">Limited visibility into why a model produces a result</h3>
                 <p class="challenge-item__desc">
-                  Infrastructure teams need transparent evidence behind a risk score—not opaque classifications without context or limitations.
+                  Infrastructure teams need transparent evidence behind a risk score—not opaque classifications without
+                  context or limitations.
                 </p>
               </div>
             </li>
           </ol>
 
           <div class="demo-notice">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
             <div>
-              <strong>Decision-Support Concept:</strong> TerraSentinel is designed as an analytical decision-support framework for domain experts and researchers—not a replacement for official advisories from disaster management or meteorological authorities.
+              <strong>Decision-Support Concept:</strong> TerraSentinel is designed as an analytical decision-support
+              framework for domain experts and researchers—not a replacement for official advisories from disaster
+              management or meteorological authorities.
             </div>
           </div>
         </div>
@@ -473,58 +495,71 @@
           <div class="eyebrow">Core Capabilities</div>
           <h2 class="section-title" id="capabilities-title">Structured Intelligence for Mountain Infrastructure</h2>
           <p class="section-subtitle">
-            Purpose-built analytical modules designed to help road safety engineers, researchers, and environmental teams organize complex terrain signals.
+            Purpose-built analytical modules designed to help road safety engineers, researchers, and environmental
+            teams organize complex terrain signals.
           </p>
         </div>
 
         <div class="capabilities-grid">
           <article class="capability-card" data-reveal>
             <div class="capability-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
-                <line x1="9" y1="3" x2="9" y2="18"/>
-                <line x1="15" y1="6" x2="15" y2="21"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                <line x1="9" y1="3" x2="9" y2="18" />
+                <line x1="15" y1="6" x2="15" y2="21" />
               </svg>
             </div>
             <h3 class="capability-card__title">Regional Risk Mapping</h3>
             <p class="capability-card__desc">
-              Explore monitored locations through an interactive geographic interface tailored to Karnataka's ghat passes.
+              Explore monitored locations through an interactive geographic interface tailored to Karnataka's ghat
+              passes.
             </p>
           </article>
 
           <article class="capability-card" data-reveal>
             <div class="capability-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
-                <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
-                <line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/>
-                <line x1="18" y1="16" x2="22" y2="16"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="2" y1="14" x2="6" y2="14" />
+                <line x1="10" y1="8" x2="14" y2="8" />
+                <line x1="18" y1="16" x2="22" y2="16" />
               </svg>
             </div>
             <h3 class="capability-card__title">Explainable AI</h3>
             <p class="capability-card__desc">
-              Understand which input factors influenced a model's risk classification alongside clear confidence boundaries.
+              Understand which input factors influenced a model's risk classification alongside clear confidence
+              boundaries.
             </p>
           </article>
 
           <article class="capability-card" data-reveal>
             <div class="capability-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
               </svg>
             </div>
             <h3 class="capability-card__title">Environmental Analytics</h3>
             <p class="capability-card__desc">
-              Explore rainfall observations, historical trends, and regional comparisons across distinct elevation zones.
+              Explore rainfall observations, historical trends, and regional comparisons across distinct elevation
+              zones.
             </p>
           </article>
 
           <article class="capability-card" data-reveal>
             <div class="capability-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
             </div>
             <h3 class="capability-card__title">Intelligent Alert Management</h3>
@@ -535,9 +570,10 @@
 
           <article class="capability-card" data-reveal>
             <div class="capability-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <polyline points="12 7 12 12 15.5 14"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
               </svg>
             </div>
             <h3 class="capability-card__title">Historical Insights</h3>
@@ -548,9 +584,10 @@
 
           <article class="capability-card" data-reveal>
             <div class="capability-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 11l3 3L22 4"/>
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
               </svg>
             </div>
             <h3 class="capability-card__title">Decision Support</h3>
@@ -571,7 +608,8 @@
           <div class="eyebrow">How It Works</div>
           <h2 class="section-title" id="how-title">From Environmental Observations to Human-Readable Evidence</h2>
           <p class="section-subtitle">
-            A transparent four-stage workflow that preserves traceability between raw environmental inputs and the final expert review.
+            A transparent four-stage workflow that preserves traceability between raw environmental inputs and the final
+            expert review.
           </p>
         </div>
 
@@ -627,10 +665,12 @@
         <div class="coverage-grid">
           <div class="coverage-map-card" data-reveal>
             <div class="map-stage map-stage--coverage">
-              <div id="coverage-map" style="width:100%;height:100%;" aria-label="Interactive Western Ghats regional coverage map"></div>
+              <div id="coverage-map" style="width:100%;height:100%;"
+                aria-label="Interactive Western Ghats regional coverage map"></div>
               <div class="map-overlay-tag">ILLUSTRATIVE COVERAGE · NOT LIVE TELEMETRY</div>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--color-charcoal-500);padding-inline:0.15rem;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--color-charcoal-500);padding-inline:0.15rem;">
               <span>Click any marker to preview corridor details</span>
               <span style="font-family:var(--font-mono);">12.8°N – 13.5°N</span>
             </div>
@@ -668,15 +708,18 @@
               <div class="corridor-detail-panel__head">
                 <div>
                   <h3 id="coverage-detail-title" style="font-size:1.1rem;">Shiradi Ghat</h3>
-                  <p id="coverage-detail-route" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--color-emerald-700);margin-top:0.15rem;">
+                  <p id="coverage-detail-route"
+                    style="font-family:var(--font-mono);font-size:0.76rem;color:var(--color-emerald-700);margin-top:0.15rem;">
                     NH-75 · Sakleshpur – Gundya
                   </p>
                 </div>
                 <span id="coverage-detail-pill" class="status-pill status-pill--elevated">Elevated (Demo)</span>
               </div>
 
-              <p id="coverage-detail-summary" style="font-size:0.86rem;color:var(--color-charcoal-700);line-height:1.5;">
-                Steep weathered basalt and lateritic slopes along the Bengaluru–Mangaluru freight corridor, characterized by intense monsoon orographic rainfall and engineered cut-slopes.
+              <p id="coverage-detail-summary"
+                style="font-size:0.86rem;color:var(--color-charcoal-700);line-height:1.5;">
+                Steep weathered basalt and lateritic slopes along the Bengaluru–Mangaluru freight corridor,
+                characterized by intense monsoon orographic rainfall and engineered cut-slopes.
               </p>
 
               <div class="corridor-detail-specs">
@@ -714,8 +757,10 @@
               </p>
             </div>
             <div class="xai-scenario-tabs" role="group" aria-label="Select comparison metric">
-              <button type="button" class="comparison-tab is-active" data-metric="rainfall" aria-pressed="true">Rainfall (mm/24h)</button>
-              <button type="button" class="comparison-tab" data-metric="saturation" aria-pressed="false">Soil Saturation (%)</button>
+              <button type="button" class="comparison-tab is-active" data-metric="rainfall" aria-pressed="true">Rainfall
+                (mm/24h)</button>
+              <button type="button" class="comparison-tab" data-metric="saturation" aria-pressed="false">Soil Saturation
+                (%)</button>
             </div>
           </div>
 
@@ -742,7 +787,8 @@
           </div>
 
           <div class="chart-box chart-box--comparison">
-            <canvas id="corridor-comparison-chart" aria-label="Multi-corridor 7-day rainfall and saturation comparison graph"></canvas>
+            <canvas id="corridor-comparison-chart"
+              aria-label="Multi-corridor 7-day rainfall and saturation comparison graph"></canvas>
           </div>
         </div>
       </div>
@@ -759,7 +805,9 @@
             Every Prediction Should Have an Explanation.
           </h2>
           <p class="section-subtitle">
-            When reviewing mountain road safety, a risk score alone is not actionable. TerraSentinel pairs every illustrative classification with relative feature contributions so analysts can inspect what drove the output and validate it against field judgment.
+            When reviewing mountain road safety, a risk score alone is not actionable. TerraSentinel pairs every
+            illustrative classification with relative feature contributions so analysts can inspect what drove the
+            output and validate it against field judgment.
           </p>
 
           <div class="xai-factors">
@@ -812,13 +860,16 @@
               <h3 style="font-size:1.1rem;">Feature Contribution Breakdown</h3>
             </div>
             <div class="xai-scenario-tabs" role="group" aria-label="Select illustrative explanation scenario">
-              <button type="button" class="xai-scenario-btn is-active" data-scenario="shiradi" aria-pressed="true">Shiradi</button>
-              <button type="button" class="xai-scenario-btn" data-scenario="charmadi" aria-pressed="false">Charmadi</button>
+              <button type="button" class="xai-scenario-btn is-active" data-scenario="shiradi"
+                aria-pressed="true">Shiradi</button>
+              <button type="button" class="xai-scenario-btn" data-scenario="charmadi"
+                aria-pressed="false">Charmadi</button>
               <button type="button" class="xai-scenario-btn" data-scenario="agumbe" aria-pressed="false">Agumbe</button>
             </div>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;gap:0.75rem;flex-wrap:wrap;">
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;gap:0.75rem;flex-wrap:wrap;">
             <span style="font-size:0.85rem;color:var(--color-charcoal-500);">Selected Illustrative Case:</span>
             <span id="xai-scenario-pill" class="status-pill status-pill--elevated">Shiradi Ghat · Elevated (Demo)</span>
           </div>
@@ -827,14 +878,18 @@
             <canvas id="xai-contribution-chart" aria-label="Illustrative feature contribution bar chart"></canvas>
           </div>
 
-          <p id="xai-scenario-desc" style="font-size:0.875rem;color:var(--color-charcoal-700);margin-top:1rem;line-height:1.55;">
-            Illustrative high-saturation example: cumulative 72h rainfall and elevated soil moisture weigh most heavily alongside steep cut-slope geometry. Not a live forecast.
+          <p id="xai-scenario-desc"
+            style="font-size:0.875rem;color:var(--color-charcoal-700);margin-top:1rem;line-height:1.55;">
+            Illustrative high-saturation example: cumulative 72h rainfall and elevated soil moisture weigh most heavily
+            alongside steep cut-slope geometry. Not a live forecast.
           </p>
 
           <div class="xai-limitations">
             <div class="xai-limitations__title">Model Limitations &amp; Interpretability Scope</div>
             <p class="xai-limitations__text">
-              Feature weights shown here are illustrative examples demonstrating model explainability. Statistical feature attributions highlight correlation within available inputs—they do not prove physical causation, account for unmeasured localized slope works, or substitute for geotechnical field inspection.
+              Feature weights shown here are illustrative examples demonstrating model explainability. Statistical
+              feature attributions highlight correlation within available inputs—they do not prove physical causation,
+              account for unmeasured localized slope works, or substitute for geotechnical field inspection.
             </p>
           </div>
         </div>
@@ -845,11 +900,12 @@
          Final Call to Action
          ====================================================================== -->
     <section class="cta-section" aria-labelledby="cta-title">
-      <svg class="cta-section__topo" viewBox="0 0 1440 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M-100 120C220 40 460 220 760 150C1060 80 1240 20 1540 110" stroke="#8FA396" stroke-width="1.2"/>
-        <path d="M-100 210C220 130 460 310 760 240C1060 170 1240 110 1540 200" stroke="#8FA396" stroke-width="1.2"/>
-        <path d="M-100 300C220 220 460 400 760 330C1060 260 1240 200 1540 290" stroke="#8FA396" stroke-width="1.2"/>
-        <path d="M-100 390C220 310 460 490 760 420C1060 350 1240 290 1540 380" stroke="#8FA396" stroke-width="1.2"/>
+      <svg class="cta-section__topo" viewBox="0 0 1440 500" fill="none" preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true">
+        <path d="M-100 120C220 40 460 220 760 150C1060 80 1240 20 1540 110" stroke="#8FA396" stroke-width="1.2" />
+        <path d="M-100 210C220 130 460 310 760 240C1060 170 1240 110 1540 200" stroke="#8FA396" stroke-width="1.2" />
+        <path d="M-100 300C220 220 460 400 760 330C1060 260 1240 200 1540 290" stroke="#8FA396" stroke-width="1.2" />
+        <path d="M-100 390C220 310 460 490 760 420C1060 350 1240 290 1540 380" stroke="#8FA396" stroke-width="1.2" />
       </svg>
 
       <div class="container cta-section__inner" data-reveal>
@@ -858,18 +914,24 @@
           Build a Clearer Picture of Landslide Risk.
         </h2>
         <p class="cta-section__subtitle">
-          Explore an emerging approach to regional environmental intelligence, explainable predictions, and safer infrastructure planning.
+          Explore an emerging approach to regional environmental intelligence, explainable predictions, and safer
+          infrastructure planning.
         </p>
         <div class="cta-section__actions">
           <a href="auth.html" class="btn btn--primary">
             Log in to Workspace
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
             </svg>
           </a>
           <a href="#preview" class="btn btn--secondary-dark">
             Review Demo Console
           </a>
+          <button type="button" class="btn btn--secondary-dark" data-open-feedback>
+            Share Feedback
+          </button>
         </div>
       </div>
     </section>
@@ -884,13 +946,17 @@
         <div>
           <a href="#top" class="brand-logo" aria-label="TerraSentinel">
             <svg class="brand-logo__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#0E2219" stroke="rgba(52,211,153,0.34)" stroke-width="1.2"/>
-              <path d="M18 5.2L28.5 9.6V17.4C28.5 23.8 24 28.9 18 31C12 28.9 7.5 23.8 7.5 17.4V9.6L18 5.2Z" fill="#132D21" stroke="rgba(110,231,183,0.28)" stroke-width="1.15"/>
-              <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8H9.6Z" fill="#10B981" fill-opacity="0.28"/>
-              <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8" stroke="#34D399" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M12.2 25.4C15.2 24.4 16.5 22.1 18.6 21.8C20.5 21.5 22.1 23 24.4 21.2" stroke="#FCFBF8" stroke-width="1.55" stroke-linecap="round"/>
-              <circle cx="22.6" cy="11.2" r="1.8" fill="#34D399"/>
-              <path d="M19.8 9.2A4.4 4.4 0 0 1 25.4 9.2" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round"/>
+              <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#0E2219" stroke="rgba(52,211,153,0.34)"
+                stroke-width="1.2" />
+              <path d="M18 5.2L28.5 9.6V17.4C28.5 23.8 24 28.9 18 31C12 28.9 7.5 23.8 7.5 17.4V9.6L18 5.2Z"
+                fill="#132D21" stroke="rgba(110,231,183,0.28)" stroke-width="1.15" />
+              <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8H9.6Z" fill="#10B981" fill-opacity="0.28" />
+              <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8" stroke="#34D399" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12.2 25.4C15.2 24.4 16.5 22.1 18.6 21.8C20.5 21.5 22.1 23 24.4 21.2" stroke="#FCFBF8"
+                stroke-width="1.55" stroke-linecap="round" />
+              <circle cx="22.6" cy="11.2" r="1.8" fill="#34D399" />
+              <path d="M19.8 9.2A4.4 4.4 0 0 1 25.4 9.2" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round" />
             </svg>
             <span class="brand-logo__text">
               <span>TerraSentinel</span>
@@ -898,7 +964,8 @@
             </span>
           </a>
           <p class="footer-brand__desc">
-            Explainable landslide-risk intelligence and environmental analytics concept focused on Karnataka's Western Ghats highway corridors.
+            Explainable landslide-risk intelligence and environmental analytics concept focused on Karnataka's Western
+            Ghats highway corridors.
           </p>
         </div>
 
@@ -937,13 +1004,16 @@
             <li><a href="platform.html">Platform Workspace</a></li>
             <li><a href="#mission">Decision-Support Scope</a></li>
             <li><a href="#explainable-ai">Model Limitations</a></li>
+            <li><button type="button" class="footer-link-btn" data-open-feedback>Share Feedback</button></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 TerraSentinel. Decision-support concept for Karnataka Western Ghats research and demonstration.</span>
+        <span>&copy; 2026 TerraSentinel. Decision-support concept for Karnataka Western Ghats research and
+          demonstration.</span>
         <div class="footer-bottom__legal">
+          <button type="button" class="footer-link-btn" data-open-feedback>Feedback</button>
           <a href="platform.html">Platform Demo</a>
           <a href="#mission">Concept Scope</a>
         </div>
@@ -951,11 +1021,65 @@
     </div>
   </footer>
 
+  <!-- Accessible Feedback Modal -->
+  <div class="feedback-modal" id="feedback-modal" role="dialog" aria-modal="true"
+    aria-labelledby="landing-feedback-title" hidden>
+    <div class="feedback-modal__backdrop" data-close-feedback></div>
+    <div class="feedback-modal__dialog">
+      <div class="feedback-modal__head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.35rem;">Share Feedback</span>
+          <h2 id="landing-feedback-title">Help Improve TerraSentinel</h2>
+        </div>
+        <button type="button" class="feedback-modal__close" data-close-feedback aria-label="Close feedback dialog">×</button>
+      </div>
+      <form id="landing-feedback-form" class="feedback-modal__form" novalidate>
+        <div class="feedback-modal__rating">
+          <span class="feedback-modal__label">Overall experience</span>
+          <div class="feedback-modal__stars" id="landing-feedback-rating" role="group" aria-label="Rate from 1 to 5">
+            <button type="button" class="feedback-star-btn" data-rating="1" aria-pressed="false">★ <span>1</span></button>
+            <button type="button" class="feedback-star-btn" data-rating="2" aria-pressed="false">★ <span>2</span></button>
+            <button type="button" class="feedback-star-btn" data-rating="3" aria-pressed="false">★ <span>3</span></button>
+            <button type="button" class="feedback-star-btn is-selected" data-rating="4" aria-pressed="true">★ <span>4</span></button>
+            <button type="button" class="feedback-star-btn" data-rating="5" aria-pressed="false">★ <span>5</span></button>
+          </div>
+        </div>
+        <div class="feedback-modal__row">
+          <label>Category
+            <select id="landing-feedback-category">
+              <option value="UI &amp; Usability">UI &amp; Usability</option>
+              <option value="Risk Map &amp; Corridors">Risk Map &amp; Corridors</option>
+              <option value="Explainable AI">Explainable AI</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Feature Request">Feature Request</option>
+            </select>
+          </label>
+          <label>Your name (optional)
+            <input id="landing-feedback-name" type="text" placeholder="Your name">
+          </label>
+        </div>
+        <label>Email (optional)
+          <input id="landing-feedback-email" type="email" placeholder="you@organization.org">
+        </label>
+        <label>Feedback comments
+          <textarea id="landing-feedback-message" rows="4" required minlength="5"
+            placeholder="Share thoughts on clarity, visual design, or suggestions for Karnataka corridor workflows..."></textarea>
+        </label>
+        <p id="landing-feedback-status" class="feedback-modal__status" role="status" hidden></p>
+        <div class="feedback-modal__actions">
+          <button type="button" class="btn btn--outline btn--sm" data-close-feedback>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Submit feedback →</button>
+        </div>
+        <p class="feedback-modal__note">Saved locally in this browser and visible under Workspace → Feedback.</p>
+      </form>
+    </div>
+  </div>
+
   <!-- External Visualization Libraries -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 
   <!-- Application Script -->
-  <script src="assets/js/main.js"></script>
 </body>
+
 </html>

@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Operations Workspace — TerraSentinel</title>
-  <meta name="description" content="TerraSentinel terrain intelligence demonstration workspace for Karnataka's Western Ghats.">
+  <meta name="description"
+    content="TerraSentinel terrain intelligence demonstration workspace for Karnataka's Western Ghats.">
   <meta name="theme-color" content="#11241B">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/workspace.css">
@@ -27,30 +31,31 @@
     })();
   </script>
 </head>
+
 <body class="workspace-body">
   <a class="skip-link" href="#main-content">Skip to workspace content</a>
 
   <header class="site-header site-header--solid workspace-header" id="site-header">
     <div class="workspace-header__inner">
-      <button
-        class="workspace-menu-toggle"
-        id="workspace-menu-toggle"
-        type="button"
-        aria-label="Toggle workspace navigation"
-        aria-expanded="false"
-        aria-controls="workspace-sidebar"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <button class="workspace-menu-toggle" id="workspace-menu-toggle" type="button"
+        aria-label="Toggle workspace navigation" aria-expanded="false" aria-controls="workspace-sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
       </button>
       <a href="index.html" class="brand-logo workspace-brand" aria-label="TerraSentinel landing page">
         <svg class="brand-logo__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#0E2219" stroke="rgba(52,211,153,0.34)" stroke-width="1.2"/>
-          <path d="M18 5.2L28.5 9.6V17.4C28.5 23.8 24 28.9 18 31C12 28.9 7.5 23.8 7.5 17.4V9.6L18 5.2Z" fill="#132D21" stroke="rgba(110,231,183,0.28)" stroke-width="1.15"/>
-          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8H9.6Z" fill="#10B981" fill-opacity="0.28"/>
-          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8" stroke="#34D399" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12.2 25.4C15.2 24.4 16.5 22.1 18.6 21.8C20.5 21.5 22.1 23 24.4 21.2" stroke="#FCFBF8" stroke-width="1.55" stroke-linecap="round"/>
-          <circle cx="22.6" cy="11.2" r="1.8" fill="#34D399"/>
-          <path d="M19.8 9.2A4.4 4.4 0 0 1 25.4 9.2" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="#0E2219" stroke="rgba(52,211,153,0.34)"
+            stroke-width="1.2" />
+          <path d="M18 5.2L28.5 9.6V17.4C28.5 23.8 24 28.9 18 31C12 28.9 7.5 23.8 7.5 17.4V9.6L18 5.2Z" fill="#132D21"
+            stroke="rgba(110,231,183,0.28)" stroke-width="1.15" />
+          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8H9.6Z" fill="#10B981" fill-opacity="0.28" />
+          <path d="M9.6 22.8L15.4 13.8L19.6 19.6L22.6 15.6L26.4 22.8" stroke="#34D399" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12.2 25.4C15.2 24.4 16.5 22.1 18.6 21.8C20.5 21.5 22.1 23 24.4 21.2" stroke="#FCFBF8"
+            stroke-width="1.55" stroke-linecap="round" />
+          <circle cx="22.6" cy="11.2" r="1.8" fill="#34D399" />
+          <path d="M19.8 9.2A4.4 4.4 0 0 1 25.4 9.2" stroke="#6EE7B7" stroke-width="1.2" stroke-linecap="round" />
         </svg>
         <span class="brand-logo__text">
           <span>TerraSentinel</span>
@@ -60,16 +65,25 @@
 
       <div class="workspace-breadcrumb" aria-label="Breadcrumb">
         <span>Workspace</span>
-        <svg class="workspace-breadcrumb__sep" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+        <svg class="workspace-breadcrumb__sep" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m6 4 4 4-4 4" />
+        </svg>
         <strong id="workspace-current-page">Dashboard</strong>
       </div>
 
       <div class="workspace-header__actions">
         <details class="workspace-shortcuts">
           <summary aria-label="Open workspace options" title="Open workspace options">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
             <span class="workspace-shortcuts__label">Workspace tools</span>
-            <svg class="workspace-shortcuts__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            <svg class="workspace-shortcuts__chevron" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
           </summary>
           <div class="workspace-shortcuts__menu">
             <span>Quick navigation</span>
@@ -79,32 +93,34 @@
             <a href="#analytics" data-workspace-link="analytics">Analytics</a>
             <a href="#reports" data-workspace-link="reports">Reports</a>
             <a href="#settings" data-workspace-link="settings">Settings</a>
+            <a href="#feedback" data-workspace-link="feedback">Feedback</a>
           </div>
         </details>
-        <a
-          class="workspace-header-tool workspace-header-tool--alerts"
-          id="workspace-alerts-link"
-          href="#alerts"
-          data-workspace-link="alerts"
-          aria-label="Open alerts, 3 open sample alerts"
-          title="Open sample alerts"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <a class="workspace-header-tool workspace-header-tool--alerts" id="workspace-alerts-link" href="#alerts"
+          data-workspace-link="alerts" aria-label="Open alerts, 3 open sample alerts" title="Open sample alerts">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+            <path d="M10 21h4" />
+          </svg>
           <span class="workspace-header-tool__count" id="workspace-alert-count" aria-hidden="true">3</span>
         </a>
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle dark mode"
-          aria-pressed="false"
-          title="Switch light or dark theme"
-        >
-          <svg class="theme-toggle__icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"
+          title="Switch light or dark theme">
+          <svg class="theme-toggle__icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
-          <svg class="theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41-1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          <svg class="theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41-1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
           </svg>
           <span class="theme-toggle__label">Dark</span>
         </button>
@@ -113,7 +129,9 @@
           <summary aria-label="Open profile menu">
             <span class="workspace-profile__avatar">DA</span>
             <span class="workspace-profile__name">Demo analyst</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
           </summary>
           <div class="workspace-profile__menu">
             <span>Workspace profile</span>
@@ -129,42 +147,85 @@
     <aside class="workspace-sidebar" id="workspace-sidebar" aria-label="Workspace navigation">
       <div class="workspace-sidebar__heading">
         <span>Workspace</span>
-        <button type="button" class="workspace-collapse-toggle" id="workspace-collapse-toggle" aria-label="Collapse sidebar" title="Collapse sidebar">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
+        <button type="button" class="workspace-collapse-toggle" id="workspace-collapse-toggle"
+          aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m12 4-6 6 6 6" />
+          </svg>
         </button>
       </div>
       <nav class="workspace-nav" aria-label="Main workspace">
         <a href="#dashboard" data-workspace-link="dashboard" class="is-active" aria-current="page">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg><span>Dashboard</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+            <rect x="13" y="3" width="8" height="5" rx="1.5" />
+            <rect x="13" y="10" width="8" height="11" rx="1.5" />
+            <rect x="3" y="13" width="8" height="8" rx="1.5" />
+          </svg><span>Dashboard</span>
         </a>
         <a href="#map" data-workspace-link="map">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/><circle cx="12" cy="9" r="1.6"/></svg><span>Live Risk Map</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" />
+            <path d="M9 3v15M15 6v15" />
+            <circle cx="12" cy="9" r="1.6" />
+          </svg><span>Live Risk Map</span>
         </a>
         <a href="#prediction" data-workspace-link="prediction">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="7"/><path d="m9.5 12 1.7 1.7 3.6-4"/></svg><span>AI Prediction</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3" />
+            <circle cx="12" cy="12" r="7" />
+            <path d="m9.5 12 1.7 1.7 3.6-4" />
+          </svg><span>AI Prediction</span>
         </a>
         <a href="#analytics" data-workspace-link="analytics">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><circle cx="7" cy="15" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="20" cy="6" r="1"/></svg><span>Analytics</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19V5m0 14h17" />
+            <path d="m7 15 4-4 3 2 6-7" />
+            <circle cx="7" cy="15" r="1" />
+            <circle cx="11" cy="11" r="1" />
+            <circle cx="14" cy="13" r="1" />
+            <circle cx="20" cy="6" r="1" />
+          </svg><span>Analytics</span>
         </a>
         <a href="#alerts" data-workspace-link="alerts">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span>Alerts</span><span class="workspace-nav__count" id="sidebar-alert-count">3</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+            <path d="M10 21h4" />
+          </svg><span>Alerts</span><span class="workspace-nav__count" id="sidebar-alert-count">3</span>
         </a>
         <a href="#history" data-workspace-link="history">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4z"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8 14h3m-3 3h7"/></svg><span>Historical Data</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16v16H4z" />
+            <path d="M8 3v4m8-4v4M4 10h16" />
+            <path d="M8 14h3m-3 3h7" />
+          </svg><span>Historical Data</span>
         </a>
         <a href="#reports" data-workspace-link="reports">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5m-9 4h5m-5 4h5m-5 4h3"/></svg><span>Reports</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3h9l4 4v14H6z" />
+            <path d="M14 3v5h5m-9 4h5m-5 4h5m-5 4h3" />
+          </svg><span>Reports</span>
         </a>
         <a href="#settings" data-workspace-link="settings">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" />
+          </svg><span>Settings</span>
+        </a>
+        <a href="#feedback" data-workspace-link="feedback">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <path d="M8 9h8M8 13h5" />
+          </svg><span>Feedback</span>
         </a>
       </nav>
       <div class="workspace-sidebar__footer">
         <button type="button" class="workspace-logout-btn" data-action="sign-out" aria-label="Log out">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            <polyline points="16 17 21 12 16 7"/>
-            <line x1="21" y1="12" x2="9" y2="12"/>
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
           </svg>
           <span>Log out</span>
         </button>
@@ -174,13 +235,15 @@
 
     <div class="workspace-content">
       <main class="workspace-main" id="main-content">
-        <section class="workspace-page platform-dashboard is-visible" id="page-dashboard" data-workspace-page="dashboard" aria-labelledby="dashboard-title">
+        <section class="workspace-page platform-dashboard is-visible" id="page-dashboard"
+          data-workspace-page="dashboard" aria-labelledby="dashboard-title">
           <div class="container platform-dashboard__inner">
             <div class="platform-dashboard__header">
               <div>
                 <div class="eyebrow workspace-eyebrow">Operations overview</div>
                 <h1 class="section-title" id="dashboard-title">Western Ghats workspace</h1>
-                <p class="workspace-page-subtitle">A regional summary of sample terrain observations and review activity.</p>
+                <p class="workspace-page-subtitle">A regional summary of sample terrain observations and review
+                  activity.</p>
               </div>
               <div class="platform-status">
                 <span class="demo-badge demo-badge--amber">ILLUSTRATIVE SAMPLE</span>
@@ -189,9 +252,12 @@
             </div>
 
             <div class="platform-corridor-tabs" role="group" aria-label="Select sample corridor">
-              <button type="button" class="platform-corridor-btn is-active" data-corridor="shiradi" aria-pressed="true">Shiradi Ghat</button>
-              <button type="button" class="platform-corridor-btn" data-corridor="charmadi" aria-pressed="false">Charmadi Ghat</button>
-              <button type="button" class="platform-corridor-btn" data-corridor="agumbe" aria-pressed="false">Agumbe</button>
+              <button type="button" class="platform-corridor-btn is-active" data-corridor="shiradi"
+                aria-pressed="true">Shiradi Ghat</button>
+              <button type="button" class="platform-corridor-btn" data-corridor="charmadi" aria-pressed="false">Charmadi
+                Ghat</button>
+              <button type="button" class="platform-corridor-btn" data-corridor="agumbe"
+                aria-pressed="false">Agumbe</button>
             </div>
 
             <section class="platform-kpis workspace-kpis" aria-label="Sample corridor summary">
@@ -225,44 +291,104 @@
             <div class="platform-grid workspace-dashboard-grid">
               <article class="platform-card platform-card--map">
                 <div class="pane-head pane-head--compact">
-                  <div><h2 class="pane-head__title">Regional risk overview</h2><span class="pane-head__sub">KARNATAKA WESTERN GHATS · DEMO MAP</span></div>
+                  <div>
+                    <h2 class="pane-head__title">Regional risk overview</h2><span class="pane-head__sub">KARNATAKA
+                      WESTERN GHATS · DEMO MAP</span>
+                  </div>
                   <a class="workspace-text-link" href="#map" data-workspace-link="map">Open map →</a>
                 </div>
                 <div class="platform-map workspace-dashboard-map">
-                  <div id="preview-map" style="width:100%;height:100%;" aria-label="Illustrative map of sample Western Ghats corridor locations"></div>
+                  <div id="preview-map" style="width:100%;height:100%;"
+                    aria-label="Illustrative map of sample Western Ghats corridor locations"></div>
                 </div>
-                <div class="workspace-map-legend"><span><i class="risk-dot risk-dot--low"></i>Low</span><span><i class="risk-dot risk-dot--moderate"></i>Moderate</span><span><i class="risk-dot risk-dot--elevated"></i>Elevated</span><span class="workspace-muted">Sample markers</span></div>
+                <div class="workspace-map-legend"><span><i class="risk-dot risk-dot--low"></i>Low</span><span><i
+                      class="risk-dot risk-dot--moderate"></i>Moderate</span><span><i
+                      class="risk-dot risk-dot--elevated"></i>Elevated</span><span class="workspace-muted">Sample
+                    markers</span></div>
               </article>
 
               <article class="platform-card">
-                <div class="pane-head pane-head--compact"><div><h2 class="pane-head__title">Sample rainfall trend</h2><span class="pane-head__sub">7-DAY ILLUSTRATIVE SERIES</span></div></div>
-                <div class="platform-chart workspace-chart"><canvas id="rainfall-trend-chart" aria-label="Illustrative rainfall and soil saturation trend"></canvas></div>
+                <div class="pane-head pane-head--compact">
+                  <div>
+                    <h2 class="pane-head__title">Sample rainfall trend</h2><span class="pane-head__sub">7-DAY
+                      ILLUSTRATIVE SERIES</span>
+                  </div>
+                </div>
+                <div class="platform-chart workspace-chart"><canvas id="rainfall-trend-chart"
+                    aria-label="Illustrative rainfall and soil saturation trend"></canvas></div>
               </article>
 
               <article class="platform-card">
-                <div class="pane-head pane-head--compact"><div><h2 class="pane-head__title">Risk distribution</h2><span class="pane-head__sub">SAMPLE LOCATIONS</span></div></div>
-                <div class="platform-chart workspace-chart workspace-chart--compact"><canvas id="risk-distribution-chart" aria-label="Distribution of illustrative risk categories"></canvas></div>
+                <div class="pane-head pane-head--compact">
+                  <div>
+                    <h2 class="pane-head__title">Risk distribution</h2><span class="pane-head__sub">SAMPLE
+                      LOCATIONS</span>
+                  </div>
+                </div>
+                <div class="platform-chart workspace-chart workspace-chart--compact"><canvas
+                    id="risk-distribution-chart" aria-label="Distribution of illustrative risk categories"></canvas>
+                </div>
               </article>
 
               <article class="platform-card platform-card--alerts">
-                <div class="pane-head pane-head--compact"><div><h2 class="pane-head__title">Recent simulated alerts</h2><span class="pane-head__sub">NOT OFFICIAL WARNINGS</span></div><a class="workspace-text-link" href="#alerts" data-workspace-link="alerts">Manage alerts →</a></div>
+                <div class="pane-head pane-head--compact">
+                  <div>
+                    <h2 class="pane-head__title">Recent simulated alerts</h2><span class="pane-head__sub">NOT OFFICIAL
+                      WARNINGS</span>
+                  </div><a class="workspace-text-link" href="#alerts" data-workspace-link="alerts">Manage alerts →</a>
+                </div>
                 <div id="dashboard-alert-preview" class="workspace-alert-preview"></div>
               </article>
 
               <article class="platform-card platform-card--observations">
-                <div class="pane-head pane-head--compact"><div><h2 class="pane-head__title">Corridor observations</h2><span class="pane-head__sub">ILLUSTRATIVE DEMO VALUES</span></div><a class="workspace-text-link" href="#history" data-workspace-link="history">Explore history →</a></div>
+                <div class="pane-head pane-head--compact">
+                  <div>
+                    <h2 class="pane-head__title">Corridor observations</h2><span class="pane-head__sub">ILLUSTRATIVE
+                      DEMO VALUES</span>
+                  </div><a class="workspace-text-link" href="#history" data-workspace-link="history">Explore history
+                    →</a>
+                </div>
                 <div class="platform-table-wrap">
                   <table class="platform-table workspace-table">
-                    <thead><tr><th>Corridor</th><th>72h rain</th><th>Moisture</th><th>Slope</th><th>Risk</th></tr></thead>
+                    <thead>
+                      <tr>
+                        <th>Corridor</th>
+                        <th>72h rain</th>
+                        <th>Moisture</th>
+                        <th>Slope</th>
+                        <th>Risk</th>
+                      </tr>
+                    </thead>
                     <tbody>
-                      <tr class="platform-observation-row is-selected" data-corridor="shiradi" data-lat="12.825" data-lng="75.772" data-rainfall24="94" data-rainfall72="248" data-moisture="0.86" data-slope="38" data-historical="14" data-rainfall-series="28,42,36,58,64,82,94" data-saturation-series="46,54,59,68,74,81,86" tabindex="0">
-                        <td><strong>Shiradi Ghat</strong><span>NH-75 · Sakleshpur – Gundya</span></td><td>248 mm</td><td>0.86</td><td>38°</td><td><span class="status-pill status-pill--elevated">Elevated</span></td>
+                      <tr class="platform-observation-row is-selected" data-corridor="shiradi" data-lat="12.825"
+                        data-lng="75.772" data-rainfall24="94" data-rainfall72="248" data-moisture="0.86"
+                        data-slope="38" data-historical="14" data-rainfall-series="28,42,36,58,64,82,94"
+                        data-saturation-series="46,54,59,68,74,81,86" tabindex="0">
+                        <td><strong>Shiradi Ghat</strong><span>NH-75 · Sakleshpur – Gundya</span></td>
+                        <td>248 mm</td>
+                        <td>0.86</td>
+                        <td>38°</td>
+                        <td><span class="status-pill status-pill--elevated">Elevated</span></td>
                       </tr>
-                      <tr class="platform-observation-row" data-corridor="charmadi" data-lat="13.081" data-lng="75.443" data-rainfall24="61" data-rainfall72="164" data-moisture="0.71" data-slope="34" data-historical="9" data-rainfall-series="18,24,31,40,48,53,61" data-saturation-series="38,43,49,55,62,67,71" tabindex="0">
-                        <td><strong>Charmadi Ghat</strong><span>NH-73 · Mudigere – Kottigehara</span></td><td>164 mm</td><td>0.71</td><td>34°</td><td><span class="status-pill status-pill--moderate">Moderate</span></td>
+                      <tr class="platform-observation-row" data-corridor="charmadi" data-lat="13.081" data-lng="75.443"
+                        data-rainfall24="61" data-rainfall72="164" data-moisture="0.71" data-slope="34"
+                        data-historical="9" data-rainfall-series="18,24,31,40,48,53,61"
+                        data-saturation-series="38,43,49,55,62,67,71" tabindex="0">
+                        <td><strong>Charmadi Ghat</strong><span>NH-73 · Mudigere – Kottigehara</span></td>
+                        <td>164 mm</td>
+                        <td>0.71</td>
+                        <td>34°</td>
+                        <td><span class="status-pill status-pill--moderate">Moderate</span></td>
                       </tr>
-                      <tr class="platform-observation-row" data-corridor="agumbe" data-lat="13.503" data-lng="75.092" data-rainfall24="38" data-rainfall72="118" data-moisture="0.58" data-slope="29" data-historical="6" data-rainfall-series="14,19,22,26,30,34,38" data-saturation-series="34,38,42,46,51,55,58" tabindex="0">
-                        <td><strong>Agumbe</strong><span>SH-27 · Thirthahalli – Someshwara</span></td><td>118 mm</td><td>0.58</td><td>29°</td><td><span class="status-pill status-pill--low">Low</span></td>
+                      <tr class="platform-observation-row" data-corridor="agumbe" data-lat="13.503" data-lng="75.092"
+                        data-rainfall24="38" data-rainfall72="118" data-moisture="0.58" data-slope="29"
+                        data-historical="6" data-rainfall-series="14,19,22,26,30,34,38"
+                        data-saturation-series="34,38,42,46,51,55,58" tabindex="0">
+                        <td><strong>Agumbe</strong><span>SH-27 · Thirthahalli – Someshwara</span></td>
+                        <td>118 mm</td>
+                        <td>0.58</td>
+                        <td>29°</td>
+                        <td><span class="status-pill status-pill--low">Low</span></td>
                       </tr>
                     </tbody>
                   </table>
@@ -270,13 +396,21 @@
               </article>
 
               <article class="platform-card platform-card--observations workspace-activity-card">
-                <div class="pane-head pane-head--compact"><div><h2 class="pane-head__title">Recent activity</h2><span class="pane-head__sub">DEMO WORKSPACE EVENTS</span></div></div>
+                <div class="pane-head pane-head--compact">
+                  <div>
+                    <h2 class="pane-head__title">Recent activity</h2><span class="pane-head__sub">DEMO WORKSPACE
+                      EVENTS</span>
+                  </div>
+                </div>
                 <ol class="workspace-activity-list" id="dashboard-activity-list"></ol>
               </article>
             </div>
 
             <section class="workspace-quick-access" aria-labelledby="quick-access-title">
-              <div><h2 id="quick-access-title">Quick access</h2><p>Open a workspace tool</p></div>
+              <div>
+                <h2 id="quick-access-title">Quick access</h2>
+                <p>Open a workspace tool</p>
+              </div>
               <div class="workspace-quick-links">
                 <a href="#prediction" data-workspace-link="prediction">Run a sample assessment <span>→</span></a>
                 <a href="#analytics" data-workspace-link="analytics">Explore analytics <span>→</span></a>
@@ -284,26 +418,42 @@
               </div>
             </section>
 
-            <p class="platform-disclaimer"><strong>Decision-support demonstration:</strong> Values are illustrative and must not be used as official warnings, engineering assessments, or travel advisories.</p>
+            <p class="platform-disclaimer"><strong>Decision-support demonstration:</strong> Values are illustrative and
+              must not be used as official warnings, engineering assessments, or travel advisories.</p>
           </div>
         </section>
 
         <section class="workspace-page" id="page-map" data-workspace-page="map" aria-labelledby="map-title" hidden>
           <div class="workspace-page-heading">
-            <div><span class="eyebrow">Regional monitoring</span><h1 id="map-title">Western Ghats risk map</h1><p>Explore sample corridor locations and their illustrative observations.</p></div>
+            <div><span class="eyebrow">Regional monitoring</span>
+              <h1 id="map-title">Western Ghats risk map</h1>
+              <p>Explore sample corridor locations and their illustrative observations.</p>
+            </div>
             <span class="demo-badge demo-badge--amber">STATIC SAMPLE · NOT LIVE</span>
           </div>
           <div class="workspace-filter-bar">
             <label>Search locations<input id="map-search" type="search" placeholder="Search corridor or route"></label>
-            <label>Region<select id="map-region-filter"><option value="all">All sample regions</option></select></label>
-            <label>Risk category<select id="map-risk-filter"><option value="all">All categories</option><option value="low">Low</option><option value="moderate">Moderate</option><option value="elevated">Elevated</option></select></label>
+            <label>Region<select id="map-region-filter">
+                <option value="all">All sample regions</option>
+              </select></label>
+            <label>Risk category<select id="map-risk-filter">
+                <option value="all">All categories</option>
+                <option value="low">Low</option>
+                <option value="moderate">Moderate</option>
+                <option value="elevated">Elevated</option>
+              </select></label>
             <span class="workspace-source-note">Coordinates and measurements are illustrative.</span>
           </div>
           <div class="workspace-map-layout">
             <section class="workspace-card workspace-map-card" aria-label="Interactive regional map">
-              <div id="workspace-map" class="workspace-leaflet-map" role="application" aria-label="Interactive map of sample monitored locations"></div>
-              <p id="workspace-map-fallback" class="workspace-map-fallback" role="status" hidden>Basemap tiles are unavailable. Sample markers may still be explored; no live measurements are shown.</p>
-              <div class="workspace-map-legend workspace-map-legend--overlay"><span><i class="risk-dot risk-dot--low"></i>Low</span><span><i class="risk-dot risk-dot--moderate"></i>Moderate</span><span><i class="risk-dot risk-dot--elevated"></i>Elevated</span></div>
+              <div id="workspace-map" class="workspace-leaflet-map" role="application"
+                aria-label="Interactive map of sample monitored locations"></div>
+              <p id="workspace-map-fallback" class="workspace-map-fallback" role="status" hidden>Basemap tiles are
+                unavailable. Sample markers may still be explored; no live measurements are shown.</p>
+              <div class="workspace-map-legend workspace-map-legend--overlay"><span><i
+                    class="risk-dot risk-dot--low"></i>Low</span><span><i
+                    class="risk-dot risk-dot--moderate"></i>Moderate</span><span><i
+                    class="risk-dot risk-dot--elevated"></i>Elevated</span></div>
               <p class="workspace-map-attribution">Map © OpenStreetMap contributors · markers are sample locations</p>
             </section>
             <aside class="workspace-card workspace-location-panel" aria-live="polite">
@@ -315,93 +465,211 @@
                   </div>
                   <span id="map-detail-risk" class="status-pill status-pill--low">Sample</span>
                 </div>
-                <p id="map-detail-route" class="workspace-location-route">Select a marker or location below to inspect sample details.</p>
+                <p id="map-detail-route" class="workspace-location-route">Select a marker or location below to inspect
+                  sample details.</p>
               </div>
               <dl class="workspace-detail-grid">
-                <div><dt>24h rainfall</dt><dd id="map-detail-rain24">—</dd></div>
-                <div><dt>72h rainfall</dt><dd id="map-detail-rain72">—</dd></div>
-                <div><dt>Moisture index</dt><dd id="map-detail-moisture">—</dd></div>
-                <div><dt>Average slope</dt><dd id="map-detail-slope">—</dd></div>
-                <div><dt>Historical refs</dt><dd id="map-detail-history">—</dd></div>
-                <div><dt>Record type</dt><dd id="map-detail-time">Static sample</dd></div>
+                <div>
+                  <dt>24h rainfall</dt>
+                  <dd id="map-detail-rain24">—</dd>
+                </div>
+                <div>
+                  <dt>72h rainfall</dt>
+                  <dd id="map-detail-rain72">—</dd>
+                </div>
+                <div>
+                  <dt>Moisture index</dt>
+                  <dd id="map-detail-moisture">—</dd>
+                </div>
+                <div>
+                  <dt>Average slope</dt>
+                  <dd id="map-detail-slope">—</dd>
+                </div>
+                <div>
+                  <dt>Historical refs</dt>
+                  <dd id="map-detail-history">—</dd>
+                </div>
+                <div>
+                  <dt>Record type</dt>
+                  <dd id="map-detail-time">Static sample</dd>
+                </div>
               </dl>
               <div class="workspace-location-section">
                 <div class="workspace-location-section__head">
                   <span class="workspace-overline">Monitored corridors</span>
                   <span class="workspace-location-section__hint">Select to focus</span>
                 </div>
-                <div class="workspace-location-list" id="map-location-list" aria-label="Sample monitored locations"></div>
+                <div class="workspace-location-list" id="map-location-list" aria-label="Sample monitored locations">
+                </div>
               </div>
               <p class="workspace-data-note">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4m0-6.2h.01"/></svg>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.5" />
+                  <path d="M8 7v4m0-6.2h.01" />
+                </svg>
                 <span>Illustrative sample observations only — not live sensor readings or official warnings.</span>
               </p>
             </aside>
           </div>
         </section>
 
-        <section class="workspace-page" id="page-prediction" data-workspace-page="prediction" aria-labelledby="prediction-title" hidden>
+        <section class="workspace-page" id="page-prediction" data-workspace-page="prediction"
+          aria-labelledby="prediction-title" hidden>
           <div class="workspace-page-heading">
-            <div><span class="eyebrow">Explainable screening</span><h1 id="prediction-title">AI prediction</h1><p>Explore how example environmental inputs affect a transparent screening score.</p></div>
+            <div><span class="eyebrow">Explainable screening</span>
+              <h1 id="prediction-title">AI prediction</h1>
+              <p>Explore how example environmental inputs affect a transparent screening score.</p>
+            </div>
             <span class="demo-badge demo-badge--amber">ILLUSTRATIVE · NOT A VALIDATED MODEL</span>
           </div>
           <div class="workspace-prediction-layout">
             <form class="workspace-card workspace-form" id="prediction-form">
-              <div class="workspace-card-heading"><div><span class="workspace-overline">Assessment inputs</span><h2>Environmental conditions</h2></div></div>
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">Assessment inputs</span>
+                  <h2>Environmental conditions</h2>
+                </div>
+              </div>
               <label>Sample location<select id="prediction-location"></select></label>
               <div class="workspace-form-grid">
-                <label>24-hour rainfall <span class="workspace-input-unit">mm</span><input id="prediction-rain24" type="number" min="0" max="500" step="1" value="94" required></label>
-                <label>72-hour rainfall <span class="workspace-input-unit">mm</span><input id="prediction-rain72" type="number" min="0" max="900" step="1" value="248" required></label>
-                <label>Soil moisture index <span class="workspace-input-unit">0–1</span><input id="prediction-moisture" type="number" min="0" max="1" step="0.01" value="0.86" required></label>
-                <label>Slope angle <span class="workspace-input-unit">degrees</span><input id="prediction-slope" type="number" min="0" max="90" step="1" value="38" required></label>
-                <label>Illustrative historical references<input id="prediction-history" type="number" min="0" max="100" step="1" value="14" required></label>
+                <label>24-hour rainfall <span class="workspace-input-unit">mm</span><input id="prediction-rain24"
+                    type="number" min="0" max="500" step="1" value="94" required></label>
+                <label>72-hour rainfall <span class="workspace-input-unit">mm</span><input id="prediction-rain72"
+                    type="number" min="0" max="900" step="1" value="248" required></label>
+                <label>Soil moisture index <span class="workspace-input-unit">0–1</span><input id="prediction-moisture"
+                    type="number" min="0" max="1" step="0.01" value="0.86" required></label>
+                <label>Slope angle <span class="workspace-input-unit">degrees</span><input id="prediction-slope"
+                    type="number" min="0" max="90" step="1" value="38" required></label>
+                <label>Illustrative historical references<input id="prediction-history" type="number" min="0" max="100"
+                    step="1" value="14" required></label>
               </div>
-              <button class="btn btn--primary workspace-primary-button" type="submit">Run illustrative assessment <span aria-hidden="true">→</span></button>
-              <p class="workspace-form-footnote">Local demo index (0–100): capped normalized inputs weighted 25% for 24h rain (300 mm scale), 25% for 72h rain (500 mm), 25% for moisture (0–1), 15% for slope (60° scale), and 10% for sample references (25-count scale). This is not a probability or validated model output; no Python service is connected.</p>
+              <button class="btn btn--primary workspace-primary-button" type="submit">Run illustrative assessment <span
+                  aria-hidden="true">→</span></button>
+              <p class="workspace-form-footnote">Local demo index (0–100): capped normalized inputs weighted 25% for 24h
+                rain (300 mm scale), 25% for 72h rain (500 mm), 25% for moisture (0–1), 15% for slope (60° scale), and
+                10% for sample references (25-count scale). This is not a probability or validated model output; no
+                Python service is connected.</p>
             </form>
             <section class="workspace-card workspace-prediction-result" id="prediction-result" aria-live="polite">
-              <div class="workspace-card-heading"><div><span class="workspace-overline">Result</span><h2>Illustrative screening score</h2></div><span class="demo-badge demo-badge--amber">DEMO</span></div>
-              <div class="workspace-score-row"><strong id="prediction-score">—</strong><span id="prediction-category" class="status-pill status-pill--moderate">Run assessment</span></div>
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">Result</span>
+                  <h2>Illustrative screening score</h2>
+                </div><span class="demo-badge demo-badge--amber">DEMO</span>
+              </div>
+              <div class="workspace-score-row"><strong id="prediction-score">—</strong><span id="prediction-category"
+                  class="status-pill status-pill--moderate">Run assessment</span></div>
               <div class="workspace-score-meter" aria-hidden="true"><span id="prediction-score-meter"></span></div>
               <h3>Contributing factors</h3>
-              <div id="prediction-factors" class="workspace-factor-list"><p>Enter sample conditions and run an assessment to see the transparent factor breakdown.</p></div>
+              <div id="prediction-factors" class="workspace-factor-list">
+                <p>Enter sample conditions and run an assessment to see the transparent factor breakdown.</p>
+              </div>
               <h3>Input summary</h3>
               <p id="prediction-summary" class="workspace-muted">No assessment run.</p>
-              <div class="workspace-limitation"><strong>Limitations</strong><p>This demonstration score is not a probability, forecast, validated model output, geotechnical assessment, or public warning. No live observations or trained backend model are connected.</p></div>
+              <div class="workspace-limitation"><strong>Limitations</strong>
+                <p>This demonstration score is not a probability, forecast, validated model output, geotechnical
+                  assessment, or public warning. No live observations or trained backend model are connected.</p>
+              </div>
             </section>
           </div>
         </section>
 
-        <section class="workspace-page" id="page-analytics" data-workspace-page="analytics" aria-labelledby="analytics-title" hidden>
+        <section class="workspace-page" id="page-analytics" data-workspace-page="analytics"
+          aria-labelledby="analytics-title" hidden>
           <div class="workspace-page-heading">
-            <div><span class="eyebrow">Environmental patterns</span><h1 id="analytics-title">Analytics</h1><p>Compare the sample rainfall series, regions, and historical reference records.</p></div>
+            <div><span class="eyebrow">Environmental patterns</span>
+              <h1 id="analytics-title">Analytics</h1>
+              <p>Compare the sample rainfall series, regions, and historical reference records.</p>
+            </div>
             <span class="demo-badge demo-badge--amber">SAMPLE SERIES</span>
           </div>
           <div class="workspace-filter-bar">
-            <label>Region<select id="analytics-region"><option value="all">All sample regions</option></select></label>
+            <label>Region<select id="analytics-region">
+                <option value="all">All sample regions</option>
+              </select></label>
             <label>From<input type="date" id="analytics-from"></label>
             <label>To<input type="date" id="analytics-to"></label>
             <button type="button" class="btn btn--outline btn--sm" data-action="analytics-reset">Reset filters</button>
           </div>
           <div class="workspace-chart-grid">
-            <article class="workspace-card workspace-chart-card workspace-chart-card--wide"><div class="workspace-card-heading"><div><span class="workspace-overline">Seven sample intervals</span><h2>Rainfall trend</h2></div><span class="workspace-chart-unit">mm · illustrative</span></div><div class="workspace-chart-area"><canvas id="analytics-rainfall-chart" aria-label="Sample rainfall trends by region"></canvas></div></article>
-            <article class="workspace-card workspace-chart-card"><div class="workspace-card-heading"><div><span class="workspace-overline">Selected regions</span><h2>Risk comparison</h2></div></div><div class="workspace-chart-area"><canvas id="analytics-risk-chart" aria-label="Comparison of illustrative regional risk scores"></canvas></div></article>
-            <article class="workspace-card workspace-chart-card"><div class="workspace-card-heading"><div><span class="workspace-overline">Sample observation set</span><h2>Historical references</h2></div></div><div class="workspace-chart-area"><canvas id="analytics-history-chart" aria-label="Illustrative historical sample record counts by region"></canvas></div></article>
+            <article class="workspace-card workspace-chart-card workspace-chart-card--wide">
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">Seven sample intervals</span>
+                  <h2>Rainfall trend</h2>
+                </div><span class="workspace-chart-unit">mm · illustrative</span>
+              </div>
+              <div class="workspace-chart-area"><canvas id="analytics-rainfall-chart"
+                  aria-label="Sample rainfall trends by region"></canvas></div>
+            </article>
+            <article class="workspace-card workspace-chart-card">
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">Selected regions</span>
+                  <h2>Risk comparison</h2>
+                </div>
+              </div>
+              <div class="workspace-chart-area"><canvas id="analytics-risk-chart"
+                  aria-label="Comparison of illustrative regional risk scores"></canvas></div>
+            </article>
+            <article class="workspace-card workspace-chart-card">
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">Sample observation set</span>
+                  <h2>Historical references</h2>
+                </div>
+              </div>
+              <div class="workspace-chart-area"><canvas id="analytics-history-chart"
+                  aria-label="Illustrative historical sample record counts by region"></canvas></div>
+            </article>
           </div>
-          <p id="analytics-chart-fallback" class="workspace-empty-state" hidden>Charts are unavailable because the chart library did not load. The sample values remain available in the Historical Data page.</p>
-          <div class="workspace-card workspace-table-card"><div class="workspace-card-heading"><div><span class="workspace-overline">Location-wise view</span><h2>Current sample observations</h2></div><a href="#history" data-workspace-link="history" class="workspace-text-link">Open data explorer →</a></div><div class="platform-table-wrap"><table class="platform-table workspace-table"><thead><tr><th>Location</th><th>24h rain</th><th>72h rain</th><th>Moisture</th><th>Risk</th><th>Source time</th></tr></thead><tbody id="analytics-observations"></tbody></table></div></div>
+          <p id="analytics-chart-fallback" class="workspace-empty-state" hidden>Charts are unavailable because the chart
+            library did not load. The sample values remain available in the Historical Data page.</p>
+          <div class="workspace-card workspace-table-card">
+            <div class="workspace-card-heading">
+              <div><span class="workspace-overline">Location-wise view</span>
+                <h2>Current sample observations</h2>
+              </div><a href="#history" data-workspace-link="history" class="workspace-text-link">Open data explorer
+                →</a>
+            </div>
+            <div class="platform-table-wrap">
+              <table class="platform-table workspace-table">
+                <thead>
+                  <tr>
+                    <th>Location</th>
+                    <th>24h rain</th>
+                    <th>72h rain</th>
+                    <th>Moisture</th>
+                    <th>Risk</th>
+                    <th>Source time</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-observations"></tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
-        <section class="workspace-page" id="page-alerts" data-workspace-page="alerts" aria-labelledby="alerts-title" hidden>
+        <section class="workspace-page" id="page-alerts" data-workspace-page="alerts" aria-labelledby="alerts-title"
+          hidden>
           <div class="workspace-page-heading">
-            <div><span class="eyebrow">Human review</span><h1 id="alerts-title">Alerts centre</h1><p>Manage simulated alert records and their review state.</p></div>
+            <div><span class="eyebrow">Human review</span>
+              <h1 id="alerts-title">Alerts centre</h1>
+              <p>Manage simulated alert records and their review state.</p>
+            </div>
             <span class="demo-badge demo-badge--amber">SIMULATED ALERTS · NOT OFFICIAL</span>
           </div>
           <div class="workspace-alert-summary" id="alert-summary"></div>
           <div class="workspace-filter-bar workspace-alerts-toolbar">
-            <label class="workspace-alerts-toolbar__search">Search alerts<input id="alerts-search" type="search" placeholder="Search title, corridor, route or ID"></label>
-            <label>Severity<select id="alerts-severity-filter"><option value="all">All severities</option><option value="elevated">Elevated</option><option value="moderate">Moderate</option><option value="low">Low</option></select></label>
-            <label>Status<select id="alerts-status-filter"><option value="all">All statuses</option><option value="New">New</option><option value="Acknowledged">Acknowledged</option><option value="Resolved">Resolved</option></select></label>
+            <label class="workspace-alerts-toolbar__search">Search alerts<input id="alerts-search" type="search"
+                placeholder="Search title, corridor, route or ID"></label>
+            <label>Severity<select id="alerts-severity-filter">
+                <option value="all">All severities</option>
+                <option value="elevated">Elevated</option>
+                <option value="moderate">Moderate</option>
+                <option value="low">Low</option>
+              </select></label>
+            <label>Status<select id="alerts-status-filter">
+                <option value="all">All statuses</option>
+                <option value="New">New</option>
+                <option value="Acknowledged">Acknowledged</option>
+                <option value="Resolved">Resolved</option>
+              </select></label>
             <div class="workspace-alerts-toolbar__end">
               <span id="alerts-match-count" class="workspace-alerts-count">3 of 3 alerts</span>
               <button type="button" class="btn btn--outline btn--sm" data-action="alerts-reset">Reset filters</button>
@@ -409,49 +677,78 @@
           </div>
           <div class="workspace-alert-list" id="alerts-list" aria-live="polite"></div>
           <p class="workspace-data-note workspace-alerts-disclaimer">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4m0-6.2h.01"/></svg>
-            <span>All items on this page are simulated examples for interface demonstration. They do not represent official warnings.</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" />
+              <path d="M8 7v4m0-6.2h.01" />
+            </svg>
+            <span>All items on this page are simulated examples for interface demonstration. They do not represent
+              official warnings.</span>
           </p>
         </section>
 
-        <section class="workspace-page" id="page-history" data-workspace-page="history" aria-labelledby="history-title" hidden>
+        <section class="workspace-page" id="page-history" data-workspace-page="history" aria-labelledby="history-title"
+          hidden>
           <div class="workspace-page-heading">
-            <div><span class="eyebrow">Observation archive</span><h1 id="history-title">Historical data</h1><p>Search and compare sample environmental observations.</p></div>
+            <div><span class="eyebrow">Observation archive</span>
+              <h1 id="history-title">Historical data</h1>
+              <p>Search and compare sample environmental observations.</p>
+            </div>
             <button class="btn btn--outline btn--sm" type="button" data-action="export-history">Export CSV</button>
           </div>
           <div class="workspace-filter-bar">
-            <label>Location<select id="history-region"><option value="all">All locations</option></select></label>
+            <label>Location<select id="history-region">
+                <option value="all">All locations</option>
+              </select></label>
             <label>From<input type="date" id="history-from"></label>
             <label>To<input type="date" id="history-to"></label>
             <label>Search<input id="history-search" type="search" placeholder="Search record or location"></label>
           </div>
           <div class="workspace-card workspace-table-card">
             <div class="workspace-card-heading workspace-table-card__head">
-              <div><span class="workspace-overline">Observation log</span><h2>Daily corridor telemetry</h2></div>
+              <div><span class="workspace-overline">Observation log</span>
+                <h2>Daily corridor telemetry</h2>
+              </div>
               <span class="demo-badge">Illustrative series</span>
             </div>
-            <div class="workspace-table-scroll"><table class="platform-table workspace-table workspace-data-table">
-              <thead><tr>
-                <th><button type="button" data-sort="date">Sample date <span>↕</span></button></th>
-                <th><button type="button" data-sort="location">Corridor <span>↕</span></button></th>
-                <th class="is-numeric"><button type="button" data-sort="rainfall24">24h rain <span>↕</span></button></th>
-                <th class="is-numeric"><button type="button" data-sort="rainfall72">72h rain <span>↕</span></button></th>
-                <th><button type="button" data-sort="moisture">Moisture <span>↕</span></button></th>
-                <th><button type="button" data-sort="risk">Status <span>↕</span></button></th>
-              </tr></thead><tbody id="history-table-body"></tbody>
-            </table></div>
-            <div class="workspace-table-footer"><span id="history-count" aria-live="polite"></span><div><button id="history-prev" class="btn btn--outline btn--sm" type="button">Previous</button><span id="history-page"></span><button id="history-next" class="btn btn--outline btn--sm" type="button">Next</button></div></div>
+            <div class="workspace-table-scroll">
+              <table class="platform-table workspace-table workspace-data-table">
+                <thead>
+                  <tr>
+                    <th><button type="button" data-sort="date">Sample date <span>↕</span></button></th>
+                    <th><button type="button" data-sort="location">Corridor <span>↕</span></button></th>
+                    <th class="is-numeric"><button type="button" data-sort="rainfall24">24h rain <span>↕</span></button>
+                    </th>
+                    <th class="is-numeric"><button type="button" data-sort="rainfall72">72h rain <span>↕</span></button>
+                    </th>
+                    <th><button type="button" data-sort="moisture">Moisture <span>↕</span></button></th>
+                    <th><button type="button" data-sort="risk">Status <span>↕</span></button></th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body"></tbody>
+              </table>
+            </div>
+            <div class="workspace-table-footer"><span id="history-count" aria-live="polite"></span>
+              <div><button id="history-prev" class="btn btn--outline btn--sm" type="button">Previous</button><span
+                  id="history-page"></span><button id="history-next" class="btn btn--outline btn--sm"
+                  type="button">Next</button></div>
+            </div>
           </div>
           <div id="history-empty" class="workspace-empty-state" hidden>No sample observations match these filters.</div>
         </section>
 
-        <section class="workspace-page" id="page-reports" data-workspace-page="reports" aria-labelledby="reports-title" hidden>
+        <section class="workspace-page" id="page-reports" data-workspace-page="reports" aria-labelledby="reports-title"
+          hidden>
           <div class="workspace-page-heading">
-            <div><span class="eyebrow">Exportable summary</span><h1 id="reports-title">Reports</h1><p>Prepare a printable regional summary from the sample observation set.</p></div>
+            <div><span class="eyebrow">Exportable summary</span>
+              <h1 id="reports-title">Reports</h1>
+              <p>Prepare a printable regional summary from the sample observation set.</p>
+            </div>
             <span class="demo-badge demo-badge--amber">DEMONSTRATION REPORT</span>
           </div>
           <form id="report-form" class="workspace-card workspace-report-controls">
-            <label>Region<select id="report-region"><option value="all">All sample regions</option></select></label>
+            <label>Region<select id="report-region">
+                <option value="all">All sample regions</option>
+              </select></label>
             <label>From<input type="date" id="report-from"></label>
             <label>To<input type="date" id="report-to"></label>
             <button class="btn btn--primary" type="submit">Update preview</button>
@@ -482,7 +779,8 @@
               </div>
               <div id="report-chart-empty" class="workspace-empty-state workspace-report-empty" hidden>
                 <p>No sample observations match the selected date range.</p>
-                <button type="button" class="btn btn--outline btn--sm" data-action="report-reset">Reset to sample range</button>
+                <button type="button" class="btn btn--outline btn--sm" data-action="report-reset">Reset to sample
+                  range</button>
               </div>
             </div>
             <div class="workspace-report-table">
@@ -503,51 +801,180 @@
               </div>
             </div>
             <p class="workspace-data-note workspace-report-disclaimer">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4m0-6.2h.01"/></svg>
-              <span>This report contains illustrative sample observations only. It is not a verified monitoring report, official warning, or engineering assessment.</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" />
+                <path d="M8 7v4m0-6.2h.01" />
+              </svg>
+              <span>This report contains illustrative sample observations only. It is not a verified monitoring report,
+                official warning, or engineering assessment.</span>
             </p>
           </article>
         </section>
 
-        <section class="workspace-page" id="page-settings" data-workspace-page="settings" aria-labelledby="settings-title" hidden>
-          <div class="workspace-page-heading"><div><span class="eyebrow">Workspace preferences</span><h1 id="settings-title">Settings &amp; administration</h1><p>Manage local demonstration preferences and review unavailable integrations.</p></div><span class="demo-badge demo-badge--amber">DEMO MODE</span></div>
+        <section class="workspace-page" id="page-settings" data-workspace-page="settings"
+          aria-labelledby="settings-title" hidden>
+          <div class="workspace-page-heading">
+            <div><span class="eyebrow">Workspace preferences</span>
+              <h1 id="settings-title">Settings &amp; administration</h1>
+              <p>Manage local demonstration preferences and review unavailable integrations.</p>
+            </div><span class="demo-badge demo-badge--amber">DEMO MODE</span>
+          </div>
           <div class="workspace-settings-grid">
             <form class="workspace-card workspace-form" id="profile-form">
-              <div class="workspace-card-heading"><div><span class="workspace-overline">This browser only</span><h2>Profile preferences</h2></div></div>
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">This browser only</span>
+                  <h2>Profile preferences</h2>
+                </div>
+              </div>
               <label>Display name<input id="profile-name" type="text" autocomplete="name" value="Demo analyst"></label>
-              <label>Contact email<input id="profile-email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+              <label>Contact email<input id="profile-email" type="email" autocomplete="email"
+                  placeholder="name@example.com"></label>
               <button class="btn btn--primary" type="submit">Save local preferences</button>
-              <p id="profile-save-status" class="workspace-form-footnote" role="status">Saved preferences remain in this browser and are not tied to an authenticated account.</p>
+              <p id="profile-save-status" class="workspace-form-footnote" role="status">Saved preferences remain in this
+                browser and are not tied to an authenticated account.</p>
             </form>
             <section class="workspace-card">
-              <div class="workspace-card-heading"><div><span class="workspace-overline">Connectivity</span><h2>Data sources</h2></div></div>
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">Connectivity</span>
+                  <h2>Data sources</h2>
+                </div>
+              </div>
               <ul class="workspace-connection-list">
-                <li><span><strong>Rainfall sensors</strong><small>Live observations</small></span><b class="connection-offline">Not connected</b></li>
-                <li><span><strong>Historical event feed</strong><small>Verified records</small></span><b class="connection-offline">Not connected</b></li>
-                <li><span><strong>Prediction service</strong><small>Python model API</small></span><b class="connection-offline">Not available</b></li>
+                <li><span><strong>Rainfall sensors</strong><small>Live observations</small></span><b
+                    class="connection-offline">Not connected</b></li>
+                <li><span><strong>Historical event feed</strong><small>Verified records</small></span><b
+                    class="connection-offline">Not connected</b></li>
+                <li><span><strong>Prediction service</strong><small>Python model API</small></span><b
+                    class="connection-offline">Not available</b></li>
               </ul>
-              <p class="workspace-form-footnote">The existing Node server serves static files only. No API credentials or sensor endpoint are configured.</p>
+              <p class="workspace-form-footnote">The existing Node server serves static files only. No API credentials
+                or sensor endpoint are configured.</p>
             </section>
             <section class="workspace-card">
-              <div class="workspace-card-heading"><div><span class="workspace-overline">Model registry</span><h2>Model information</h2></div></div>
-              <dl class="workspace-settings-dl"><div><dt>Validated model</dt><dd>Not connected</dd></div><div><dt>Displayed assessment</dt><dd>Transparent sample formula</dd></div><div><dt>Model version</dt><dd>Unavailable</dd></div><div><dt>Operational status</dt><dd>Demonstration only</dd></div></dl>
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">Model registry</span>
+                  <h2>Model information</h2>
+                </div>
+              </div>
+              <dl class="workspace-settings-dl">
+                <div>
+                  <dt>Validated model</dt>
+                  <dd>Not connected</dd>
+                </div>
+                <div>
+                  <dt>Displayed assessment</dt>
+                  <dd>Transparent sample formula</dd>
+                </div>
+                <div>
+                  <dt>Model version</dt>
+                  <dd>Unavailable</dd>
+                </div>
+                <div>
+                  <dt>Operational status</dt>
+                  <dd>Demonstration only</dd>
+                </div>
+              </dl>
             </section>
             <section class="workspace-card workspace-admin-unavailable">
-              <div class="workspace-card-heading"><div><span class="workspace-overline">Restricted administration</span><h2>Users &amp; monitored locations</h2></div><span class="status-pill status-pill--moderate">Unavailable</span></div>
-              <p>Administrative changes are disabled because this project has no server-side authentication, role authorization, or persistent application API. Local browser controls would not securely protect admin actions.</p>
-              <button class="btn btn--outline btn--sm" type="button" disabled title="Requires server-side authentication and authorization">User management unavailable</button>
-              <button class="btn btn--outline btn--sm" type="button" disabled title="Requires a protected backend">Location management unavailable</button>
+              <div class="workspace-card-heading">
+                <div><span class="workspace-overline">Restricted administration</span>
+                  <h2>Users &amp; monitored locations</h2>
+                </div><span class="status-pill status-pill--moderate">Unavailable</span>
+              </div>
+              <p>Administrative changes are disabled because this project has no server-side authentication, role
+                authorization, or persistent application API. Local browser controls would not securely protect admin
+                actions.</p>
+              <button class="btn btn--outline btn--sm" type="button" disabled
+                title="Requires server-side authentication and authorization">User management unavailable</button>
+              <button class="btn btn--outline btn--sm" type="button" disabled
+                title="Requires a protected backend">Location management unavailable</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="workspace-page" id="page-feedback" data-workspace-page="feedback" aria-labelledby="feedback-title" hidden>
+          <div class="workspace-page-heading">
+            <div>
+              <span class="eyebrow">Product improvement</span>
+              <h1 id="feedback-title">Feedback &amp; field notes</h1>
+              <p>Share usability observations, corridor insights, or suggestions for the TerraSentinel workspace.</p>
+            </div>
+            <span class="demo-badge">SAVED IN THIS BROWSER</span>
+          </div>
+          <div class="workspace-feedback-layout">
+            <form class="workspace-card workspace-form" id="workspace-feedback-form" novalidate>
+              <div class="workspace-card-heading">
+                <div>
+                  <span class="workspace-overline">Submit note</span>
+                  <h2>Share your feedback</h2>
+                </div>
+              </div>
+              <div class="workspace-feedback-rating-group">
+                <span class="workspace-feedback-label">Overall experience</span>
+                <div class="workspace-rating-row" id="workspace-feedback-rating" role="group" aria-label="Select rating from 1 to 5">
+                  <button type="button" class="workspace-rating-btn" data-rating="1" aria-pressed="false" title="1 - Needs work">★ <span>1</span></button>
+                  <button type="button" class="workspace-rating-btn" data-rating="2" aria-pressed="false" title="2 - Fair">★ <span>2</span></button>
+                  <button type="button" class="workspace-rating-btn" data-rating="3" aria-pressed="false" title="3 - Good">★ <span>3</span></button>
+                  <button type="button" class="workspace-rating-btn is-selected" data-rating="4" aria-pressed="true" title="4 - Great">★ <span>4</span></button>
+                  <button type="button" class="workspace-rating-btn" data-rating="5" aria-pressed="false" title="5 - Excellent">★ <span>5</span></button>
+                </div>
+              </div>
+              <div class="workspace-form-grid">
+                <label>Category
+                  <select id="workspace-feedback-category">
+                    <option value="UI &amp; Usability">UI &amp; Usability</option>
+                    <option value="Risk Map &amp; Corridors">Risk Map &amp; Corridors</option>
+                    <option value="AI Screening Score">AI Screening Score</option>
+                    <option value="Reports &amp; Exports">Reports &amp; Exports</option>
+                    <option value="Bug Report">Bug Report</option>
+                    <option value="Feature Request">Feature Request</option>
+                  </select>
+                </label>
+                <label>Related corridor
+                  <select id="workspace-feedback-corridor">
+                    <option value="General workspace">General workspace</option>
+                    <option value="Shiradi Ghat">Shiradi Ghat (NH-75)</option>
+                    <option value="Charmadi Ghat">Charmadi Ghat (NH-73)</option>
+                    <option value="Agumbe">Agumbe (SH-27)</option>
+                  </select>
+                </label>
+                <label>Your name <span class="workspace-input-unit">optional</span>
+                  <input id="workspace-feedback-name" type="text" placeholder="Your name">
+                </label>
+                <label>Email <span class="workspace-input-unit">optional</span>
+                  <input id="workspace-feedback-email" type="email" placeholder="you@organization.org">
+                </label>
+              </div>
+              <label>Comments
+                <textarea id="workspace-feedback-message" rows="4" required minlength="5" placeholder="Describe what worked well, what felt unclear, or any issue you noticed..."></textarea>
+              </label>
+              <button class="btn btn--primary workspace-primary-button" type="submit">Submit feedback <span aria-hidden="true">→</span></button>
+              <p id="workspace-feedback-status" class="workspace-feedback-status" role="status" hidden></p>
+              <p class="workspace-form-footnote">Feedback entries are stored locally in this browser because no backend API is connected.</p>
+            </form>
+
+            <section class="workspace-card workspace-feedback-history" aria-labelledby="feedback-log-title">
+              <div class="workspace-card-heading">
+                <div>
+                  <span class="workspace-overline">Local log</span>
+                  <h2 id="feedback-log-title">Submitted notes</h2>
+                </div>
+                <button type="button" class="btn btn--outline btn--sm" id="workspace-feedback-clear" hidden>Clear all</button>
+              </div>
+              <div id="workspace-feedback-list" class="workspace-feedback-list" aria-live="polite"></div>
             </section>
           </div>
         </section>
       </main>
-      <footer class="workspace-footer"><span>TerraSentinel · Demonstration workspace</span><span>Illustrative values only · Not an official warning service</span></footer>
+      <footer class="workspace-footer"><span>TerraSentinel · Demonstration workspace</span><span>Illustrative values
+          only · Not an official warning service</span></footer>
     </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script>
-  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
   <script type="module" src="/assets/js/workspace.js"></script>
 </body>
+
 </html>

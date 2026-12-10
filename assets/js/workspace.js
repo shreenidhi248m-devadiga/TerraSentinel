@@ -11,7 +11,8 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     alerts: 'Alerts',
     history: 'Historical Data',
     reports: 'Reports',
-    settings: 'Settings'
+    settings: 'Settings',
+    feedback: 'Feedback'
   };
   const SAMPLE_DATES = Array.from({ length: 7 }, (_, index) => {
     const date = new Date();
@@ -30,7 +31,8 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
   const STORAGE = {
     alertState: 'terrasentinel-demo-alert-state',
     profile: 'terrasentinel-demo-profile',
-    sidebar: 'terrasentinel-workspace-sidebar'
+    sidebar: 'terrasentinel-workspace-sidebar',
+    feedback: 'terrasentinel-feedback-submissions'
   };
 
   let locations = [];
@@ -173,6 +175,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
       if (page === 'map') initializeMap();
       if (page === 'analytics') renderAnalytics();
       if (page === 'reports') renderReport();
+      if (page === 'feedback') renderFeedbackList();
       if (page === 'dashboard' && window.previewMap && typeof window.previewMap.invalidateSize === 'function') {
         window.setTimeout(() => {
           window.previewMap.invalidateSize({ pan: false });
@@ -962,6 +965,137 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     });
   }
 
+  function readFeedbackItems() {
+    const raw = readStore(STORAGE.feedback);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      console.warn('TerraSentinel: could not parse saved feedback items.', error);
+      return [];
+    }
+  }
+
+  function renderFeedbackList() {
+    const container = byId('workspace-feedback-list');
+    const clearBtn = byId('workspace-feedback-clear');
+    if (!container) return;
+    const items = readFeedbackItems();
+    if (clearBtn) clearBtn.hidden = items.length === 0;
+    if (!items.length) {
+      container.innerHTML = '<div class="workspace-empty-state">No feedback notes submitted yet. Use the form to record your observations.</div>';
+      return;
+    }
+    container.innerHTML = items.map((item) => {
+      const stars = '★'.repeat(Math.max(1, Math.min(5, Number(item.rating) || 4))) + '☆'.repeat(Math.max(0, 5 - (Number(item.rating) || 4)));
+      const author = item.name ? escapeHtml(item.name) : 'Anonymous';
+      const timeLabel = item.createdAt ? new Date(item.createdAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Recent';
+      return `<article class="workspace-feedback-item">
+        <div class="workspace-feedback-item__head">
+          <div class="workspace-feedback-item__badges">
+            <span class="workspace-feedback-stars" aria-label="${Number(item.rating) || 4} out of 5 stars">${stars}</span>
+            <span class="demo-badge">${escapeHtml(item.category || 'General')}</span>
+            ${item.corridor ? `<span class="workspace-alert-chip">${escapeHtml(item.corridor)}</span>` : ''}
+          </div>
+          <button type="button" class="workspace-feedback-delete" data-feedback-delete="${escapeHtml(item.id)}" aria-label="Delete feedback note">×</button>
+        </div>
+        <p>${escapeHtml(item.message || '')}</p>
+        <div class="workspace-feedback-item__meta">
+          <span>${author}${item.email ? ` · ${escapeHtml(item.email)}` : ''}</span>
+          <span>${escapeHtml(timeLabel)}</span>
+        </div>
+      </article>`;
+    }).join('');
+    container.querySelectorAll('[data-feedback-delete]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const next = readFeedbackItems().filter((entry) => entry.id !== button.dataset.feedbackDelete);
+        writeStore(STORAGE.feedback, JSON.stringify(next));
+        renderFeedbackList();
+      });
+    });
+  }
+
+  function initFeedback() {
+    const form = byId('workspace-feedback-form');
+    if (!form) return;
+    let selectedRating = 4;
+    const ratingButtons = Array.from(document.querySelectorAll('#workspace-feedback-rating [data-rating]'));
+    const syncRating = (rating) => {
+      selectedRating = rating;
+      ratingButtons.forEach((button) => {
+        const val = Number(button.dataset.rating);
+        const active = val === rating;
+        button.classList.toggle('is-selected', active);
+        button.classList.toggle('is-lit', val <= rating);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    };
+    syncRating(4);
+    ratingButtons.forEach((button) => {
+      button.addEventListener('click', () => syncRating(Number(button.dataset.rating)));
+    });
+
+    const savedProfile = readStore(STORAGE.profile);
+    if (savedProfile) {
+      try {
+        const profile = JSON.parse(savedProfile);
+        if (byId('workspace-feedback-name') && !byId('workspace-feedback-name').value && profile.name) {
+          byId('workspace-feedback-name').value = profile.name;
+        }
+        if (byId('workspace-feedback-email') && !byId('workspace-feedback-email').value && profile.email) {
+          byId('workspace-feedback-email').value = profile.email;
+        }
+      } catch {}
+    }
+
+    const clearBtn = byId('workspace-feedback-clear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        writeStore(STORAGE.feedback, JSON.stringify([]));
+        renderFeedbackList();
+      });
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const messageEl = byId('workspace-feedback-message');
+      const statusEl = byId('workspace-feedback-status');
+      const message = messageEl ? messageEl.value.trim() : '';
+      if (message.length < 5) {
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.className = 'workspace-feedback-status is-error';
+          statusEl.textContent = 'Please enter at least 5 characters of feedback before submitting.';
+        }
+        if (messageEl) messageEl.focus();
+        return;
+      }
+      const entry = {
+        id: `fb-${Date.now()}`,
+        rating: selectedRating,
+        category: byId('workspace-feedback-category') ? byId('workspace-feedback-category').value : 'General',
+        corridor: byId('workspace-feedback-corridor') ? byId('workspace-feedback-corridor').value : 'General workspace',
+        name: byId('workspace-feedback-name') ? byId('workspace-feedback-name').value.trim() : '',
+        email: byId('workspace-feedback-email') ? byId('workspace-feedback-email').value.trim() : '',
+        message,
+        createdAt: new Date().toISOString()
+      };
+      const items = [entry, ...readFeedbackItems()].slice(0, 50);
+      const saved = writeStore(STORAGE.feedback, JSON.stringify(items));
+      if (messageEl) messageEl.value = '';
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.className = 'workspace-feedback-status is-success';
+        statusEl.textContent = saved
+          ? 'Thank you — your feedback note has been saved to this browser.'
+          : 'Thank you — note recorded for this view (browser storage unavailable).';
+      }
+      renderFeedbackList();
+    });
+    renderFeedbackList();
+  }
+
   function initThemeSync() {
     const button = byId('theme-toggle');
     if (!button) return;
@@ -1120,6 +1254,7 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     bindReport();
     renderReport();
     initProfile();
+    initFeedback();
     initThemeSync();
     initActivity();
     bindKeyboardLocationSelection();
