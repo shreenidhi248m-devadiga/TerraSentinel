@@ -24,9 +24,9 @@
       }
     })();
   </script>
-  <script type="module" crossorigin src="/assets/platform-BbeVAyan.js"></script>
+  <script type="module" crossorigin src="/assets/platform-DpGvuS02.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/auth-client-DSc3bf69.js">
-  <link rel="stylesheet" crossorigin href="/assets/platform-CDOAs37l.css">
+  <link rel="stylesheet" crossorigin href="/assets/platform-CnQTyO-V.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-C1afDGkk.css">
 </head>
 <body class="workspace-body">
@@ -400,13 +400,20 @@
             <span class="demo-badge demo-badge--amber">SIMULATED ALERTS · NOT OFFICIAL</span>
           </div>
           <div class="workspace-alert-summary" id="alert-summary"></div>
-          <div class="workspace-filter-bar">
-            <label>Search alerts<input id="alerts-search" type="search" placeholder="Search title, route or ID"></label>
+          <div class="workspace-filter-bar workspace-alerts-toolbar">
+            <label class="workspace-alerts-toolbar__search">Search alerts<input id="alerts-search" type="search" placeholder="Search title, corridor, route or ID"></label>
             <label>Severity<select id="alerts-severity-filter"><option value="all">All severities</option><option value="elevated">Elevated</option><option value="moderate">Moderate</option><option value="low">Low</option></select></label>
             <label>Status<select id="alerts-status-filter"><option value="all">All statuses</option><option value="New">New</option><option value="Acknowledged">Acknowledged</option><option value="Resolved">Resolved</option></select></label>
+            <div class="workspace-alerts-toolbar__end">
+              <span id="alerts-match-count" class="workspace-alerts-count">3 of 3 alerts</span>
+              <button type="button" class="btn btn--outline btn--sm" data-action="alerts-reset">Reset filters</button>
+            </div>
           </div>
           <div class="workspace-alert-list" id="alerts-list" aria-live="polite"></div>
-          <p class="workspace-page-note">All items on this page are simulated examples for interface demonstration. They do not represent official warnings.</p>
+          <p class="workspace-data-note workspace-alerts-disclaimer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4m0-6.2h.01"/></svg>
+            <span>All items on this page are simulated examples for interface demonstration. They do not represent official warnings.</span>
+          </p>
         </section>
 
         <section class="workspace-page" id="page-history" data-workspace-page="history" aria-labelledby="history-title" hidden>

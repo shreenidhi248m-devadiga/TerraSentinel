@@ -549,9 +549,20 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     return Object.fromEntries(ALERTS.map((alert) => [alert.id, 'New']));
   }
 
+  function alertSeverityIcon(severity) {
+    if (severity === 'elevated') {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+    }
+    if (severity === 'moderate') {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>';
+  }
+
   function renderAlerts() {
     const summary = byId('alert-summary');
     const list = byId('alerts-list');
+    const matchCount = byId('alerts-match-count');
     const search = (byId('alerts-search') ? byId('alerts-search').value : '').trim().toLowerCase();
     const severity = byId('alerts-severity-filter') ? byId('alerts-severity-filter').value : 'all';
     const status = byId('alerts-status-filter') ? byId('alerts-status-filter').value : 'all';
@@ -565,20 +576,45 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
     });
     const counts = ['New', 'Acknowledged', 'Resolved'].map((state) => [state, ALERTS.filter((alert) => alertStates[alert.id] === state).length]);
     if (summary) {
-      summary.innerHTML = counts.map(([state, count]) => `<div class="workspace-alert-summary__item"><span>${state} · simulated</span><strong>${count}</strong></div>`).join('') +
-        `<div class="workspace-alert-summary__item"><span>Total examples</span><strong>${ALERTS.length}</strong></div>`;
+      summary.innerHTML = counts.map(([state, count]) => `<div class="workspace-alert-summary__item"><span>${state}</span><strong>${count}</strong></div>`).join('') +
+        `<div class="workspace-alert-summary__item"><span>Total records</span><strong>${ALERTS.length}</strong></div>`;
+    }
+    if (matchCount) {
+      matchCount.textContent = `${selected.length} of ${ALERTS.length} alerts`;
     }
     if (list) {
       list.innerHTML = selected.length ? selected.map((alert) => {
         const location = getLocation(alert.corridor);
-        return `<article class="workspace-alert-card" data-severity="${alert.severity}">
-          <div class="workspace-alert-card__icon" aria-hidden="true">!</div>
+        const currentState = alertStates[alert.id];
+        return `<article class="workspace-alert-card${currentState === 'Resolved' ? ' is-resolved' : ''}" data-severity="${alert.severity}">
+          <div class="workspace-alert-card__icon" aria-hidden="true">${alertSeverityIcon(alert.severity)}</div>
           <div class="workspace-alert-card__details">
-            <h2>${escapeHtml(alert.title)}</h2>
+            <div class="workspace-alert-card__title-row">
+              <h2>${escapeHtml(alert.title)}</h2>
+              ${riskPill(alert.severity, '')}
+              <span class="workspace-alert-id">${escapeHtml(alert.id)}</span>
+            </div>
             <p>${escapeHtml(alert.description)}</p>
-            <div class="workspace-alert-card__meta"><span>${escapeHtml(location ? location.name : 'Sample corridor')}</span><span>${escapeHtml(location ? location.route : '')}</span><span>${escapeHtml(alert.timestamp)}</span><span>${riskLabel(alert.severity)} · simulated</span><span>ID ${alert.id}</span></div>
+            <div class="workspace-alert-card__meta">
+              <span class="workspace-alert-chip">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.2 4.5-7.8a4.5 4.5 0 1 0-9 0C3.5 9.8 8 14 8 14Z"/><circle cx="8" cy="6.2" r="1.5"/></svg>
+                ${escapeHtml(location ? `${location.name} · ${location.route}` : 'Sample corridor')}
+              </span>
+              <span class="workspace-alert-chip">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>
+                ${escapeHtml(alert.timestamp)}
+              </span>
+              ${location ? `<a href="#map" class="workspace-alert-inspect" data-alert-corridor="${escapeHtml(location.id)}">Inspect on map →</a>` : ''}
+            </div>
           </div>
-          <div class="workspace-alert-card__actions"><label for="status-${alert.id}">Review state</label><select id="status-${alert.id}" data-alert-id="${alert.id}"><option${alertStates[alert.id] === 'New' ? ' selected' : ''}>New</option><option${alertStates[alert.id] === 'Acknowledged' ? ' selected' : ''}>Acknowledged</option><option${alertStates[alert.id] === 'Resolved' ? ' selected' : ''}>Resolved</option></select></div>
+          <div class="workspace-alert-card__actions">
+            <label for="status-${alert.id}">Review state</label>
+            <select id="status-${alert.id}" data-alert-id="${alert.id}">
+              <option${currentState === 'New' ? ' selected' : ''}>New</option>
+              <option${currentState === 'Acknowledged' ? ' selected' : ''}>Acknowledged</option>
+              <option${currentState === 'Resolved' ? ' selected' : ''}>Resolved</option>
+            </select>
+          </div>
         </article>`;
       }).join('') : '<p class="workspace-empty-state">No simulated alerts match these filters.</p>';
       list.querySelectorAll('[data-alert-id]').forEach((select) => {
@@ -589,6 +625,11 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
           renderDashboardAlerts();
           updateSidebarAlertCount();
           if (!saved) console.warn('TerraSentinel: alert status changed for this session but could not be persisted.');
+        });
+      });
+      list.querySelectorAll('[data-alert-corridor]').forEach((link) => {
+        link.addEventListener('click', () => {
+          selectLocation(link.dataset.alertCorridor, true);
         });
       });
     }
@@ -627,6 +668,13 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
         control.addEventListener('input', renderAlerts);
         control.addEventListener('change', renderAlerts);
       }
+    });
+    const reset = document.querySelector('[data-action="alerts-reset"]');
+    if (reset) reset.addEventListener('click', () => {
+      if (byId('alerts-search')) byId('alerts-search').value = '';
+      if (byId('alerts-severity-filter')) byId('alerts-severity-filter').value = 'all';
+      if (byId('alerts-status-filter')) byId('alerts-status-filter').value = 'all';
+      renderAlerts();
     });
   }
 
