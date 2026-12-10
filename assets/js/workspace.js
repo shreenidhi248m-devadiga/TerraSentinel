@@ -174,7 +174,9 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
       if (page === 'analytics') renderAnalytics();
       if (page === 'reports') renderReport();
       if (page === 'dashboard' && window.previewMap && typeof window.previewMap.invalidateSize === 'function') {
-        window.setTimeout(() => window.previewMap.invalidateSize(), 50);
+        window.setTimeout(() => {
+          window.previewMap.invalidateSize({ pan: false });
+        }, 60);
       }
     }
 
@@ -336,6 +338,14 @@ import { getSupabaseClient, isSupabaseConfigured } from '../../src/auth-client.j
           marker.on('click', () => selectLocation(location.id, false));
           mapMarkers.set(location.id, marker);
         });
+        if (typeof window.ResizeObserver !== 'undefined') {
+          const observer = new window.ResizeObserver(() => {
+            if (container.clientWidth > 0 && container.clientHeight > 0 && mapInstance) {
+              mapInstance.invalidateSize({ pan: false });
+            }
+          });
+          observer.observe(container);
+        }
       } catch (error) {
         console.error('TerraSentinel: unable to initialize the regional map.', error);
         container.innerHTML = '<div class="workspace-empty-state">The interactive map could not be initialized. Sample locations remain available in the list.</div>';

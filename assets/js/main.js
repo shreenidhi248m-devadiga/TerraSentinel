@@ -552,6 +552,24 @@
       markerStore[corridor.id] = marker;
     });
 
+    if (elementId === 'preview-map') {
+      window.previewMap = map;
+    }
+
+    let initializedWithSize = container.clientWidth > 0 && container.clientHeight > 0;
+    if (typeof window.ResizeObserver !== 'undefined') {
+      const observer = new window.ResizeObserver(() => {
+        if (container.clientWidth > 0 && container.clientHeight > 0) {
+          map.invalidateSize({ pan: false });
+          if (!initializedWithSize) {
+            initializedWithSize = true;
+            map.setView([13.20, 75.46], 8, { animate: false });
+          }
+        }
+      });
+      observer.observe(container);
+    }
+
     return map;
   }
 
